@@ -14,6 +14,14 @@ Dive Lens links underwater photos in Adobe Lightroom Classic with dive-log data.
 
 GitHub issues, pull requests, commit messages and code comments are written in English. The spec and `docs/superpowers/` stay in French.
 
+## Simplicity
+
+- Solve the problem that exists. Never propose, plan or build for a theoretical problem, or for one that has not actually happened: no "just in case" handling, option, setting, abstraction or compatibility layer. The only risk worth raising before it happens is one that would damage a Lightroom catalog, a dive log or a user's settings.
+- KISS: choose the simplest solution that solves the problem. No clever trick that makes the code harder to read. A rare case gets the simplest correct handling, not a feature.
+- DRY: logic that exists twice goes in one place, so a change happens once. Look for an existing function before writing a new one. Code that only looks alike but changes for different reasons stays separate.
+- YAGNI: build only what the current task requires. An abstraction comes with its second real use, not before.
+- The same holds for plans, reviews and answers: no list of hypothetical risks, no optional extras.
+
 ## Before planning
 
 Before proposing a plan or an order of work, check the current state: the git log of `main`, open pull requests, recently closed issues and the dated plans in `docs/superpowers/`. Never plan work that is already done or in progress, and say so when a plan or the spec looks outdated compared with the code.
