@@ -182,10 +182,7 @@ pub(crate) fn change_settings(
     let (before, after) =
         change_unless_writing(&app.state::<Writes>(), &config_dir(app), log_of, change)?;
     if after != before {
-        log::info!(
-            "settings changed: {}",
-            serde_json::to_string(&after).unwrap_or_default()
-        );
+        log::info!("settings changed: {}", logged_text(&after));
         if after.log_level != before.log_level {
             applog::set_level(after.log_level);
             send_log_level(app, after.log_level);
@@ -244,13 +241,36 @@ pub(crate) fn units_in_use(app: &AppHandle, info: &SourceInfo) -> Units {
         .resolve(source_units(app, info))
 }
 
+/// The settings as the log file shows them: a diver's name never reaches the
+/// log (it travels with bug reports), so each is replaced with "…".
+fn logged_text(settings: &Settings) -> String {
+    let mut hidden = settings.clone();
+    for name in hidden.source.divers.values_mut() {
+        *name = "…".into();
+    }
+    serde_json::to_string(&hidden).unwrap_or_default()
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{ChangeError, DepthChoice, Settings, change_unless_writing};
+    use super::{ChangeError, DepthChoice, Settings, change_unless_writing, logged_text};
     use crate::dive_log::{self, Writes};
     use divelens_core::apps::{DiveApp, Os};
     use divelens_core::subsurface;
     use std::path::{Path, PathBuf};
+
+    #[test]
+    fn the_log_text_hides_the_divers_names() {
+        let mut s = Settings::default();
+        s.source
+            .divers
+            .insert("blueDive".into(), "Ada Coral".into());
+        s.language = super::file::Language::Fr;
+        let text = logged_text(&s);
+        assert!(!text.contains("Ada Coral"), "{text}");
+        assert!(text.contains("blueDive"), "{text}");
+        assert!(text.contains("\"language\":\"fr\""), "{text}");
+    }
 
     fn temp_dir(name: &str) -> PathBuf {
         let dir = std::env::temp_dir().join(format!("divelens-lib-{name}-{}", std::process::id()));
