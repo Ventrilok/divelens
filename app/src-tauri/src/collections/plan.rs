@@ -584,6 +584,7 @@ mod tests {
         LogId {
             app,
             path: path.into(),
+            diver: None,
         }
     }
 

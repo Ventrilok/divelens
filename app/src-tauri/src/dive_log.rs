@@ -3,9 +3,11 @@
 //! refused when that is no longer the configured one; the log cannot change
 //! while a write to Lightroom is under way.
 //!
-//! A log is identified by its application and location only, never by its
-//! content or modification time: MacDive saves its database often, and a
-//! finer check would refuse actions on the very log the screen shows.
+//! A log is identified by its application, its location and the diver chosen
+//! for it, never by its content or modification time: MacDive saves its
+//! database often, and a finer check would refuse actions on the very log the
+//! screen shows. The diver is part of it because the screen shows one diver's
+//! dives: choosing another is changing log.
 
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
@@ -16,6 +18,7 @@ use divelens_core::{Capabilities, Dive, Error, Site};
 use serde::{Deserialize, Serialize};
 use tauri::{AppHandle, Manager};
 
+use crate::divers::{self, Diver};
 use crate::files::config_dir;
 use crate::settings::{ChangeError, Settings, UiUnits, change_settings, source_units};
 
@@ -28,6 +31,10 @@ pub struct SourceInfo {
     pub app: &'static DiveApp,
     pub path: PathBuf,
     pub is_default_path: bool,
+    /// The diver chosen for this application, `None` when no choice was
+    /// made. Not who is in service: the log may not hold them
+    /// (`DiveLog::diver`).
+    pub diver: Option<String>,
 }
 
 impl SourceInfo {
@@ -39,16 +46,19 @@ impl SourceInfo {
         standard: impl FnOnce(&'static DiveApp) -> PathBuf,
     ) -> Self {
         let app = settings.source.app(os);
+        let diver = settings.source.diver(app).map(str::to_string);
         match settings.source.location(app) {
             Some(path) => SourceInfo {
                 app,
                 path: path.clone(),
                 is_default_path: false,
+                diver,
             },
             None => SourceInfo {
                 app,
                 path: standard(app),
                 is_default_path: true,
+                diver,
             },
         }
     }
@@ -57,6 +67,7 @@ impl SourceInfo {
         LogId {
             app: self.app,
             path: self.path.clone(),
+            diver: self.diver.clone(),
         }
     }
 }
@@ -71,8 +82,8 @@ pub fn configured(
     SourceInfo::of(&Settings::load(dir), os, standard)
 }
 
-/// A dive log by application and location, as a screen names the log it
-/// shows.
+/// A dive log by application, location and diver chosen, as a screen names
+/// the log it shows.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct LogId {
@@ -80,6 +91,9 @@ pub struct LogId {
     #[serde(rename = "kind", with = "apps::id")]
     pub app: &'static DiveApp,
     pub path: PathBuf,
+    /// The diver chosen, as the screen knew it.
+    #[serde(default)]
+    pub diver: Option<String>,
 }
 
 /// The dive log a screen showed is no longer the configured one.
@@ -87,9 +101,13 @@ pub struct LogId {
 pub struct LogChanged;
 
 impl LogId {
-    /// Refuses unless this is the configured log.
+    /// Refuses unless this is the configured log: same application, same
+    /// location, same diver chosen.
     pub fn check(&self, configured: &SourceInfo) -> Result<(), LogChanged> {
-        if self.app == configured.app && self.path == configured.path {
+        if self.app == configured.app
+            && self.path == configured.path
+            && self.diver == configured.diver
+        {
             Ok(())
         } else {
             Err(LogChanged)
@@ -101,7 +119,8 @@ impl LogId {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct WriteInProgress;
 
-/// Applies `change` to `settings`, unless it switches the dive log while a
+/// Applies `change` to `settings`, unless it switches the dive log (another
+/// diver included) while a
 /// write is under way (`writing`): the settings then stay exactly as they
 /// were (an import is refused whole, never half applied). `log_of` tells
 /// which log some settings point at.
@@ -187,7 +206,17 @@ pub(crate) struct DiveLog {
     /// it is read (a key of the application's texts).
     format: &'static str,
     capabilities: Capabilities,
+    /// The dives of the diver in service (see `divers::show`).
     dives: Vec<Dive>,
+    /// Divers of the log who have dives, sorted by name.
+    divers: Vec<Diver>,
+    /// The diver in service, who may differ from the one chosen
+    /// (`source.diver`).
+    diver: Option<String>,
+    /// Several divers and none in service: one must be chosen.
+    choose_diver: bool,
+    /// Every dive of the log, whoever dived it.
+    total_dives: usize,
     /// Every named site of the log (the journey's other site).
     sites: Vec<Site>,
     /// Units of the dive application's preferences (the settings may force
@@ -248,32 +277,38 @@ pub(crate) fn open(app: &AppHandle, info: &SourceInfo) -> Result<Opened, Error> 
     (info.app.open)(&info.path, &app.state::<Kept>())
 }
 
-/// Loads every dive of the configured dive log (off the UI thread: a dive log
-/// stored in iCloud may take a while to download).
+/// Loads the dives of the configured dive log that are shown: those of the
+/// diver in service (off the UI thread: a dive log stored in iCloud may take
+/// a while to download).
 #[tauri::command]
 pub(crate) async fn load_dives(app: AppHandle) -> Result<DiveLog, LoadError> {
     tauri::async_runtime::spawn_blocking(move || {
         let source = source_info(&app);
         let result = open(&app, &source).and_then(|o| {
             let log = &o.log;
-            Ok((o.format, log.capabilities(), log.dives()?, log.sites()?))
+            let shown = divers::show(log.dives()?, source.diver.as_deref());
+            Ok((o.format, log.capabilities(), shown, log.sites()?))
         });
         match &result {
-            Ok((_, _, dives, sites)) => log::info!(
+            Ok((_, _, shown, sites)) => log::info!(
                 "dive log {}: {} dives, {} sites",
                 source.path.display(),
-                dives.len(),
+                shown.dives.len(),
                 sites.len()
             ),
             Err(e) => log::warn!("dive log {} not read: {e:?}", source.path.display()),
         }
         match result {
-            Ok((format, capabilities, dives, sites)) => Ok(DiveLog {
+            Ok((format, capabilities, shown, sites)) => Ok(DiveLog {
                 source_units: source_units(&app, &source).into(),
                 source,
                 format,
                 capabilities,
-                dives,
+                dives: shown.dives,
+                divers: shown.divers,
+                diver: shown.diver,
+                choose_diver: shown.choose,
+                total_dives: shown.total,
                 sites,
             }),
             Err(error) => Err(LoadError { source, error }),
@@ -390,7 +425,8 @@ mod tests {
         let info = SourceInfo::of(&on(&subsurface::APP, Path::new("/x.xml")), OS, standard);
         assert_eq!(
             serde_json::to_value(&info).unwrap(),
-            serde_json::json!({"kind": "subsurface", "path": "/x.xml", "isDefaultPath": false})
+            serde_json::json!({"kind": "subsurface", "path": "/x.xml", "isDefaultPath": false,
+                "diver": null})
         );
         let named: LogId =
             serde_json::from_value(serde_json::json!({"kind": "macDive", "path": "/x"})).unwrap();
@@ -398,15 +434,88 @@ mod tests {
             named,
             LogId {
                 app: &macdive::APP,
-                path: "/x".into()
+                path: "/x".into(),
+                diver: None
             }
         );
         assert_eq!(
             serde_json::to_value(&named).unwrap(),
-            serde_json::json!({"kind": "macDive", "path": "/x"})
+            serde_json::json!({"kind": "macDive", "path": "/x", "diver": null})
         );
+        // The diver chosen is named too.
+        let ada: LogId = serde_json::from_value(
+            serde_json::json!({"kind": "macDive", "path": "/x", "diver": "Ada"}),
+        )
+        .unwrap();
+        assert_eq!(ada.diver.as_deref(), Some("Ada"));
         let unknown = serde_json::json!({"kind": "blueDive", "path": "/x"});
         assert!(serde_json::from_value::<LogId>(unknown).is_err());
+    }
+
+    fn with_diver(mut s: Settings, app: &DiveApp, name: &str) -> Settings {
+        s.source.set_diver(app, Some(name.into()));
+        s
+    }
+
+    #[test]
+    fn another_diver_is_another_log() {
+        let base = on(&subsurface::APP, Path::new("/Logs/a.xml"));
+        let ada = with_diver(base.clone(), &subsurface::APP, "Ada");
+        let max = with_diver(base.clone(), &subsurface::APP, "Max");
+        let shown = SourceInfo::of(&ada, OS, standard).id();
+        assert_eq!(shown.diver.as_deref(), Some("Ada"));
+        assert!(shown.check(&SourceInfo::of(&ada, OS, standard)).is_ok());
+        assert_eq!(
+            shown.check(&SourceInfo::of(&max, OS, standard)),
+            Err(LogChanged)
+        );
+        assert_eq!(
+            shown.check(&SourceInfo::of(&base, OS, standard)),
+            Err(LogChanged),
+            "no choice is not Ada"
+        );
+        // A blank name is no choice.
+        let blank = with_diver(base.clone(), &subsurface::APP, "   ");
+        assert_eq!(SourceInfo::of(&blank, OS, standard).diver, None);
+    }
+
+    #[test]
+    fn a_log_id_without_a_diver_reads_as_none() {
+        let id: LogId =
+            serde_json::from_value(serde_json::json!({"kind": "subsurface", "path": "/x.xml"}))
+                .unwrap();
+        assert_eq!(id.diver, None);
+    }
+
+    #[test]
+    fn the_diver_cannot_change_during_a_write_but_another_applications_can() {
+        let start = with_diver(
+            on(&subsurface::APP, Path::new("/Logs/a.xml")),
+            &subsurface::APP,
+            "Ada",
+        );
+        let to_max = |s: &mut Settings| s.source.set_diver(&subsurface::APP, Some("Max".into()));
+        let mut s = start.clone();
+        assert_eq!(
+            guarded_change(true, &mut s, to_max, log_of),
+            Err(WriteInProgress)
+        );
+        assert_eq!(s, start, "nothing changed");
+        // The same through an import, refused whole.
+        let mut imported = with_diver(start.clone(), &subsurface::APP, "Max");
+        imported.units.depth = DepthChoice::Feet;
+        assert_eq!(
+            guarded_change(true, &mut s, |s| s.replace_with(imported), log_of),
+            Err(WriteInProgress)
+        );
+        assert_eq!(s, start, "units untouched too");
+        // Another application's diver is not this log.
+        let other = |s: &mut Settings| s.source.set_diver(&macdive::APP, Some("Max".into()));
+        assert_eq!(guarded_change(true, &mut s, other, log_of), Ok(()));
+        assert_eq!(s.source.diver(&macdive::APP), Some("Max"));
+        // Without a write, the diver changes.
+        assert_eq!(guarded_change(false, &mut s, to_max, log_of), Ok(()));
+        assert_eq!(s.source.diver(&subsurface::APP), Some("Max"));
     }
 
     /// What the actions do: a read (profile, photo search) checks the log
@@ -435,7 +544,7 @@ mod tests {
         assert!(accepted(&writes, &shown, &settings_dir));
 
         // The dive application saves the log again: new content, new
-        // modification time. Only application and location count.
+        // modification time. Only application, location and diver count.
         std::fs::write(&file, "<divelog><dives/></divelog>").unwrap();
         std::fs::File::options()
             .write(true)

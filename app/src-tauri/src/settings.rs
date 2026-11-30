@@ -306,6 +306,17 @@ mod tests {
         let refused = change_unless_writing(&writes, &dir, log_of, |s| s.replace_with(imported));
         assert!(matches!(refused, Err(ChangeError::WriteInProgress)));
         assert_eq!(Settings::load(&dir).units.depth, DepthChoice::Source);
+        // An import naming another diver is refused whole too.
+        let mut imported = Settings::load(&dir);
+        imported
+            .source
+            .set_diver(&subsurface::APP, Some("Ada".into()));
+        imported.units.depth = DepthChoice::Feet;
+        let refused = change_unless_writing(&writes, &dir, log_of, |s| s.replace_with(imported));
+        assert!(matches!(refused, Err(ChangeError::WriteInProgress)));
+        let after = Settings::load(&dir);
+        assert_eq!(after.source.diver(&subsurface::APP), None);
+        assert_eq!(after.units.depth, DepthChoice::Source);
         // Other settings may change meanwhile.
         change_unless_writing(&writes, &dir, log_of, |s| s.units.depth = DepthChoice::Feet)
             .unwrap();

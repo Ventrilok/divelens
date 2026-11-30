@@ -16,7 +16,9 @@ use serde::de::DeserializeOwned;
 use serde::{Deserialize, Deserializer, Serialize};
 
 pub const FILE_NAME: &str = "settings.json";
-/// 4: one location per application, in `source.locations`.
+/// 4: one location per application, in `source.locations`; the diver chosen
+/// for each, in `source.divers` (added without a new version: a file without
+/// it reads as no choice).
 const CURRENT_VERSION: u32 = 4;
 
 /// Name of the collection set "Create collections" uses by default
@@ -37,8 +39,9 @@ where
     Ok(T::deserialize(value).unwrap_or_default())
 }
 
-/// The dive application chosen, and the log location chosen for each
-/// application (spec F2: switching back finds the previous location again).
+/// The dive application chosen, and the log location and the diver chosen
+/// for each application (spec F2: switching back finds the previous location
+/// again).
 /// Applications are those of `divelens_core::apps`, named by their id.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -51,6 +54,10 @@ pub struct Source {
     /// one uses its standard location. Those of applications this version
     /// does not know are kept.
     pub locations: BTreeMap<String, PathBuf>,
+    /// Diver chosen for each application, by id: whose dives its log shows
+    /// when it holds several. May name somebody no longer in the log. Those
+    /// of applications this version does not know are kept.
+    pub divers: BTreeMap<String, String>,
 }
 
 /// Where versions 1 to 3 of the file kept each application's location, one
@@ -68,13 +75,15 @@ impl Default for Source {
         Source {
             kind: apps::in_use("", Os::current()).id.into(),
             locations: BTreeMap::new(),
+            divers: BTreeMap::new(),
         }
     }
 }
 
 /// Reads every version of the file. A value that does not read takes its
 /// default without losing the others: a location that is not a path (`null`
-/// included) is the standard one, the other locations stay.
+/// included) is the standard one, the other locations stay; likewise for a
+/// diver that is not text.
 impl<'de> Deserialize<'de> for Source {
     fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
         use serde_json::Value;
@@ -95,7 +104,17 @@ impl<'de> Deserialize<'de> for Source {
                 locations.entry(id.into()).or_insert_with(|| path.into());
             }
         }
-        Ok(Source { kind, locations })
+        let divers: BTreeMap<String, String> = field("divers")
+            .and_then(Value::as_object)
+            .into_iter()
+            .flatten()
+            .filter_map(|(id, name)| Some((id.clone(), name.as_str()?.to_string())))
+            .collect();
+        Ok(Source {
+            kind,
+            locations,
+            divers,
+        })
     }
 }
 
@@ -116,6 +135,23 @@ impl Source {
         match path {
             Some(path) => self.locations.insert(app.id.into(), path),
             None => self.locations.remove(app.id),
+        };
+    }
+
+    /// Diver chosen for `app`, trimmed; `None`: no choice (a blank name
+    /// counts as none).
+    pub fn diver(&self, app: &DiveApp) -> Option<&str> {
+        let name = self.divers.get(app.id)?.trim();
+        (!name.is_empty()).then_some(name)
+    }
+
+    /// Chooses `app`'s diver; `None` or a blank name: no choice.
+    // Used by the screens (next commit); tests until then.
+    #[allow(dead_code)]
+    pub fn set_diver(&mut self, app: &DiveApp, name: Option<String>) {
+        match name.as_deref().map(str::trim).filter(|n| !n.is_empty()) {
+            Some(name) => self.divers.insert(app.id.into(), name.to_string()),
+            None => self.divers.remove(app.id),
         };
     }
 }
@@ -503,7 +539,7 @@ mod tests {
             s.source.locations,
             locations(&[("macDive", "/A.sqlite"), ("subsurface", "/Logs/diver.ssrf")])
         );
-        // Saved in today's form: one list of locations, nothing else.
+        // Saved in today's form: one list of locations, one of divers (empty).
         Settings::update(&dir, |s| s.log_level = LogLevel::Detailed).unwrap();
         let file: serde_json::Value =
             serde_json::from_str(&std::fs::read_to_string(dir.join(FILE_NAME)).unwrap()).unwrap();
@@ -511,7 +547,8 @@ mod tests {
         assert_eq!(
             file["source"],
             serde_json::json!({"kind": "subsurface",
-                "locations": {"macDive": "/A.sqlite", "subsurface": "/Logs/diver.ssrf"}})
+                "locations": {"macDive": "/A.sqlite", "subsurface": "/Logs/diver.ssrf"},
+                "divers": {}})
         );
         assert_eq!(Settings::load(&dir).source, s.source);
         std::fs::remove_dir_all(dir).unwrap();
@@ -604,6 +641,62 @@ mod tests {
         for (_, id) in OLD_LOCATIONS {
             assert!(apps::by_id(id).is_some(), "{id}");
         }
+    }
+
+    #[test]
+    fn a_version_4_file_without_divers_reads_with_none() {
+        let s: Settings = serde_json::from_str(
+            r#"{"version":4,"source":{"kind":"subsurface","locations":{"subsurface":"/x.xml"}}}"#,
+        )
+        .unwrap();
+        assert!(s.source.divers.is_empty());
+        assert_eq!(s.source.diver(&subsurface::APP), None);
+    }
+
+    #[test]
+    fn one_diver_per_application_is_kept_and_exported() {
+        let mut s = Settings::default();
+        s.source.set_diver(&subsurface::APP, Some(" Ada ".into()));
+        s.source.set_diver(&macdive::APP, Some("Max".into()));
+        assert_eq!(s.source.diver(&subsurface::APP), Some("Ada"), "trimmed");
+        assert_eq!(s.source.diver(&macdive::APP), Some("Max"));
+        // A newer version's application keeps its diver.
+        s.source.divers.insert("blueDive".into(), "Zoe".into());
+        let read = Settings::from_export(&s.to_export()).unwrap();
+        assert_eq!(read.source.divers, s.source.divers);
+        let dir = dir("divers");
+        Settings::update(&dir, |t| *t = s.clone()).unwrap();
+        assert_eq!(Settings::load(&dir).source, s.source);
+        std::fs::remove_dir_all(dir).unwrap();
+        // No choice, or a blank name, removes the entry.
+        s.source.set_diver(&subsurface::APP, None);
+        s.source.set_diver(&macdive::APP, Some("  ".into()));
+        assert_eq!(s.source.diver(&subsurface::APP), None);
+        assert_eq!(s.source.diver(&macdive::APP), None);
+        assert_eq!(s.source.divers.len(), 1, "only blueDive's is left");
+        // Hand-edited blank: no choice.
+        s.source.divers.insert("subsurface".into(), "   ".into());
+        assert_eq!(s.source.diver(&subsurface::APP), None);
+    }
+
+    #[test]
+    fn a_diver_that_is_not_text_is_ignored_without_losing_the_others() {
+        let s: Settings = serde_json::from_str(
+            r#"{"source":{"kind":"subsurface","divers":{"macDive":3,"subsurface":"Ada",
+                "blueDive":null,"other":"Max"}}}"#,
+        )
+        .unwrap();
+        assert_eq!(
+            s.source.divers,
+            BTreeMap::from([
+                ("other".to_string(), "Max".to_string()),
+                ("subsurface".to_string(), "Ada".to_string())
+            ])
+        );
+        let s: Settings =
+            serde_json::from_str(r#"{"source":{"kind":"subsurface","divers":"Ada"}}"#).unwrap();
+        assert!(s.source.divers.is_empty());
+        assert_eq!(s.source.kind, "subsurface");
     }
 
     #[test]
@@ -716,6 +809,7 @@ mod tests {
                     ("macDive", "/Dives/MacDive.sqlite"),
                     ("subsurface", "/Dives/diver.ssrf"),
                 ]),
+                divers: BTreeMap::new(),
             },
             units: UnitChoices {
                 depth: DepthChoice::Feet,
@@ -940,6 +1034,7 @@ mod tests {
             source: Source {
                 kind: "macDive".into(),
                 locations: locations(&[("macDive", "/Chosen.sqlite")]),
+                divers: BTreeMap::new(),
             },
             dive_sort: Some(DiveSort::Depth),
             ..Settings::default()
