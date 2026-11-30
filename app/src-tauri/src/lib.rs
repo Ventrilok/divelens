@@ -2,6 +2,9 @@ mod applog;
 mod apply;
 mod collections;
 mod dive_log;
+// The next commit uses it (whose dives `load_dives` sends).
+#[allow(dead_code)]
+mod divers;
 mod files;
 mod lightroom;
 mod settings;
