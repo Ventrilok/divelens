@@ -67,6 +67,8 @@ Si l'application est déjà ouverte, le menu ramène sa fenêtre au premier plan
 
 Lightroom doit rester ouvert pendant que vous utilisez l'application. La première fois, passez par les **Réglages** (section 9) : l'application de plongée et l'emplacement de votre carnet.
 
+Si votre carnet MacDive contient les plongées de plusieurs plongeurs, Dive Lens demande d'abord lequel (voir « Quel plongeur ? » plus bas).
+
 ### La fenêtre
 
 - **En haut** : Dive Lens à gauche ; à droite, la roue dentée ouvre les **Réglages** (section 9). Elle est grisée pendant que Dive Lens écrit dans Lightroom.
@@ -75,9 +77,18 @@ Lightroom doit rester ouvert pendant que vous utilisez l'application. La premiè
   - **Catalogue :** le nom du catalogue ouvert dans Lightroom ;
   - **Taille du catalogue :** le nombre de photos qu'il contient, recompté chaque fois que vous revenez à l'étape 1 ;
   - **Photos sélectionnées :** combien sont sélectionnées dans Lightroom, en direct (**aucune** quand il n'y en a pas).
-- À droite de la barre d'état, votre carnet : **Application de carnet :** MacDive ou Subsurface, et **Plongées enregistrées :** combien de plongées il contient.
+- À droite de la barre d'état, votre carnet : **Application de carnet :** MacDive ou Subsurface ; **Plongeur :** le plongeur dont les plongées sont montrées (MacDive seulement, et absent tant qu'aucun plongeur n'est choisi, ou quand le carnet n'en a pas) ; et **Plongées enregistrées :** combien de plongées sont montrées.
 
 Si la barre d'état affiche **Lightroom déconnecté**, rien ne peut être écrit : vérifiez que Lightroom est ouvert et que le module est activé dans le gestionnaire de modules externes. Si elle affiche **Redémarrez Lightroom**, Dive Lens a été mis à jour pendant que Lightroom était ouvert : quittez Lightroom et relancez-le.
+
+### Quel plongeur ?
+
+Dive Lens montre les plongées d'un seul plongeur à la fois. Quand votre carnet MacDive contient les plongées de plusieurs plongeurs et qu'aucun n'est encore choisi, un écran remplace le parcours, à la première ouverture de Dive Lens ou quand vous choisissez un carnet :
+
+- le titre « Quel plongeur ? » et le texte « Ce carnet contient les plongées de plusieurs plongeurs. Dive Lens n'en montre qu'un à la fois. Vous pourrez en changer dans Réglages. » ;
+- une ligne par plongeur, avec son nombre de plongées. Personne n'est présélectionné, et **Continuer** reste grisé jusqu'à votre choix.
+
+Vous pouvez changer de plongeur plus tard dans les **Réglages** (section 9), qui restent accessibles depuis cet écran. Le même écran revient quand le plongeur choisi n'est plus dans le carnet. Avec un seul plongeur, aucune question. Subsurface n'a pas de plongeurs : rien ne change.
 
 ---
 
@@ -102,7 +113,7 @@ Choisir l'autre chemin à l'étape 1 fait repartir de zéro les étapes suivante
 
 ### Étape 2 — Plongées
 
-La liste montre toutes les plongées de votre carnet, regroupées par mois. Cherchez par numéro, site, lieu ou pays, et affinez avec les filtres (**Période**, **Pays**, **Profondeur**, **Note**, **Avec courbe**, **Avec GPS**, **Avec notes**). **Trier** ordonne la liste (**Plus récentes d'abord**, **Plus anciennes d'abord**, **Profondeur max**) ; Dive Lens retient votre choix. Un clic sur une plongée affiche sa fiche à droite : courbe, durée, profondeur max, températures, note, GPS du site avec une carte, et vos notes.
+La liste montre toutes les plongées de votre carnet (celles du plongeur choisi, si votre carnet en compte plusieurs), regroupées par mois. Cherchez par numéro, site, lieu ou pays, et affinez avec les filtres (**Période**, **Pays**, **Profondeur**, **Note**, **Avec courbe**, **Avec GPS**, **Avec notes**). **Trier** ordonne la liste (**Plus récentes d'abord**, **Plus anciennes d'abord**, **Profondeur max**) ; Dive Lens retient votre choix. Un clic sur une plongée affiche sa fiche à droite : courbe, durée, profondeur max, températures, note, GPS du site avec une carte, et vos notes.
 
 Chaque ligne se termine par trois repères, affichés seulement quand la plongée en a : **Courbe**, **GPS** (son site a une position GPS) et **Notes**. Sinon la case reste vide. Survolez un repère pour le lire, par exemple « GPS du site disponible ». La colonne **GPS** et le filtre **Avec GPS** n'apparaissent que si l'application de plongée donne la position des sites, comme MacDive et Subsurface.
 
@@ -370,10 +381,11 @@ Chaque modification est enregistrée immédiatement.
 
 **Carnet de plongée**
 - **Application** : MacDive ou Subsurface. Seules les applications disponibles sur votre système sont proposées : sur Windows, Subsurface. L'application se change seulement ici, jamais depuis le parcours.
-- **Base MacDive** / **Carnet Subsurface** : l'emplacement standard est utilisé, sauf si vous en choisissez un autre. Un carnet Subsurface est soit un fichier (.xml ou .ssrf), soit le dossier de son stockage git (le stockage en ligne en garde une copie sur votre ordinateur). Sous l'emplacement, Dive Lens indique si le carnet est valide et combien il contient de plongées et de sites.
+- **Base MacDive** / **Carnet Subsurface** : l'emplacement standard est utilisé, sauf si vous en choisissez un autre. Un carnet Subsurface est soit un fichier (.xml ou .ssrf), soit le dossier de son stockage git (le stockage en ligne en garde une copie sur votre ordinateur). Sous l'emplacement, Dive Lens indique si le carnet est valide et combien il contient de plongées et de sites. Le nombre de plongées est celui du plongeur montré, dès qu'un plongeur est choisi ; les sites sont ceux de tout le carnet.
 - Chaque application garde son emplacement : passer de l'une à l'autre puis revenir retrouve le vôtre.
-- **Un seul carnet à la fois.** Changer d'application ou de carnet fait repartir le parcours à l'étape 1, sans rien de choisi : aucune plongée cochée ni choisie, horloges et options oubliées. C'est vrai quelle que soit la façon dont le carnet change : ici, par un import des réglages, depuis l'écran affiché quand le carnet ne peut pas être lu, ou quand Dive Lens reprend les réglages de l'ancien module en se connectant à Lightroom (section 1).
-- Pendant que Dive Lens écrit dans Lightroom, le carnet ne peut pas changer : **Application**, **Choisir…** (ou **Choisir un fichier…** / **Choisir un dossier…**), **Emplacement standard**, **Importer…** et **Remplacer** sont grisés, avec la mention « Écriture dans Lightroom en cours : le carnet de plongée pourra être changé une fois celle-ci terminée. »
+- **Plongeur** (MacDive) : « Dive Lens montre les plongées d'un seul plongeur à la fois. Celles sans plongeur restent visibles. » Une liste quand le carnet en compte plusieurs, le nom seul quand il n'en compte qu'un, pas de ligne quand il n'en compte aucun. Seuls les plongeurs qui ont des plongées sont proposés. Tant que vous n'avez pas choisi, la ligne affiche **Choisir…** et les nombres comptent toutes les plongées du carnet. Le choix est retenu pour chaque application.
+- **Un seul carnet à la fois.** Changer d'application, de carnet ou de plongeur fait repartir le parcours à l'étape 1, sans rien de choisi : aucune plongée cochée ni choisie, horloges et options oubliées. C'est vrai quelle que soit la façon dont le carnet change : ici, par un import des réglages, depuis l'écran affiché quand le carnet ne peut pas être lu, ou quand Dive Lens reprend les réglages de l'ancien module en se connectant à Lightroom (section 1).
+- Pendant que Dive Lens écrit dans Lightroom, le carnet ne peut pas changer : **Application**, **Plongeur**, **Choisir…** (ou **Choisir un fichier…** / **Choisir un dossier…**), **Emplacement standard**, **Importer…** et **Remplacer** sont grisés, avec la mention « Écriture dans Lightroom en cours : le carnet de plongée pourra être changé une fois celle-ci terminée. »
 
 **Affichage**
 - **Langue** : par défaut, celle du système. Les menus et les champs dans Lightroom suivent la langue de Lightroom.
@@ -392,7 +404,7 @@ Chaque modification est enregistrée immédiatement.
 
 **Sauvegarde des réglages**
 - **Exporter ou importer** : pour retrouver vos réglages sur un autre ordinateur, ou après une réinstallation.
-- **Exporter…** les enregistre dans un fichier, nommé « Réglages Dive Lens.json » sauf si vous choisissez un autre nom. Le fichier contient : l'application de plongée et l'emplacement du carnet de chacune, la langue, les unités, l'emplacement des collections, la vérification automatique des mises à jour, le niveau du journal et l'ordre de la liste des plongées. Les décalages d'horloge retenus pour chaque appareil n'y figurent pas : ils restent sur cet ordinateur.
+- **Exporter…** les enregistre dans un fichier, nommé « Réglages Dive Lens.json » sauf si vous choisissez un autre nom. Le fichier contient : l'application de plongée, l'emplacement du carnet et le nom du plongeur choisi de chacune, la langue, les unités, l'emplacement des collections, la vérification automatique des mises à jour, le niveau du journal et l'ordre de la liste des plongées. Les décalages d'horloge retenus pour chaque appareil n'y figurent pas : ils restent sur cet ordinateur.
 - **Importer…** demande confirmation avant de rien changer : **Remplacer** met les réglages du fichier à la place de tous ceux de cet écran, **Annuler** les laisse tels quels.
 - Si le carnet du fichier n'est pas sur cet ordinateur, Dive Lens le signale et garde son emplacement jusqu'à ce que vous indiquiez le bon (**Choisir…**, ou **Choisir un fichier…** / **Choisir un dossier…** pour Subsurface). Si l'ensemble de collections choisi dans **Placer dans** n'est pas dans ce catalogue, l'étape 4 le signale tant que **Créer les collections** est cochée : choisissez un autre emplacement dans les réglages.
 - Un fichier venu d'un Mac réglé sur MacDive, importé sur Windows : Dive Lens utilise Subsurface, l'application disponible sur Windows, et garde l'emplacement MacDive : ces réglages, exportés à nouveau puis importés sur un Mac, y utilisent toujours MacDive.
