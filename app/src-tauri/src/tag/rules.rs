@@ -112,17 +112,19 @@ pub(super) fn apply_per_photo(
 
 /// Where the selection goes when the collections are ticked: the collection
 /// of the chosen dive, named as the catalog path names it. Without the
-/// tick, or without a dive to name it, no collection. `settings` gives the
-/// collection settings' parent and group, read only when a collection goes.
+/// tick, or without a dive to name it, no collection. `no_site` is the bare
+/// text that names a dive without a site. `settings` gives the collection
+/// settings' parent and group, read only when a collection goes.
 pub(super) fn collection_place(
     collections: bool,
     dive: Option<&Dive>,
+    no_site: &str,
     settings: impl FnOnce() -> (Vec<String>, Option<String>),
 ) -> Option<CollectionPlace> {
     let dive = dive.filter(|_| collections)?;
     let (parent, group) = settings();
     Some(CollectionPlace {
-        name: collection_name(dive),
+        name: collection_name(dive, no_site),
         parent,
         group,
     })
@@ -557,9 +559,9 @@ mod tests {
         let d = dive("A", 701);
         let settings = || (vec!["Trips".to_string()], Some("Dive Lens".to_string()));
         assert_eq!(
-            collection_place(true, Some(&d), settings),
+            collection_place(true, Some(&d), "Site inconnu", settings),
             Some(CollectionPlace {
-                name: collection_name(&d),
+                name: collection_name(&d, "Site inconnu"),
                 parent: vec!["Trips".into()],
                 group: Some("Dive Lens".into()),
             })
@@ -567,13 +569,21 @@ mod tests {
         // No dive to name it, or the collections unticked: no collection,
         // and the settings are not read.
         assert_eq!(
-            collection_place(true, None, || panic!("settings read")),
+            collection_place(true, None, "Site inconnu", || panic!("settings read")),
             None
         );
         assert_eq!(
-            collection_place(false, Some(&d), || panic!("settings read")),
+            collection_place(false, Some(&d), "Site inconnu", || panic!("settings read")),
             None
         );
+    }
+
+    #[test]
+    fn a_dive_without_a_site_is_named_with_the_no_site_text() {
+        let mut d = dive("A", 14);
+        d.site = Site::default();
+        let place = collection_place(true, Some(&d), "Site inconnu", || (vec![], None));
+        assert_eq!(place.unwrap().name, "14 - <Site inconnu>");
     }
 
     #[test]

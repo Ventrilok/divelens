@@ -161,14 +161,17 @@ pub fn photo_tags(
 }
 
 /// Name of a dive's collection: "<number> - <site>", as the previous plugin
-/// named them. A dive without a number or a site uses what it has; one with
-/// neither is named after its start.
-pub fn collection_name(dive: &Dive) -> String {
-    match (dive.number, dive.site.name.as_deref()) {
-        (Some(n), Some(site)) => format!("{n} - {site}"),
-        (Some(n), None) => n.to_string(),
-        (None, Some(site)) => format!("{} - {site}", dive.start.format("%Y-%m-%d %H:%M")),
-        (None, None) => dive.start.format("%Y-%m-%d %H:%M").to_string(),
+/// named them. A dive without a number uses its start instead. A dive without
+/// a site gets `no_site` (the bare text, in the interface language) between
+/// angle brackets, which tell it from a real site name.
+pub fn collection_name(dive: &Dive, no_site: &str) -> String {
+    let head = match dive.number {
+        Some(n) => n.to_string(),
+        None => dive.start.format("%Y-%m-%d %H:%M").to_string(),
+    };
+    match dive.site.name.as_deref() {
+        Some(site) => format!("{head} - {site}"),
+        None => format!("{head} - <{no_site}>"),
     }
 }
 
@@ -350,13 +353,20 @@ mod tests {
     #[test]
     fn collection_names() {
         let mut d = dive();
-        assert_eq!(collection_name(&d), "700 - Coral Garden");
+        assert_eq!(collection_name(&d, "Site inconnu"), "700 - Coral Garden");
         d.site.name = None;
-        assert_eq!(collection_name(&d), "700");
+        assert_eq!(collection_name(&d, "Site inconnu"), "700 - <Site inconnu>");
+        assert_eq!(collection_name(&d, "Unknown site"), "700 - <Unknown site>");
         d.number = None;
-        assert_eq!(collection_name(&d), "2025-12-30 09:00");
+        assert_eq!(
+            collection_name(&d, "Unbekannter Tauchplatz"),
+            "2025-12-30 09:00 - <Unbekannter Tauchplatz>"
+        );
         d.site.name = Some("Coral Garden".into());
-        assert_eq!(collection_name(&d), "2025-12-30 09:00 - Coral Garden");
+        assert_eq!(
+            collection_name(&d, "Site inconnu"),
+            "2025-12-30 09:00 - Coral Garden"
+        );
     }
 
     #[test]

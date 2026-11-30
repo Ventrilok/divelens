@@ -158,7 +158,9 @@ pub(crate) struct CollectionsResult {
 /// dive log the screen shows, is not theirs or no longer the configured one.
 /// `options`, what the diver ticked, alone decide what is written, the
 /// altitude included; `other_site` is a site of the log for every photo
-/// instead of each dive's own (`None`: each dive's own).
+/// instead of each dive's own (`None`: each dive's own); `no_site` is the
+/// bare text, in the interface language, that names the collection of a
+/// dive without a site.
 #[tauri::command]
 pub(crate) async fn apply_collections(
     app: AppHandle,
@@ -167,6 +169,7 @@ pub(crate) async fn apply_collections(
     choices: Choices,
     options: WriteOptions,
     other_site: Option<LocationChoice>,
+    no_site: String,
 ) -> Result<CollectionsResult, ApplyError> {
     tauri::async_runtime::spawn_blocking(move || {
         let writes = app.state::<Writes>();
@@ -177,7 +180,7 @@ pub(crate) async fn apply_collections(
             let searches = state.searches.lock().expect("collections");
             let session = searches.get(search).ok_or(ApplyError::NoPhotos)?;
             let mut request = session
-                .write_request(&log, &choices, units)?
+                .write_request(&log, &choices, units, &no_site)?
                 .map_err(|detail| ApplyError::Source { detail })?;
             let place = Settings::load(&config_dir(&app)).collections;
             request.group = place.group_name();
@@ -436,6 +439,24 @@ mod tests {
     }
 
     #[test]
+    fn another_site_keeps_the_dive_collection_name() {
+        let other = LocationTags::new(&dive("C", "Shark Reef").site, None, None);
+        let mut got = request();
+        got.groups[0].collection = Some("14 - <Site inconnu>".into());
+        with_options(
+            &mut got,
+            &options(true, false, true, true, true),
+            Some(&other),
+        )
+        .unwrap();
+        assert_eq!(
+            got.groups[0].collection.as_deref(),
+            Some("14 - <Site inconnu>")
+        );
+        assert_eq!(got.groups[0].location.as_ref(), Some(&other));
+    }
+
+    #[test]
     fn nothing_ticked_is_refused() {
         let mut got = request();
         let none = options(false, true, false, false, false);
@@ -557,7 +578,13 @@ mod tests {
             ])
         };
         let request = session
-            .request(&choices, Units::default(), "Subsurface", ramp)
+            .request(
+                &choices,
+                Units::default(),
+                "Subsurface",
+                "Unknown site",
+                ramp,
+            )
             .unwrap();
         (request, session.preview(&choices))
     }

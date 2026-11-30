@@ -151,12 +151,13 @@ impl Session {
         log: &LogId,
         choices: &Choices,
         units: Units,
+        no_site: &str,
     ) -> Result<Result<CollectionsRequest, Error>, LogChanged> {
         let kept = self.log.as_ref().ok_or(LogChanged)?;
         if kept != log {
             return Err(LogChanged);
         }
-        Ok(self.request(choices, units, kept.app.name, |d| {
+        Ok(self.request(choices, units, kept.app.name, no_site, |d| {
             self.profiles.get(&d.id).cloned().unwrap_or(Ok(Vec::new()))
         }))
     }
@@ -275,12 +276,14 @@ impl Session {
 
     /// The write request. `profile` gives a dive's profile (only asked for
     /// dives with photos taken during the dive); `source` names the dive
-    /// application.
+    /// application; `no_site` is the bare text that names the collection of
+    /// a dive without a site.
     pub fn request(
         &self,
         choices: &Choices,
         units: Units,
         source: &str,
+        no_site: &str,
         mut profile: impl FnMut(&Dive) -> Result<Vec<Sample>, Error>,
     ) -> Result<CollectionsRequest, Error> {
         let mut profiles: HashMap<usize, Vec<Sample>> = HashMap::new();
@@ -310,7 +313,7 @@ impl Session {
             .zip(photos)
             .filter(|(_, photos)| !photos.is_empty())
             .map(|(dive, photos)| CollectionGroup {
-                collection: Some(matching::collection_name(dive)),
+                collection: Some(matching::collection_name(dive, no_site)),
                 dive: Some(DiveTags::new(dive, units, source)),
                 location: Some(LocationTags::new(&dive.site, None, None)),
                 photos,
@@ -486,25 +489,63 @@ mod tests {
     }
 
     #[test]
+    fn request_names_a_dive_without_a_site() {
+        let mut s = session(&Offsets::default());
+        // Dive 701 (A) has no site at all; dive 702 (B) has a position only.
+        s.dives[0].site = Site::default();
+        s.dives[1].site = Site {
+            lat: Some(12.5),
+            lon: Some(-45.25),
+            ..Site::default()
+        };
+        let request = s
+            .request(
+                &choices(10),
+                Units::default(),
+                "Subsurface",
+                "Site inconnu",
+                |_| Ok(Vec::new()),
+            )
+            .unwrap();
+        let a = &request.groups[0];
+        assert_eq!(a.collection.as_deref(), Some("701 - <Site inconnu>"));
+        let place = a.location.as_ref().unwrap();
+        assert_eq!(
+            (&place.country, &place.city, &place.location),
+            (&None, &None, &None)
+        );
+        let b = &request.groups[1];
+        assert_eq!(b.collection.as_deref(), Some("702 - <Site inconnu>"));
+        let gps = b.location.as_ref().unwrap();
+        assert_eq!((gps.lat, gps.lon), (Some(12.5), Some(-45.25)));
+    }
+
+    #[test]
     fn request_groups_photos_by_dive_with_per_photo_values() {
         let s = session(&Offsets::default());
         let mut asked = Vec::new();
         let request = s
-            .request(&choices(10), Units::default(), "Subsurface", |d| {
-                asked.push(d.id.clone());
-                Ok(vec![
-                    Sample {
-                        time_s: 0,
-                        depth_m: 0.0,
-                        temp_c: Some(28.0),
-                    },
-                    Sample {
-                        time_s: 3000,
-                        depth_m: 30.0,
-                        temp_c: Some(26.0),
-                    },
-                ])
-            })
+            .request(
+                &choices(10),
+                Units::default(),
+                "Subsurface",
+                "Unknown site",
+                |d| {
+                    asked.push(d.id.clone());
+                    Ok(vec![
+                        Sample {
+                            time_s: 0,
+                            depth_m: 0.0,
+                            temp_c: Some(28.0),
+                        },
+                        Sample {
+                            time_s: 3000,
+                            depth_m: 30.0,
+                            temp_c: Some(26.0),
+                        },
+                    ])
+                },
+            )
             .unwrap();
         assert_eq!(
             asked,
@@ -568,7 +609,7 @@ mod tests {
             HashMap::from([("A".to_string(), Ok(ramp(30.0)))]),
         );
         let request = s
-            .write_request(&read, &choices(10), Units::default())
+            .write_request(&read, &choices(10), Units::default(), "Unknown site")
             .expect("same log")
             .unwrap();
         // The profile read with the dives: photo 1, 300 s in, 3.0 m.
@@ -593,18 +634,18 @@ mod tests {
         );
         let elsewhere = log(&subsurface::APP, "/Logs/other.xml");
         assert!(matches!(
-            s.write_request(&elsewhere, &choices(10), Units::default()),
+            s.write_request(&elsewhere, &choices(10), Units::default(), "Unknown site"),
             Err(LogChanged)
         ));
         let other_app = log(&macdive::APP, "/Logs/diver.xml");
         assert!(matches!(
-            s.write_request(&other_app, &choices(10), Units::default()),
+            s.write_request(&other_app, &choices(10), Units::default(), "Unknown site"),
             Err(LogChanged)
         ));
         // Dives of unknown origin are never written.
         let unknown = session(&Offsets::default());
         assert!(matches!(
-            unknown.write_request(&read, &choices(10), Units::default()),
+            unknown.write_request(&read, &choices(10), Units::default(), "Unknown site"),
             Err(LogChanged)
         ));
     }
@@ -618,7 +659,7 @@ mod tests {
         );
         // Dive A gets photos taken during the dive: its profile is needed.
         assert!(matches!(
-            s.write_request(&read, &choices(0), Units::default()),
+            s.write_request(&read, &choices(0), Units::default(), "Unknown site"),
             Ok(Err(Error::BadProfile(_)))
         ));
         // Only a photo at the surface before dive A (GoPro 09:20 − 25 min,
@@ -629,7 +670,7 @@ mod tests {
             margin_min: 10,
         };
         let request = s
-            .write_request(&read, &c, Units::default())
+            .write_request(&read, &c, Units::default(), "Unknown site")
             .unwrap()
             .unwrap();
         assert_eq!(request.groups.len(), 1);
@@ -697,7 +738,7 @@ mod tests {
         );
         let kept = searches.get(newer).expect("the screen's search");
         let request = kept
-            .write_request(&read, &choices(0), Units::default())
+            .write_request(&read, &choices(0), Units::default(), "Unknown site")
             .unwrap()
             .unwrap();
         let written: Vec<_> = request

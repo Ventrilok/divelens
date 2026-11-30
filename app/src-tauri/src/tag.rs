@@ -58,6 +58,9 @@ pub(crate) struct TagChoice {
     /// What the diver ticked: it alone decides what is written, the
     /// altitude included.
     options: WriteOptions,
+    /// The bare text, in the interface language, that names the collection
+    /// of a dive without a site.
+    no_site: String,
 }
 
 /// What Apply wrote on the selection path: the number of photos tagged, of which
@@ -114,11 +117,16 @@ fn tag_request(
     let ticked = rules::Ticked {
         kept: options.kept(),
         altitude: options.copies_altitude(),
-        collection: rules::collection_place(options.collections, dive.as_ref(), || {
-            let place = Settings::load(&config_dir(app)).collections;
-            let group = place.group_name();
-            (place.parent, group)
-        }),
+        collection: rules::collection_place(
+            options.collections,
+            dive.as_ref(),
+            &choice.no_site,
+            || {
+                let place = Settings::load(&config_dir(app)).collections;
+                let group = place.group_name();
+                (place.parent, group)
+            },
+        ),
     };
     let built = rules::build_request(
         dive,
