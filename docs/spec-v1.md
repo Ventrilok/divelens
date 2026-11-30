@@ -103,6 +103,8 @@ Application Dive Lens (Rust + Tauri)
 
 - Les champs Lightroom standard remplis : **pays** ← pays du site, **ville** ← lieu du site, **lieu** ← nom du site, **GPS** ← coordonnées du site.
 - Le groupe de collections **« Dive Lens »** et le nom des collections **« numéro – site »**. « Dive Lens » (avec une espace) reste l'emplacement **par défaut** ; l'utilisateur peut en choisir un autre dans les réglages (F2). **[Décidé, 2026-11-12]**
+  - Plongée sans site, pour toutes les applications : « numéro – <Site inconnu> », dans la langue de Dive Lens (EN « <Unknown site> », DE « <Unbekannter Tauchplatz> ») ; sans numéro, la date et l'heure de la plongée remplacent le numéro. Les photos ne reçoivent pas ce texte. **[Décidé, 2026-11-30]** Avant le 2026-11-30 : le numéro seul, ou la date seule.
+  - Aucune collection existante n'est renommée ni supprimée. Appliquer à nouveau une plongée sans site dont la collection porte l'ancien nom, ou un nom dans une autre langue, crée une nouvelle collection à côté. **[Décidé, 2026-11-30]**
 - Les réglages existants : emplacement de la base MacDive et ordre d'affichage, repris automatiquement (F2). Le niveau de journal de l'ancien plugin n'est pas repris : il était ignoré (journal toujours au maximum). Le réglage « nombre de plongées affichées » est **supprimé** : c'était un contournement de la lenteur de Lua et Lightroom. **[Décidé]**
 
 Les nouveaux champs (section 7) **s'ajoutent** sans rien renommer.
@@ -165,9 +167,10 @@ Au premier lancement, l'application reprend automatiquement les réglages exista
 - « Inclure les photos prises en surface » (marge) : **pas de ligne dans Réglages**. Elle se règle à l'étape 3 du chemin « catalogue » du parcours (F5), repart de **0 min** à chaque fois et n'est pas mémorisée : une marge oubliée ferait entrer en silence des photos du bateau dans les collections. **[Décidé, 2026-11-12]**
 - **Unités** : profondeur en mètres ou en pieds, température en °C ou en °F. **[Décidé]** Elles s'appliquent à l'affichage dans l'application et aux valeurs écrites dans les champs Dive Lens. L'altitude GPS (F7) reste toujours en mètres, c'est la norme du champ. Les photos déjà taguées gardent l'unité en vigueur au moment de l'application. **[Décidé, 2026-11-15]**
   - **Trois choix par unité [Décidé, 2026-11-12]** : « Comme MacDive » (valeur par défaut, avec l'unité qui en résulte entre parenthèses), ou forcée (mètres / pieds, °C / °F). Deux réglages séparés, car MacDive a un réglage « canadien » (pieds et °C).
-  - « Comme l'application de plongée » reprend les **préférences de l'application de plongée** choisie, pas du carnet (qui stocke toujours en métrique). Lecture seule, comme le carnet.
+  - « Comme l'application de plongée » reprend les **préférences de l'application de plongée** choisie, pas du carnet (ses valeurs sont lues puis ramenées en mètres et °C, section 8). Lecture seule, comme le carnet.
     - MacDive : préférence globale « unités » de MacDive : 0 = m et °C, 1 = ft et °F, 2 (canadien) = ft et °C ; toute autre valeur = m et °C.
     - Subsurface : ses réglages séparés de profondeur et de température (préférences sur Mac, registre sur Windows) ; absents = valeurs par défaut de Subsurface (métrique).
+    - BlueDive (source à venir, section 8) : ses réglages séparés de profondeur (`depthUnit` : `meters`, `feet`) et de température (`temperatureUnit` : `celsius`, `fahrenheit`, `kelvin`) ; absents = valeurs par défaut de BlueDive (m et °C). Dive Lens n'affiche pas les kelvins : un plongeur qui les a choisis dans BlueDive voit des °C. **[Décidé, 2026-11-30]**
     - Préférences introuvables (application absente, carnet copié d'un autre ordinateur) : m et °C.
 - **Langue** de l'interface : anglais et français en V1, ouverte à d'autres langues. Allemand ajouté le 2026-11-25 (application, textes des applications de plongée, module Lightroom, installateurs, guide), en « vous » (Sie), avec les noms de menus et de champs du Lightroom allemand ; relecture par un germanophone à faire. **[Décidé, 2026-11-25]** Par défaut la langue du système, modifiable dans les réglages. **[Décidé : multilingue, EN + FR, langue du système (2026-11-15)]** Le changement est immédiat, sans redémarrage. Il ne concerne que l'application : les menus Lightroom et les noms des champs Dive Lens suivent la langue de Lightroom. **[Décidé, 2026-11-12]**
 - **Emplacement des collections [Décidé, 2026-11-12]** : où l'option « Créer les collections » de l'étape 4 du parcours range les collections, dans les deux chemins (F5), en deux réglages.
@@ -296,7 +299,7 @@ Commun aux deux chemins :
   - Texte du bloc : « Écart entre l'heure de chaque appareil et celle du carnet de plongée. Appareils classés par nom ; ceux à vérifier sont en orange. » (EN « Difference between each camera's clock and the dive log's. Cameras sorted by name; those to check are in orange. »).
   - **Réglage du décalage [Décidé, 2026-11-14]** : pas de boutons −1 h / −1 min / +1 min / +1 h ; les cartes sont les mêmes dans les deux chemins, sans copie à part.
   - **« Suggérer pour tous »** (EN « Suggest for all ») : calcule le décalage de chaque appareil d'un coup, sans toucher aux appareils ignorés ni aux décalages réglés à la main. **[Décidé]** dans le chemin « catalogue » ; **[Proposé, 2026-11-24]** dans le chemin « sélection » (avant le 2026-11-24 : absent de Tagger la sélection).
-- **Aperçu par plongée** (EN « Preview by dive ») : colonnes « N° », « Site », « Plongée », « Photos », « Appareils », « Données par photo » ; dans la dernière, « Profondeur · temp. · temps », « Pas de courbe : infos de plongée seules », « Photos de surface seulement » ou, en orange, « Aucune photo — horloge changée ? » (textes et anglais de l'application d'avant le 2026-11-24).
+- **Aperçu par plongée** (EN « Preview by dive ») : colonnes « N° », « Site », « Plongée », « Photos », « Appareils », « Données par photo » ; dans la dernière, « Profondeur · temp. · temps », « Pas de courbe : infos de plongée seules », « Photos de surface seulement » ou, en orange, « Aucune photo — horloge changée ? » (textes et anglais de l'application d'avant le 2026-11-24). Colonne « Site » : « Site inconnu » pour une plongée sans site (avant le 2026-11-30 : « — »). **[Décidé, 2026-11-30]**
 
 Chemin « catalogue » : comme l'étape 2 de Créer les collections avant le 2026-11-24.
 
@@ -697,6 +700,46 @@ Contenu du format commun pour une plongée :
 ### Sources suivantes **[Décidé]**
 
 BlueDive et Submersion, après examen de leur stockage.
+
+#### BlueDive — examen en cours
+
+Seules les règles déjà décidées sont notées ici.
+
+**Unités [Décidé, 2026-11-30]** — deux informations distinctes, lues toutes les deux :
+
+- **Lire les valeurs** : chaque plongée porte l'unité dans laquelle ses valeurs sont enregistrées, celle de son import ou, pour une plongée saisie à la main, celle de l'affichage du moment. Le lecteur convertit plongée par plongée en mètres et °C.
+  - `importDistanceUnit` (`meters` ou `feet`) : profondeurs max et moyenne, altitude du site, profondeurs de la courbe. Toute autre valeur = mètres, comme dans BlueDive.
+  - `importTemperatureUnit` (`°c`, `°f` ou `°k`, aussi `celsius`, `fahrenheit` ou `kelvin`, sans tenir compte des majuscules) : toutes les températures, courbe comprise. Toute autre valeur = °C, comme dans BlueDive.
+- **Afficher et écrire sur les photos** : les réglages `depthUnit` et `temperatureUnit` de BlueDive, qui ne sont pas dans sa base, donnent le choix « Comme BlueDive » (F2). Ils ne servent jamais à lire les valeurs : un plongeur peut afficher en pieds des plongées enregistrées en mètres.
+
+**Sites [Décidé, 2026-11-30]**
+
+- **Plongée sans site** : nom vide, ou texte que BlueDive met à la place, dans l'une de ses six langues et sans tenir compte des majuscules : « Unknown site », « Site inconnu », « Unbekannte Tauchstelle », « Punto de inmersión desconocido », « Onbekende duikplaats », « Ukjent dykkested ». Un lieu « Unknown », « Inconnu », « Unbekannt », « Desconocido », « Onbekend » ou « Ukjent » compte comme vide. Le pays, le lieu et le GPS connus sont gardés.
+- **Liste « Autre site »** : BlueDive n'a pas de liste de sites ; Dive Lens la construit à partir des plongées, une ligne par nom, lieu et pays. Les plongées sans site n'y figurent pas, ni un site sans plongée.
+- **GPS d'une plongée** : le point d'entrée, sinon le point de sortie. 0/0 = pas de GPS.
+- **GPS dans « Autre site »** : celui de la plongée la plus récente de ce site qui a un GPS ; modifiable avant d'appliquer (F5).
+
+**Heure de début [Décidé, 2026-11-30]**
+
+- Quand les données brutes de l'ordinateur de plongée donnent une heure, Dive Lens la prend, même si BlueDive affiche une autre heure. C'est une exception au principe « chaque valeur est reprise telle que l'application de plongée l'affiche » : l'heure de BlueDive change avec le fuseau du Mac.
+- Sinon (pas de données brutes, ou décodeur sans heure fiable pour ce modèle), Dive Lens prend l'heure que BlueDive affiche, dans le fuseau du Mac.
+- Quand les deux heures diffèrent, la fiche de la plongée montre « heure de l'ordinateur de plongée » et « BlueDive affiche 15:00 ». À l'étape Plongées, si des plongées cochées sont concernées : « N plongées ont une autre heure dans BlueDive. Dive Lens utilise celle de l'ordinateur de plongée. », avec « En savoir plus » vers le guide. Pas d'indication par ligne, et la cause (fuseau ou correction) n'est pas nommée. Textes anglais et allemands à proposer avec l'écran.
+
+**Durée et courbe [Décidé, 2026-11-30]**
+
+- **Durée** : les secondes enregistrées par BlueDive quand elles existent, sinon les minutes arrondies. La fin est le début plus la durée.
+- **Courbe** : celle que BlueDive enregistre, convertie en mètres et °C. Les données brutes ne servent qu'à l'heure de début.
+
+**Plongeurs [Décidé, 2026-11-30]** (MacDive et BlueDive)
+
+- Un seul plongeur à la fois, choisi dans Réglages ; seuls ceux qui ont des plongées sont proposés. Le nom est toujours affiché, même s'il n'y en a qu'un. Pas de choix du plongeur pour Subsurface.
+- Les plongées sans plongeur sont toujours visibles.
+
+**Synchronisation [Décidé, 2026-11-30]** : une plongée importée sur l'iPhone n'est visible qu'une fois BlueDive à jour sur le Mac. Le guide le dit en une phrase.
+
+**Accès refusé par macOS [Décidé, 2026-11-30]** : « Dive Lens ne peut pas lire la base de BlueDive : macOS n'a pas autorisé l'accès. Relancez la lecture et acceptez, ou donnez l'accès à Dive Lens dans Réglages Système › Confidentialité et sécurité. » À vérifier avec l'application signée (l'autorisation que macOS demande n'est pas encore constatée) ; textes anglais et allemands à proposer avec l'écran.
+
+**Hors périmètre [Décidé, 2026-11-30]** : les signets et les photos rattachées dans BlueDive.
 
 ## 9. Points techniques à vérifier avant développement
 
