@@ -77,7 +77,7 @@ If your MacDive log holds the dives of several divers, Dive Lens asks which one 
   - **Catalog:** the name of the catalog open in Lightroom;
   - **Catalog size:** how many photos it holds, counted again each time you come back to step 1;
   - **Selected photos:** how many are selected in Lightroom, live (**none** when none is).
-- On the right of the status bar, your dive log: **Dive log app:** MacDive or Subsurface; **Diver:** the diver whose dives are shown (MacDive only, and absent until a diver is chosen, or when the log has no diver); and **Dives logged:** how many dives are shown.
+- On the right of the status bar, your dive log: **Dive log app:** MacDive or Subsurface; **Diver:** the diver whose dives are shown (MacDive only; absent when the log has no diver); and **Dives logged:** how many dives are shown. Until a diver is chosen, the diver and the number of dives are both absent.
 
 If the status bar says **Lightroom not connected**, nothing can be written: check that Lightroom is open and the plug-in is enabled in the Plug-in Manager. If it says **Restart Lightroom**, Dive Lens was updated while Lightroom was open: quit Lightroom and start it again.
 
@@ -88,7 +88,7 @@ Dive Lens shows one diver's dives at a time. When your MacDive log holds the div
 - the title "Which diver?" and the text "This dive log holds the dives of several divers. Dive Lens shows one at a time. You can change it in Settings.";
 - one line per diver, with their number of dives. Nobody is selected in advance, and **Continue** stays greyed until you choose.
 
-You can change the diver later in **Settings** (section 9), which stays reachable from this screen. The same screen comes back when the diver you had chosen is no longer in the log. With a single diver, there is no question. Subsurface has no divers and nothing changes.
+You can change the diver later in **Settings** (section 9), which stays reachable from this screen. The same screen comes back when the diver you had chosen is no longer in the log and several others remain. With a single diver, there is no question. Subsurface has no divers and nothing changes.
 
 ---
 
@@ -113,7 +113,7 @@ Choosing the other path at step 1 starts the next steps again: dives, clocks and
 
 ### Step 2 — Dives
 
-The list shows every dive of your log (those of the chosen diver, if your log has several), grouped by month. Search by number, site, location or country, and narrow down with the filters (**Period**, **Country**, **Depth**, **Rating**, **With profile**, **With GPS**, **With notes**). **Sort** orders the list (**Newest first**, **Oldest first**, **Max depth**); Dive Lens remembers your choice. Click a dive to see its details on the right: profile, duration, max depth, temperatures, rating, site GPS with a map, and your notes.
+The list shows every dive of your log (the chosen diver's and those without a diver, if your log has several divers), grouped by month. Search by number, site, location or country, and narrow down with the filters (**Period**, **Country**, **Depth**, **Rating**, **With profile**, **With GPS**, **With notes**). **Sort** orders the list (**Newest first**, **Oldest first**, **Max depth**); Dive Lens remembers your choice. Click a dive to see its details on the right: profile, duration, max depth, temperatures, rating, site GPS with a map, and your notes.
 
 Each row has three marks at its end, shown only when the dive has it: **Profile**, **GPS** (its site has a GPS position) and **Notes**. Otherwise the cell stays empty. Hover over a mark to read it, for example "Site GPS available". The **GPS** column and the **With GPS** filter show only when the dive application gives site positions, as MacDive and Subsurface do.
 
@@ -381,9 +381,9 @@ Every change is saved at once.
 
 **Dive log**
 - **Application**: MacDive or Subsurface. Only the applications available on your system are offered: on Windows, Subsurface. The application is changed only here, never from the journey.
-- **MacDive database** / **Subsurface log**: the standard location is used unless you choose another. A Subsurface log is either a file (.xml or .ssrf) or the folder of its git storage (cloud storage keeps one on your computer). Under the location, Dive Lens shows whether the log is valid and how many dives and sites it holds. The dive count is that of the diver shown, once one is chosen; the sites are those of the whole log.
+- **MacDive database** / **Subsurface log**: the standard location is used unless you choose another. A Subsurface log is either a file (.xml or .ssrf) or the folder of its git storage (cloud storage keeps one on your computer). Under the location, Dive Lens shows whether the log is valid and how many dives and sites it holds. The dive count is that of the dives shown (the chosen diver's, and those without a diver; every dive of the log until a diver is chosen); the sites are those of the whole log.
 - Each application keeps its own location: switching from one to the other and back finds yours again.
-- **Diver** (MacDive): "Dive Lens shows one diver's dives at a time. Dives without a diver stay visible." A list when the log holds several divers, the name alone when it holds one, no row when it holds none. Only divers who have dives are offered. Until you choose, the row reads **Choose…** and the counts include every dive of the log. The choice is remembered for each application.
+- **Diver** (MacDive): "Dive Lens shows one diver's dives at a time. Dives without a diver stay visible." A list when the log holds several divers, the name alone when it holds one, no row when it holds none. Only divers who have dives are offered. Until you choose, the row reads **Choose…** and the dive count is that of the whole log. The choice is remembered for each application.
 - **One dive log at a time.** Changing the application, the log or the diver starts the journey again at step 1, with nothing chosen: no dive ticked or chosen, clocks and options forgotten. This holds however the log changes: here, by importing settings, from the screen shown when the dive log cannot be read, or when Dive Lens takes over the previous plug-in's settings on connecting to Lightroom (section 1).
 - While Dive Lens is writing to Lightroom, the dive log cannot change: **Application**, **Diver**, **Choose…** (or **Choose a file…** / **Choose a folder…**), **Standard location**, **Import…** and **Replace** are greyed, with the note "Writing to Lightroom: the dive log can be changed once the write is done."
 
