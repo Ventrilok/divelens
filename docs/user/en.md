@@ -77,7 +77,7 @@ If your MacDive log holds the dives of several divers, Dive Lens asks which one 
   - **Catalog:** the name of the catalog open in Lightroom;
   - **Catalog size:** how many photos it holds, counted again each time you come back to step 1;
   - **Selected photos:** how many are selected in Lightroom, live (**none** when none is).
-- On the right of the status bar, your dive log: **Dive log app:** MacDive or Subsurface; **Diver:** the diver whose dives are shown (MacDive only; absent when the log has no diver); and **Dives logged:** how many dives are shown. Until a diver is chosen, the diver and the number of dives are both absent.
+- On the right of the status bar, your dive log: **Dive log app:** MacDive or Subsurface; **Diver:** the diver whose dives are shown (MacDive only; absent when the log has no diver); and **Dives logged:** how many dives are shown. While Dive Lens asks which diver, the diver and the number of dives are both absent.
 
 If the status bar says **Lightroom not connected**, nothing can be written: check that Lightroom is open and the plug-in is enabled in the Plug-in Manager. If it says **Restart Lightroom**, Dive Lens was updated while Lightroom was open: quit Lightroom and start it again.
 

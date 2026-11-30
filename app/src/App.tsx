@@ -283,7 +283,7 @@ function App({ initialSettings }: { initialSettings: Settings }) {
         {screen === "journey" && state.status === "ok" && state.log.chooseDiver && (
           <WhichDiver key={`diver-${lang}`} log={state.log} source={settings.source} />
         )}
-        {/* Hidden, not unmounted, while Settings show, the log is read again or a diver must be chosen: choices survive. */}
+        {/* Hidden, not unmounted, while Settings show, the log is read again or "Which diver?" shows. Choices survive Settings and a new read of the same log. */}
         {journeyLog && (
           <div className="journey" hidden={screen === "settings" || state.status !== "ok" || state.log.chooseDiver}>
             <Journey

@@ -77,7 +77,7 @@ Si votre carnet MacDive contient les plongées de plusieurs plongeurs, Dive Lens
   - **Catalogue :** le nom du catalogue ouvert dans Lightroom ;
   - **Taille du catalogue :** le nombre de photos qu'il contient, recompté chaque fois que vous revenez à l'étape 1 ;
   - **Photos sélectionnées :** combien sont sélectionnées dans Lightroom, en direct (**aucune** quand il n'y en a pas).
-- À droite de la barre d'état, votre carnet : **Application de carnet :** MacDive ou Subsurface ; **Plongeur :** le plongeur dont les plongées sont montrées (MacDive seulement ; absent quand le carnet n'en a pas) ; et **Plongées enregistrées :** combien de plongées sont montrées. Tant qu'aucun plongeur n'est choisi, le plongeur et le nombre de plongées sont absents.
+- À droite de la barre d'état, votre carnet : **Application de carnet :** MacDive ou Subsurface ; **Plongeur :** le plongeur dont les plongées sont montrées (MacDive seulement ; absent quand le carnet n'en a pas) ; et **Plongées enregistrées :** combien de plongées sont montrées. Tant que Dive Lens demande quel plongeur, le plongeur et le nombre de plongées sont absents.
 
 Si la barre d'état affiche **Lightroom déconnecté**, rien ne peut être écrit : vérifiez que Lightroom est ouvert et que le module est activé dans le gestionnaire de modules externes. Si elle affiche **Redémarrez Lightroom**, Dive Lens a été mis à jour pendant que Lightroom était ouvert : quittez Lightroom et relancez-le.
 

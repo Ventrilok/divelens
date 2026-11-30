@@ -77,7 +77,7 @@ Enthält Ihr MacDive-Logbuch die Tauchgänge mehrerer Taucher, fragt Dive Lens z
   - **Katalog:** der Name des in Lightroom geöffneten Katalogs;
   - **Kataloggröße:** wie viele Fotos er enthält, jedes Mal neu gezählt, wenn Sie zu Schritt 1 zurückkehren;
   - **Ausgewählte Fotos:** wie viele in Lightroom ausgewählt sind, live (**keine**, wenn keines ausgewählt ist).
-- Rechts in der Statusleiste Ihr Logbuch: **Logbuch-App:** MacDive oder Subsurface; **Taucher:** der Taucher, dessen Tauchgänge angezeigt werden (nur MacDive; nicht angezeigt, wenn das Logbuch keinen Taucher enthält); und **Tauchgänge im Logbuch:** wie viele Tauchgänge angezeigt werden. Solange kein Taucher gewählt ist, fehlen der Taucher und die Zahl der Tauchgänge.
+- Rechts in der Statusleiste Ihr Logbuch: **Logbuch-App:** MacDive oder Subsurface; **Taucher:** der Taucher, dessen Tauchgänge angezeigt werden (nur MacDive; nicht angezeigt, wenn das Logbuch keinen Taucher enthält); und **Tauchgänge im Logbuch:** wie viele Tauchgänge angezeigt werden. Solange Dive Lens nach dem Taucher fragt, fehlen der Taucher und die Zahl der Tauchgänge.
 
 Meldet die Statusleiste **Lightroom nicht verbunden**, kann nichts geschrieben werden: Prüfen Sie, ob Lightroom geöffnet und das Zusatzmodul im Zusatzmodul-Manager aktiviert ist. Meldet sie **Lightroom neu starten**, wurde Dive Lens aktualisiert, während Lightroom geöffnet war: Beenden Sie Lightroom und starten Sie es neu.
 

@@ -120,10 +120,9 @@ impl LogId {
 pub struct WriteInProgress;
 
 /// Applies `change` to `settings`, unless it switches the dive log (another
-/// diver included) while a
-/// write is under way (`writing`): the settings then stay exactly as they
-/// were (an import is refused whole, never half applied). `log_of` tells
-/// which log some settings point at.
+/// diver included) while a write is under way (`writing`): the settings then
+/// stay exactly as they were (an import is refused whole, never half
+/// applied). `log_of` tells which log some settings point at.
 pub fn guarded_change(
     writing: bool,
     settings: &mut Settings,
