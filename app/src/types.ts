@@ -179,6 +179,8 @@ export interface TagChoice {
   offsets: Record<string, number>;
   /** What is ticked: it alone decides what is written, the altitude included. */
   options: WriteOptions;
+  /** The text for a dive without a site, in the language shown (bare, no angle brackets). */
+  noSite: string;
 }
 
 /** What the diver ticked to write, on both paths (app/src-tauri/src/apply/options.rs). */

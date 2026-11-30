@@ -4,7 +4,7 @@
 // clocks.ts.
 
 import { formatInt, t, tn } from "../i18n";
-import { DASH, formatRowSpan } from "../ui/format";
+import { DASH, formatRowSpan, siteName } from "../ui/format";
 import type { OutsideBlock, PreviewRow } from "./clocks";
 
 export function DivePreview({ rows, outside }: { rows: PreviewRow[]; outside: OutsideBlock | null }) {
@@ -27,7 +27,7 @@ export function DivePreview({ rows, outside }: { rows: PreviewRow[]; outside: Ou
             {rows.map((r) => (
               <tr key={r.dive.id} className={r.warn ? "row-warn" : ""}>
                 <td className="num">{r.dive.number ?? DASH}</td>
-                <td className="site-name">{r.dive.site.name ?? DASH}</td>
+                <td className="site-name">{siteName(r.dive.site)}</td>
                 <td>{formatRowSpan(r.dive.start, r.dive.end)}</td>
                 <td className={`ctr strong ${r.warn ? "warn" : ""}`}>{r.photos !== null ? formatInt(r.photos) : "…"}</td>
                 <td className="muted">{r.cameras > 0 ? tn("coll.cameras", r.cameras) : DASH}</td>

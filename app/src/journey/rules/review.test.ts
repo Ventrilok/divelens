@@ -374,12 +374,12 @@ describe("goodToKnow", () => {
     const j = run(catalogAt4, { type: "goTo", step: 2 }, { type: "toggleDive", id: "d3" }, { type: "next" }, { type: "next" });
     const withEmpty = { search: ready, preview: { ...preview, dives: [...preview.dives, { id: "d3", photos: 0, inDive: 0, cameras: 0 }] }, previewFailed: false };
     expect(goodToKnow(input(j, { catalog: withEmpty }))).toEqual([
-      "Dive 14: no photo, no collection.",
+      "Dive 14 Unknown site: no photo, no collection.",
       "9 photos outside the dives get nothing: on land, on the boat…",
     ]);
     setLanguage("fr");
     expect(goodToKnow(input(j, { catalog: withEmpty }))).toEqual([
-      "Plongée 14 : aucune photo, pas de collection.",
+      "Plongée 14 Site inconnu : aucune photo, pas de collection.",
       "9 photos hors plongée ne reçoivent rien : à terre, sur le bateau…",
     ]);
   });

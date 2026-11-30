@@ -137,7 +137,8 @@ export const applyCollections = (
   search: number,
   choices: CollectionChoices,
   options: WriteOptions,
-  otherSite?: LocationChoice,
+  otherSite: LocationChoice | undefined,
+  noSite: string,
 ) =>
   onLog(
     invoke<CollectionsResult>("apply_collections", {
@@ -146,6 +147,7 @@ export const applyCollections = (
       choices,
       options,
       otherSite: otherSite ?? null,
+      noSite,
     }),
     true,
   );

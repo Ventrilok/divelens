@@ -70,11 +70,11 @@ describe("emptyDives and separatelyLabel", () => {
   });
 
   it("one dive by its name, several together, none without a button", () => {
-    expect(separatelyLabel([d3])).toBe("Handle dive 14 separately");
+    expect(separatelyLabel([d3])).toBe("Handle dive 14 Unknown site separately");
     expect(separatelyLabel([d3, d4])).toBe("Handle these dives separately");
     expect(separatelyLabel([])).toBeNull();
     setLanguage("fr");
-    expect(separatelyLabel([d3])).toBe("Traiter la plongée 14 à part");
+    expect(separatelyLabel([d3])).toBe("Traiter la plongée 14 Site inconnu à part");
     expect(separatelyLabel([d3, d4])).toBe("Traiter ces plongées à part");
   });
 });
@@ -84,7 +84,7 @@ describe("summaryNotices", () => {
     const j = run(catalogAt4, { type: "goTo", step: 2 }, { type: "toggleDive", id: "d3" }, { type: "next" }, { type: "next" }, { type: "applied" });
     expect(summaryNotices({ journey: j, applied: catalogDone, dives: log.dives })).toEqual([
       {
-        text: "Dive 14: no photo, no collection created. If the clock changed that day, handle it separately with its own offset.",
+        text: "Dive 14 Unknown site: no photo, no collection created. If the clock changed that day, handle it separately with its own offset.",
         warn: true,
       },
       { text: "9 photos outside the dives got nothing.", warn: false },

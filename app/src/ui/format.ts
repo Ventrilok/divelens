@@ -1,8 +1,8 @@
 // How dive data is shown. One function per kind of value, used everywhere,
 // so the same data looks the same on every screen (spec: consistency rule).
 
-import { localized } from "../i18n";
-import type { Units } from "../types";
+import { localized, t } from "../i18n";
+import type { Site, Units } from "../types";
 
 const FT_PER_M = 3.28084;
 
@@ -145,4 +145,9 @@ export function formatRowSpan(start: string, end: string): string {
 /** Text used by search: lower case, accents removed ("Égypte" → "egypte"). */
 export function fold(s: string): string {
   return s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+}
+
+/** A site as the screens name it: its name, "Unknown site" when it has none (even with a position). */
+export function siteName(site: Site): string {
+  return site.name ?? t("detail.unknownSite");
 }

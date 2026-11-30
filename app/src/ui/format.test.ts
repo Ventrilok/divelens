@@ -65,3 +65,13 @@ describe("search text", () => {
     expect(f.fold("Égypte")).toBe("egypte");
   });
 });
+
+describe("siteName", () => {
+  const site = { id: null, name: null, location: null, country: null, lat: null, lon: null };
+
+  it("is the site's name, or \"Site inconnu\" when it has none, even with a position", () => {
+    expect(f.siteName({ ...site, name: "Blue Arch" })).toBe("Blue Arch");
+    expect(f.siteName(site)).toBe("Site inconnu");
+    expect(f.siteName({ ...site, id: "s3", lat: -8.4, lon: 115.3 })).toBe("Site inconnu");
+  });
+});

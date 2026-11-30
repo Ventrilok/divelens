@@ -3,7 +3,7 @@
 // Pure, so that every text is tested in both languages.
 
 import { localized, t, tn } from "../i18n";
-import { DASH, formatDay, parseWallClock } from "../ui/format";
+import { formatDay, parseWallClock, siteName } from "../ui/format";
 import type { Dive, LightroomStatus, OutsidePhoto, Period } from "../types";
 import { noDive, type Journey } from "./state";
 
@@ -14,9 +14,9 @@ const longDate = localized(
   (l) => new Intl.DateTimeFormat(l, { timeZone: "UTC", weekday: "long", day: "numeric", month: "long", year: "numeric" }),
 );
 
-/** A dive as the screens name it, "<no. site>": "707 Coral Steps"; a dash when it has neither. */
+/** A dive as the screens name it, "<no. site>": "707 Coral Steps"; "707 Unknown site" without a site. */
 export function diveLabel(d: Dive): string {
-  return [d.number !== null ? String(d.number) : null, d.site.name].filter(Boolean).join(" ") || DASH;
+  return [d.number !== null ? String(d.number) : null, siteName(d.site)].filter(Boolean).join(" ");
 }
 
 /** "15:45": the hour and minute of a wall-clock time, read from the text, never shifted by a time zone. */

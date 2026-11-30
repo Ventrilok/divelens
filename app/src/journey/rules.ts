@@ -87,5 +87,7 @@ export function tagChoice(i: TagChoiceInput): TagChoice {
     search: perPhoto ? described : null,
     offsets: perPhoto ? i.offsets : {},
     options,
+    // Read now, at the click: the engine names a dive without a site with it.
+    noSite: t("detail.unknownSite"),
   };
 }

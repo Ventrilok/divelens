@@ -166,7 +166,7 @@ export function ReviewStep({
       const { period, preview } = plan;
       const choices = catalog.choices;
       begin(preview.total);
-      applyCollections(logRef(log.source), period.search, choices, writeOptions(journey), otherSite(journey)).then(
+      applyCollections(logRef(log.source), period.search, choices, writeOptions(journey), otherSite(journey), t("detail.unknownSite")).then(
         (result) =>
           answered(runAtClick, false, null, () => {
             setRun({ state: "idle" });
