@@ -12,7 +12,7 @@ use tempfile::TempDir;
 // from an empty log it made, never from one with dives in it).
 const SCHEMA: &str = "
 CREATE TABLE sites ( id TEXT PRIMARY KEY, name TEXT, place TEXT, country TEXT, latitude REAL, longitude REAL );
-CREATE TABLE dives ( id TEXT PRIMARY KEY, number INTEGER, start TEXT NOT NULL, duration_s INTEGER NOT NULL, max_depth_m REAL, temp_min_c REAL, temp_max_c REAL, rating INTEGER NOT NULL DEFAULT 0, notes TEXT, site_id TEXT REFERENCES sites (id) );
+CREATE TABLE dives ( id TEXT PRIMARY KEY, number INTEGER, start TEXT NOT NULL, duration_s INTEGER NOT NULL, max_depth_m REAL, temp_min_c REAL, temp_max_c REAL, rating INTEGER NOT NULL DEFAULT 0, notes TEXT, diver TEXT, site_id TEXT REFERENCES sites (id) );
 CREATE TABLE samples ( dive_id TEXT NOT NULL REFERENCES dives (id), time_s INTEGER NOT NULL, depth_m REAL NOT NULL, temp_c REAL );
 CREATE INDEX samples_dive ON samples (dive_id);
 ";
@@ -54,6 +54,12 @@ INSERT INTO dives (id, number, start, duration_s, max_depth_m, temp_min_c, temp_
   ('dive-107', 107, '2025-06-17 10:00:00', 1200, 7.0, 28.0, 28.0, 5, NULL, 'site-5'),
   ('dive-108', 108, '2025-06-18 09:00:00', 3840, 31.2, 25.0, 27.0, 3, 'Manta ray at 30 m — café afterwards.', 'site-7'),
   ('dive-109', 109, '2025-06-18 15:30:00', 1440, 16.0, 25.0, 26.0, 0, NULL, 'site-8');
+
+-- Whose dives: all but the dive without number; a blank name is no name.
+UPDATE dives SET diver = 'Ada Coral' WHERE number IN (100, 101, 104, 106, 108, 109);
+UPDATE dives SET diver = '  Ada Coral ' WHERE number = 102;
+UPDATE dives SET diver = 'Max Lagoon' WHERE number IN (103, 107);
+UPDATE dives SET diver = '  ' WHERE number IS NULL;
 "#;
 
 // ADAPT: the application's own cases, kept out of the reference log because
@@ -111,6 +117,7 @@ pub(crate) fn conformance() -> Vec<crate::conformance::Run> {
             rating: true,
             gps: true,
             profile: true,
+            diver: true,
         },
         marks_invalid: false,
     }]

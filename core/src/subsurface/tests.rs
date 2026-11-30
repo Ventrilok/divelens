@@ -386,6 +386,7 @@ pub(crate) fn conformance() -> Vec<crate::conformance::Run> {
             rating: true,
             gps: true,
             profile: true,
+            diver: false,
         },
         marks_invalid: true,
     };

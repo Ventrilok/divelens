@@ -32,6 +32,9 @@ pub(crate) struct Dive {
     pub rating: Option<u8>,
     pub site: Option<&'static Site>,
     pub notes: Option<&'static str>,
+    /// Name of the diver, as the application shows it; none when it gives
+    /// none for the dive.
+    pub diver: Option<&'static str>,
     /// Marked invalid, where the application has the notion (Subsurface).
     pub invalid: bool,
     /// Points the profile goes through: (seconds since the start, depth in
@@ -127,6 +130,7 @@ pub(crate) static DIVES: [Dive; 10] = [
         rating: Some(3),
         site: Some(&CORAL_GARDEN),
         notes: Some("Night dive, lobsters everywhere"),
+        diver: Some("Ada Coral"),
         invalid: false,
         profile: &[],
     },
@@ -142,6 +146,7 @@ pub(crate) static DIVES: [Dive; 10] = [
         rating: Some(4),
         site: Some(&CORAL_GARDEN),
         notes: Some("Turtle at the wall & a \"reef\" shark.\nSecond line"),
+        diver: Some("Ada Coral"),
         invalid: false,
         profile: &[
             (10, 2.0, 26.0),
@@ -168,6 +173,7 @@ pub(crate) static DIVES: [Dive; 10] = [
         rating: None,
         site: Some(&GLACIER_WALL),
         notes: None,
+        diver: Some("Ada Coral"),
         invalid: false,
         profile: &[
             (20, 3.0, 23.0),
@@ -188,6 +194,7 @@ pub(crate) static DIVES: [Dive; 10] = [
         rating: Some(2),
         site: Some(&SHARK_POINT),
         notes: Some("Entered\nby hand"),
+        diver: Some("Max Lagoon"),
         invalid: false,
         profile: &[],
     },
@@ -203,6 +210,7 @@ pub(crate) static DIVES: [Dive; 10] = [
         rating: None,
         site: Some(&TEMPLE),
         notes: None,
+        diver: Some("Ada Coral"),
         invalid: false,
         profile: &[],
     },
@@ -218,6 +226,7 @@ pub(crate) static DIVES: [Dive; 10] = [
         rating: None,
         site: None,
         notes: None,
+        diver: None,
         invalid: true,
         profile: &[(10, 1.0, 0.0), (360, 9.0, -1.5), (720, 0.5, -1.5)],
     },
@@ -233,6 +242,7 @@ pub(crate) static DIVES: [Dive; 10] = [
         rating: None,
         site: Some(&PEARL_BANK),
         notes: None,
+        diver: Some("Ada Coral"),
         invalid: false,
         profile: &[(20, 2.0, 28.5), (1500, 0.5, 28.5)],
     },
@@ -247,6 +257,7 @@ pub(crate) static DIVES: [Dive; 10] = [
         rating: Some(5),
         site: Some(&PEARL_BANK),
         notes: None,
+        diver: Some("Max Lagoon"),
         invalid: false,
         profile: &[(10, 2.0, 28.0), (1200, 0.5, 28.0)],
     },
@@ -262,6 +273,7 @@ pub(crate) static DIVES: [Dive; 10] = [
         rating: Some(3),
         site: Some(&EMERALD_REEF),
         notes: Some("Manta ray at 30 m — café afterwards."),
+        diver: Some("Ada Coral"),
         invalid: false,
         profile: &[
             (10, 3.0, 27.0),
@@ -285,6 +297,7 @@ pub(crate) static DIVES: [Dive; 10] = [
         rating: None,
         site: Some(&GPS_ONLY),
         notes: None,
+        diver: Some("Ada Coral"),
         invalid: false,
         profile: &[
             (10, 2.0, 26.0),

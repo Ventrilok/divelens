@@ -49,8 +49,10 @@ The common tests read each copy and check that the reader:
   MacDive itself is open, SQLite updates its shared index (`-shm`), as it
   does for any reader; the database and its journal (`-wal`) never change;
 - reports an unknown dive id as an error;
+- gives each dive's **diver**: the name as the application shows it, with no
+  space around it; none when the dive has no diver or the name is blank;
 - leaves out what the reader declares it cannot provide (temperatures, rating,
-  GPS, profile).
+  GPS, profile, diver).
 
 Values are always what the dive application itself shows. When an
 application stores something differently (in feet, or splitting names
@@ -61,18 +63,18 @@ another way), the reader translates it so that the result matches.
 Times are wall-clock times, as the dive computer showed them. "Low" and
 "high" are the dive's lowest and highest water temperatures.
 
-| No. | Start | End | Duration | Max depth | Low / high | Rating | Site | Profile |
-|---|---|---|---|---|---|---|---|---|
-| 100 | 2024-12-31 23:40:00 | 2025-01-01 00:12:00 | 32:00 | 14.2 m | 21.0 / 21.0 °C | 3 | Coral Garden | none |
-| 101 | 2025-06-14 09:30:00 | 2025-06-14 10:12:30 | 42:30 | 18.4 m | 24.0 / 26.0 °C | 4 | Coral Garden | 10 points |
-| 102 | 2025-06-14 14:00:00 | 2025-06-14 14:35:00 | 35:00 | 12.0 m | 22.0 / 23.0 °C | none | Glacier Wall | 4 points |
-| 103 | 2025-06-15 08:00:00 | 2025-06-15 08:50:00 | 50:00 | 20.0 m | 27.0 / 27.0 °C | 2 | Shark Point / Bay | none |
-| 104 | 2025-06-15 11:00:00 | 2025-06-15 11:30:00 | 30:00 | 15.0 m | none | none | Lemuria / Sunken City / Temple | none |
-| none | 2025-06-16 07:00:00 | 2025-06-16 07:12:00 | 12:00 | 9.0 m | −1.5 / 0.0 °C | none | none | 3 points |
-| 106 | 2025-06-17 10:00:00 | 2025-06-17 10:25:00 | 25:00 | 8.0 m | 28.0 / 28.5 °C | none | Pearl Bank | 2 points |
-| 107 | 2025-06-17 10:00:00 | 2025-06-17 10:20:00 | 20:00 | 7.0 m | 28.0 / 28.0 °C | 5 | Pearl Bank | 2 points |
-| 108 | 2025-06-18 09:00:00 | 2025-06-18 10:04:00 | 64:00 | 31.2 m | 25.0 / 27.0 °C | 3 | Récif d'Émeraude | 7 points |
-| 109 | 2025-06-18 15:30:00 | 2025-06-18 15:54:00 | 24:00 | 16.0 m | 25.0 / 26.0 °C | none | (GPS only) | 4 points |
+| No. | Start | End | Duration | Max depth | Low / high | Rating | Site | Diver | Profile |
+|---|---|---|---|---|---|---|---|---|---|
+| 100 | 2024-12-31 23:40:00 | 2025-01-01 00:12:00 | 32:00 | 14.2 m | 21.0 / 21.0 °C | 3 | Coral Garden | Ada Coral | none |
+| 101 | 2025-06-14 09:30:00 | 2025-06-14 10:12:30 | 42:30 | 18.4 m | 24.0 / 26.0 °C | 4 | Coral Garden | Ada Coral | 10 points |
+| 102 | 2025-06-14 14:00:00 | 2025-06-14 14:35:00 | 35:00 | 12.0 m | 22.0 / 23.0 °C | none | Glacier Wall | Ada Coral | 4 points |
+| 103 | 2025-06-15 08:00:00 | 2025-06-15 08:50:00 | 50:00 | 20.0 m | 27.0 / 27.0 °C | 2 | Shark Point / Bay | Max Lagoon | none |
+| 104 | 2025-06-15 11:00:00 | 2025-06-15 11:30:00 | 30:00 | 15.0 m | none | none | Lemuria / Sunken City / Temple | Ada Coral | none |
+| none | 2025-06-16 07:00:00 | 2025-06-16 07:12:00 | 12:00 | 9.0 m | −1.5 / 0.0 °C | none | none | none | 3 points |
+| 106 | 2025-06-17 10:00:00 | 2025-06-17 10:25:00 | 25:00 | 8.0 m | 28.0 / 28.5 °C | none | Pearl Bank | Ada Coral | 2 points |
+| 107 | 2025-06-17 10:00:00 | 2025-06-17 10:20:00 | 20:00 | 7.0 m | 28.0 / 28.0 °C | 5 | Pearl Bank | Max Lagoon | 2 points |
+| 108 | 2025-06-18 09:00:00 | 2025-06-18 10:04:00 | 64:00 | 31.2 m | 25.0 / 27.0 °C | 3 | Récif d'Émeraude | Ada Coral | 7 points |
+| 109 | 2025-06-18 15:30:00 | 2025-06-18 15:54:00 | 24:00 | 16.0 m | 25.0 / 26.0 °C | none | (GPS only) | Ada Coral | 4 points |
 
 What each dive is there to catch:
 
@@ -90,16 +92,20 @@ What each dive is there to catch:
   on the first computer: low and high come from its profile. Unrated (MacDive
   stores rating 0), blank notes.
 - **103: entered by hand.** No profile, even though Subsurface stores a few
-  hand-drawn points for it. Two-line notes: `Entered` then `by hand`.
+  hand-drawn points for it. Two-line notes: `Entered` then `by hand`. One of
+  the two dives (with 107) of a second diver, Max Lagoon; every other dive
+  with a diver belongs to Ada Coral.
 - **104: no profile and no temperature.** Imported from MacDive into
   Subsurface ("No Computer"); in MacDive, a raw download from a dive computer
   libdivecomputer does not know.
-- **The dive without number: no number, no site, 0 °C and below.** Only
-  this dive has no number: the tests tell the dives apart by their numbers.
+- **The dive without number: no number, no site, no diver, 0 °C and below.**
+  Only this dive has no number: the tests tell the dives apart by their
+  numbers.
   Subsurface marks it invalid; it is still listed like the others. Low −1.5,
   high exactly 0.0 (zero is a temperature, not a missing value).
 - **106 and 107: two dives starting at the same second**, at the same site.
-  Each needs its own id, the same every time.
+  Each needs its own id, the same every time. 107 belongs to another diver
+  than 106.
 - **108: over an hour, accents and an apostrophe** in the site, its place,
   its country and the notes (`Manta ray at 30 m — café afterwards.`).
 - **109: a site with a GPS position and no name.** The dive keeps the
@@ -171,6 +177,10 @@ Bay has two parts; Lemuria / Sunken City / Temple has a country of its own).
   (101);
 - the dive without number has no UUID either: its id falls back to the row
   number;
+- the diver is a separate table, linked from each dive, with a first name
+  and a last name; the reader joins the non-blank ones with one space, and
+  gives no diver when both are blank or the dive has no link (Max Lagoon's
+  names are stored with spaces around);
 - MacDive has no "invalid" dives.
 
 MacDive's own tests add two dives the reference log leaves out: a manual dive
@@ -192,6 +202,8 @@ with nothing but a date, and a raw download libdivecomputer cannot decode
 - a point without temperature keeps the previous one, as Subsurface writes
   them;
 - 101 and 102 are in a trip whose notes never show on a dive;
+- Subsurface does not say whose dive each one is: it declares it cannot
+  provide the diver, and gives none;
 - dives have no id in Subsurface: Dive Lens uses the start time, with `#2`
   for the second dive starting at the same second (107).
 
@@ -207,6 +219,8 @@ SQLite database that no real application writes):
   last first, so that the reader must sort them;
 - the database is in WAL mode, closed, so that reading it must not leave
   `-wal` and `-shm` files behind;
+- the diver is a text column of the dives (102's has spaces around it, the
+  dive without number has a blank one: no diver);
 - Example has no "invalid" dives.
 
 Example's own tests add a site the reference log leaves out, because

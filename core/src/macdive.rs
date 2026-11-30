@@ -70,6 +70,13 @@ fn non_empty(s: Option<String>) -> Option<String> {
     s.map(|s| s.trim().to_string()).filter(|s| !s.is_empty())
 }
 
+/// The diver's name: first and last name, each trimmed, the non-blank ones
+/// joined by one space; `None` when both are blank or missing.
+fn diver_name(first: Option<String>, last: Option<String>) -> Option<String> {
+    let parts: Vec<String> = [first, last].into_iter().filter_map(non_empty).collect();
+    (!parts.is_empty()).then(|| parts.join(" "))
+}
+
 /// Site from the `site_id, site, location, country, lat, lon` columns. A site
 /// with nothing usable in it counts as no site.
 fn site_from_row(r: &Row) -> rusqlite::Result<Site> {
@@ -128,6 +135,7 @@ fn dive_from_row(r: &Row, computers: &Catalog) -> rusqlite::Result<Dive> {
         has_profile,
         invalid: false,
         notes: clean_notes(r.get("notes")?),
+        diver: diver_name(r.get("first_name")?, r.get("last_name")?),
     })
 }
 
@@ -138,6 +146,7 @@ impl DiveSource for MacDive {
             rating: true,
             gps: true,
             profile: true,
+            diver: true,
         }
     }
 
@@ -158,9 +167,11 @@ impl DiveSource for MacDive {
                     CASE WHEN S.Z_PK IS NULL THEN NULL
                          ELSE COALESCE(S.ZUUID, 'pk:' || S.Z_PK) END AS site_id,
                     S.ZNAME AS site, S.ZLOCATION AS location, S.ZCOUNTRY AS country,
-                    S.ZGPSLAT AS lat, S.ZGPSLON AS lon
+                    S.ZGPSLAT AS lat, S.ZGPSLON AS lon,
+                    V.ZFIRSTNAME AS first_name, V.ZLASTNAME AS last_name
              FROM ZDIVE D
              LEFT JOIN ZDIVESITE S ON D.ZRELATIONSHIPDIVESITE = S.Z_PK
+             LEFT JOIN ZDIVER V ON D.ZRELATIONSHIPDIVER = V.Z_PK
              WHERE D.ZRAWDATE IS NOT NULL",
         )?;
         let dives = stmt

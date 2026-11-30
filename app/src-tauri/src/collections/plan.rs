@@ -379,6 +379,7 @@ mod tests {
             has_profile,
             invalid: false,
             notes: None,
+            diver: None,
         }
     }
 

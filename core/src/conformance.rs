@@ -196,6 +196,11 @@ fn check_dive(
     );
     p.same(&what("rating"), d.rating, declared(caps.rating, r.rating));
     p.same(&what("notes"), d.notes.as_deref(), r.notes);
+    p.same(
+        &what("diver"),
+        d.diver.as_deref(),
+        declared(caps.diver, r.diver),
+    );
     p.same(&what("invalid"), d.invalid, r.invalid && run.marks_invalid);
     match r.site {
         None => p.same(&what("site"), &d.site, &Site::default()),
