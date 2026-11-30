@@ -146,8 +146,7 @@ impl Source {
     }
 
     /// Chooses `app`'s diver; `None` or a blank name: no choice.
-    // Used by the screens (next commit); tests until then.
-    #[allow(dead_code)]
+    #[cfg(test)]
     pub fn set_diver(&mut self, app: &DiveApp, name: Option<String>) {
         match name.as_deref().map(str::trim).filter(|n| !n.is_empty()) {
             Some(name) => self.divers.insert(app.id.into(), name.to_string()),
@@ -711,6 +710,10 @@ mod tests {
         assert_eq!(s.source.locations, locations(&[("subsurface", "/y.xml")]));
         s.patch(&serde_json::json!({"source": {"kind": "subsurface", "locations": {}}}));
         assert!(s.source.locations.is_empty());
+        // The diver goes the same way, trimmed when read.
+        s.patch(&serde_json::json!({"source": {"kind": "subsurface",
+            "locations": {}, "divers": {"macDive": " Ada "}}}));
+        assert_eq!(s.source.diver(&macdive::APP), Some("Ada"));
     }
 
     #[test]
