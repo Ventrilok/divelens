@@ -82,6 +82,11 @@ export function withLocation(source: Settings["source"], app: DiveApp, path: str
   return { ...source, locations };
 }
 
+/** The settings' divers with `name` chosen for `app`; the other applications' stay. */
+export function withDiver(source: Settings["source"], app: DiveApp, name: string): Settings["source"] {
+  return { ...source, divers: { ...source.divers, [app.id]: name } };
+}
+
 /** Asks for a log of `app` next to `current`: a file, or (folder) a folder. Null when cancelled. */
 export async function chooseLog(app: DiveApp, current: string | undefined, folder = false): Promise<string | null> {
   const parent = current?.replace(/[/\\][^/\\]*$/, "");

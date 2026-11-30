@@ -1,5 +1,5 @@
 // Settings screen (spec F2, F3, F7, F10, F11, F13). Every change is saved at once;
-// the app follows it live (language, units, dive log location, remembered clock offsets).
+// the app follows it live (language, units, dive log location, diver, remembered clock offsets).
 
 import { useEffect, useState } from "react";
 import { open, save } from "@tauri-apps/plugin-dialog";
@@ -15,6 +15,7 @@ import {
   rememberedOffsets,
 } from "../api";
 import { fileName, importErrorText } from "./backup";
+import { diverRow, divesInLog } from "./divers";
 import { offsetLines } from "./offsets";
 import { flattenSets, pathKey, placeLabel, setExists } from "../collections/collectionPlace";
 import { Icon } from "../ui/Icon";
@@ -28,6 +29,7 @@ import {
   chooseLog,
   errorText,
   readText,
+  withDiver,
   withLocation,
 } from "../sourceText";
 import { failureText, isBusy, stateLine } from "../updates/updates";
@@ -120,7 +122,7 @@ function SourceSection({
     state = <span className="set-state muted">{texts.reading}</span>;
   } else if (logState.status === "ok") {
     const counts = {
-      dives: tn("source.dives", logState.log.dives.length),
+      dives: tn("source.dives", divesInLog(logState.log)),
       sites: tn("settings.sites", logState.log.sites.length),
     };
     state = (
@@ -137,6 +139,8 @@ function SourceSection({
       </span>
     );
   }
+
+  const diver = logState.status === "ok" ? diverRow(logState.log) : { kind: "none" as const };
 
   return (
     <section className="card" aria-labelledby="s-src">
@@ -176,6 +180,28 @@ function SourceSection({
           {writing && <span className="set-note">{t("settings.logLocked")}</span>}
         </div>
       </Row>
+      {diver.kind !== "none" && (
+        <Row title={t("settings.diver")} hint={t("settings.diverHint")}>
+          {diver.kind === "name" ? (
+            <span>{diver.name}</span>
+          ) : (
+            <select
+              className="inp set-select"
+              aria-label={t("settings.diver")}
+              value={diver.chosen ?? ""}
+              disabled={writing}
+              onChange={(e) => onChange({ source: withDiver(settings.source, app, e.target.value) })}
+            >
+              {diver.chosen === null && <option value="">{t("settings.choose")}</option>}
+              {diver.names.map((name) => (
+                <option key={name} value={name}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          )}
+        </Row>
+      )}
     </section>
   );
 }

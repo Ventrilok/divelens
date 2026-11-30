@@ -16,7 +16,7 @@ export interface ProfileCache {
   clear(): void;
 }
 
-const keyOf = (log: LogRef, id: string) => JSON.stringify([log.kind, log.path, id]);
+const keyOf = (log: LogRef, id: string) => JSON.stringify([log.kind, log.path, log.diver, id]);
 
 export function profileCache(fetch: Fetch): ProfileCache {
   let cache = new Map<string, Sample[]>();

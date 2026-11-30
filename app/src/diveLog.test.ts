@@ -68,14 +68,25 @@ describe("reads of the dive log", () => {
 });
 
 describe("one dive log at a time", () => {
-  /** A log as the back end reports it after a read: application in use, resolved location. */
-  const read = (kind: SourceKind, path: string, isDefaultPath = false): SourceInfo => ({ kind, path, isDefaultPath });
+  /** A log as the back end reports it after a read: application in use, resolved location, diver chosen. */
+  const read = (kind: SourceKind, path: string, isDefaultPath = false, diver: string | null = null): SourceInfo => ({
+    kind,
+    path,
+    isDefaultPath,
+    diver,
+  });
   const standardMacDive = "/Users/diver/Library/Application Support/MacDive/MacDive.sqlite";
 
-  it("names the log shown by application and location only", () => {
+  it("names the log shown by application, location and diver chosen only", () => {
     expect(logRef(read("subsurface", "/Logs/diver.xml"))).toEqual({
       kind: "subsurface",
       path: "/Logs/diver.xml",
+      diver: null,
+    });
+    expect(logRef(read("macDive", standardMacDive, true, "Ada Coral"))).toEqual({
+      kind: "macDive",
+      path: standardMacDive,
+      diver: "Ada Coral",
     });
   });
 
@@ -87,6 +98,15 @@ describe("one dive log at a time", () => {
     expect(otherLog(read("subsurface", "/Logs/diver.xml")), "file chosen").toBe(true);
     expect(otherLog(read("subsurface", "/Logs/diver.xml")), "MacDive location changed").toBe(false);
     expect(otherLog(read("macDive", "/Logs/diver.xml")), "same location, other application").toBe(true);
+  });
+
+  it("starts the flows again for another diver", () => {
+    const otherLog = logWatch();
+    expect(otherLog(read("macDive", standardMacDive, true)), "first read, none chosen").toBe(false);
+    expect(otherLog(read("macDive", standardMacDive, true, "Ada Coral")), "diver chosen").toBe(true);
+    expect(otherLog(read("macDive", standardMacDive, true, "Ada Coral")), "read again").toBe(false);
+    expect(otherLog(read("macDive", standardMacDive, true, "Max Lagoon")), "other diver").toBe(true);
+    expect(otherLog(read("macDive", standardMacDive, true)), "no longer chosen").toBe(true);
   });
 
   it("does not start again for the standard location chosen on the standard file", () => {
@@ -121,6 +141,7 @@ describe("one dive log at a time", () => {
         ...(macDivePath === null ? {} : { macDive: macDivePath }),
         ...(subsurfacePath === null ? {} : { subsurface: subsurfacePath }),
       },
+      divers: {},
     });
     const before = source("subsurface", null, "/Logs/diver.xml");
     expect(sameLogSetting(before, source("subsurface", "/Old/MacDive.sqlite", "/Logs/diver.xml"), "subsurface")).toBe(true);
@@ -131,6 +152,16 @@ describe("one dive log at a time", () => {
     const copied = source("macDive", "/Dives/MacDive.sqlite", "/Logs/diver.xml");
     expect(sameLogSetting(copied, source("macDive", null, "/Logs/diver.xml"), "subsurface")).toBe(true);
     expect(sameLogSetting(copied, source("macDive", "/Dives/MacDive.sqlite", null), "subsurface")).toBe(false);
+  });
+
+  it("reads the log again when the diver of its application changed, not another application's", () => {
+    const source = (divers: Record<SourceKind, string>): Settings["source"] => ({ kind: "macDive", locations: {}, divers });
+    const before = source({ macDive: "Ada Coral" });
+    expect(sameLogSetting(before, source({ macDive: "Ada Coral" }), "macDive")).toBe(true);
+    expect(sameLogSetting(before, source({ macDive: "Max Lagoon" }), "macDive")).toBe(false);
+    expect(sameLogSetting(before, source({}), "macDive"), "no longer chosen").toBe(false);
+    expect(sameLogSetting(source({}), before, "macDive"), "first choice").toBe(false);
+    expect(sameLogSetting(before, source({ macDive: "Ada Coral", blueDive: "Max Lagoon" }), "macDive")).toBe(true);
   });
 
   it("says why the flow started again, an Apply first", () => {

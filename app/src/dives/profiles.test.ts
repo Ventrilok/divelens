@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { profileCache } from "./profiles";
 import type { LogRef, Sample } from "../types";
 
-const macDive: LogRef = { kind: "macDive", path: "/Dives/MacDive.sqlite" };
-const subsurface: LogRef = { kind: "subsurface", path: "/Logs/diver.xml" };
+const macDive: LogRef = { kind: "macDive", path: "/Dives/MacDive.sqlite", diver: null };
+const subsurface: LogRef = { kind: "subsurface", path: "/Logs/diver.xml", diver: null };
 
 const samples = (depth: number): Sample[] => [
   { time_s: 0, depth_m: 0, temp_c: null },
@@ -35,6 +35,7 @@ describe("profile cache", () => {
     await cache.load(macDive, "7");
     expect(cache.get(subsurface, "7")).toBeUndefined();
     expect(cache.get({ ...macDive, path: "/Elsewhere/MacDive.sqlite" }, "7")).toBeUndefined();
+    expect(cache.get({ ...macDive, diver: "Ada Coral" }, "7"), "another diver's").toBeUndefined();
   });
 
   it("forgets every profile when the dive log is read again", async () => {

@@ -4,8 +4,8 @@
 import { t, type Key } from "./i18n";
 import type { LogRef, Settings, SourceInfo, SourceKind } from "./types";
 
-/** The dive log a screen shows, as the back end checks it: application and location. */
-export const logRef = (source: SourceInfo): LogRef => ({ kind: source.kind, path: source.path });
+/** The dive log a screen shows, as the back end checks it: application, location and diver chosen. */
+export const logRef = (source: SourceInfo): LogRef => ({ kind: source.kind, path: source.path, diver: source.diver });
 
 /** The back end refused an action: the dive log is no longer the one the screen shows. */
 export function isLogChanged(error: unknown): boolean {
@@ -22,14 +22,15 @@ export function logChangedNotice(current: Key | null, applied: boolean): Key {
 
 /**
  * Whether a change of the dive-log settings leaves the log in use alone:
- * only the location of the other application changed (an import, the
- * previous plug-in's settings). `kindInUse` is the application of the log
+ * only the location or the diver of another application changed (an import,
+ * the previous plug-in's settings). `kindInUse` is the application of the log
  * shown, as the back end resolved it. Nothing needs reading again then.
  */
 export function sameLogSetting(before: Settings["source"], after: Settings["source"], kindInUse: SourceKind): boolean {
   // No location: the standard one.
   const path = (s: Settings["source"]) => s.locations[kindInUse] ?? null;
-  return before.kind === after.kind && path(before) === path(after);
+  const diver = (s: Settings["source"]) => s.divers[kindInUse] ?? null;
+  return before.kind === after.kind && path(before) === path(after) && diver(before) === diver(after);
 }
 
 let lastSearch = Date.now();
@@ -68,17 +69,18 @@ export function latestOnly() {
 
 /**
  * Follows the dive log shown, read after read: the application in use and
- * its location as the back end resolved them, the same log every action is
- * checked against. Tells whether a read shows another log than the previous
- * one, which starts every flow again. The first read is no change, nor is a
- * read of the same log again (Retry, the standard location chosen for the
- * file that already was the standard one, a setting of the other
- * application changed).
+ * its location as the back end resolved them, and the diver chosen: the same
+ * log every action is checked against. Tells whether a read shows another
+ * log than the previous one, which starts every flow again. The first read is
+ * no change, nor is a read of the same log again (Retry, the standard
+ * location chosen for the file that already was the standard one, a setting
+ * of another application changed).
  */
 export function logWatch() {
   let shown: LogRef | null = null;
   return (source: SourceInfo): boolean => {
-    const changed = shown !== null && (shown.kind !== source.kind || shown.path !== source.path);
+    const changed =
+      shown !== null && (shown.kind !== source.kind || shown.path !== source.path || shown.diver !== source.diver);
     shown = logRef(source);
     return changed;
   };

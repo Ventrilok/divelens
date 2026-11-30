@@ -4,17 +4,18 @@ import { logItems, lightroomItems } from "./statusBar";
 import { setApps } from "../sourceText";
 import type { DiveApp, DiveLog, LightroomStatus } from "../types";
 
-// A fictional dive application, described as the back end describes it.
-const app = {
-  id: "subsurface",
-  name: "Subsurface",
-  choose: { file: [], folder: true },
-  texts: {},
-} as unknown as DiveApp;
+// Dive applications, described as the back end describes them.
+const app = (id: string, name: string) =>
+  ({
+    id,
+    name,
+    choose: { file: [], folder: true },
+    texts: {},
+  }) as unknown as DiveApp;
 
 beforeEach(() => {
   setLanguage("en");
-  setApps([app]);
+  setApps([app("macDive", "MacDive"), app("subsurface", "Subsurface")]);
 });
 
 const connected: LightroomStatus = {
@@ -36,8 +37,18 @@ const connected: LightroomStatus = {
 const logOf = (n: number) =>
   ({
     source: { kind: "subsurface" },
+    diver: null,
+    chooseDiver: false,
     dives: Array.from({ length: n }),
   }) as unknown as DiveLog;
+
+/** A MacDive log with divers (fictional): the one in service, or none when one must be chosen. */
+const macDiveLog = (n: number, diver: string | null): DiveLog => ({
+  ...logOf(n),
+  source: { kind: "macDive", path: "/Dives/MacDive.sqlite", isDefaultPath: true, diver: null },
+  diver,
+  chooseDiver: diver === null,
+});
 
 describe("lightroomItems", () => {
   it("lists the catalog, its size and the selection when connected", () => {
@@ -112,6 +123,23 @@ describe("logItems", () => {
       "Application de carnet : Subsurface",
       "Plongées enregistrées : 1",
     ]);
+  });
+
+  it("names the diver whose dives are shown", () => {
+    const log = macDiveLog(12, "Ada Coral");
+    expect(logItems(log)).toEqual([
+      "Dive log app: MacDive",
+      "Diver: Ada Coral",
+      "Dives logged: 12",
+    ]);
+    setLanguage("fr");
+    expect(logItems(log)[1]).toBe("Plongeur : Ada Coral");
+    setLanguage("de");
+    expect(logItems(log)[1]).toBe("Taucher: Ada Coral");
+  });
+
+  it("shows no diver and no count while a diver must be chosen", () => {
+    expect(logItems(macDiveLog(0, null))).toEqual(["Dive log app: MacDive"]);
   });
 
   it("shows nothing without a dive log", () => {

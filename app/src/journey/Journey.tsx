@@ -55,7 +55,7 @@ export function Journey({
   onWriting: (writing: boolean) => void;
   /** "Open Dive Lens…" chosen in Lightroom, counted: each one brings step 1. */
   menu: number;
-  /** Another dive log read (application or location), counted: each one starts the journey again. */
+  /** Another dive log read (application, location or diver), counted: each one starts the journey again. */
   logChanges: number;
   /** The cameras whose remembered clock offset Settings forgot, in order: no longer shown as remembered. */
   forgotten: string[];
