@@ -10,6 +10,14 @@ Dive Lens links underwater photos in Adobe Lightroom Classic with dive-log data.
 - `docs/superpowers/` holds dated designs and implementation plans (French). When a design changes the spec, the spec is rewritten first, so it stays the reference.
 - `docs/user/` is the user guide, in English, French and German.
 
+## Language
+
+GitHub issues, pull requests, commit messages and code comments are written in English. The spec and `docs/superpowers/` stay in French.
+
+## Before planning
+
+Before proposing a plan or an order of work, check the current state: the git log of `main`, open pull requests, recently closed issues and the dated plans in `docs/superpowers/`. Never plan work that is already done or in progress, and say so when a plan or the spec looks outdated compared with the code.
+
 ## Public repository
 
 Git history is public and permanent. Never commit, or paste in a pull request or issue: a real dive log or values copied from one (dates, sites, positions, names), `verify_log` output, the log files `DiveLens.log` and `DiveLens App.log`, an exported settings file, keys or credentials. Test data is fictional. When something only shows with a real log, describe it in words. The logs can be read locally: `~/Library/Logs/Adobe/Lightroom/LrClassicLogs/` on macOS, `%LOCALAPPDATA%\Adobe\Lightroom\Logs\LrClassicLogs\` on Windows.
@@ -88,6 +96,8 @@ Also never:
 - Never work on `main`. Branches are `<type>/<short-kebab-slug>`, with the issue number when there is one (`fix/12-empty-profile`).
 - Commits follow Conventional Commits: `<type>(<scope>): <description>`, imperative, lower-case, no trailing period, at most 72 characters. Types: `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `style`, `revert`. Scopes: `core`, `macdive`, `subsurface`, `app`, `plugin`, `link`, `spec`, `deps`, and one per new dive application.
 - Pull requests are squash-merged: the title follows the commit format. Fill in `.github/pull_request_template.md`, including "Visible choices".
-- Never push, open a PR, open an issue or comment on GitHub, merge, force-push or rewrite pushed history unless I ask explicitly. Never merge without green CI.
+- Never switch the branch of a working tree: parallel work goes in a separate worktree, on its own branch.
+- Commit and push on the work's branch without asking, and open the pull request when the work is ready for review. Never merge: I merge pull requests myself.
+- Never open an issue, comment on GitHub, force-push or rewrite pushed history unless I ask explicitly.
 - CI is free (public repository): no need to batch pushes.
 - Point out unrelated changes in the working tree instead of committing them. Never commit build output or generated files.
