@@ -193,7 +193,7 @@ describe("chooseOtherSite", () => {
 });
 
 describe("collectionName: the engine's \"number - site\"", () => {
-  it("a dive's number and site, or what it has, else its start", () => {
+  it("a dive's number and site, else its start", () => {
     expect(collectionName(d1)).toBe("12 - Blue Arch");
     expect(collectionName({ ...d1, number: null })).toBe("2025-12-30 09:00 - Blue Arch");
   });

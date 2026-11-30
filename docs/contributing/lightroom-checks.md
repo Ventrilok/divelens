@@ -894,7 +894,11 @@ This test writes nothing.
 
 **Expected**
 
-- After step 1: dive 109 reads "109 Unknown site" in the list, and the option at **Review & Apply** reads "Dive's site: Unknown site".
+- After step 1, dive 109 is named "109 Unknown site":
+  - at **Dives**, in the bottom bar;
+  - at **Clocks**, in "The photo is attached to 109 Unknown site, whatever its time…";
+  - in the line "Photos: …" under the steps, which ends with "dive 109 Unknown site", and at **Review & Apply**, where the option reads "Dive's site: Unknown site".
+- A1 was taken four days before dive 109: that is normal here. At Clocks, "Outside the dive's times · 1 photo"; at Review & Apply, "Good to know before applying" warns "1 photo taken before going into the water…: dive data and location, without depth". A1 gets dive 109's data and GPS, without depth.
 - After step 2: a "Dive Lens" set with the collection `109 - <Unknown site>` (angle brackets included), holding A1; the summary lists it "created". A1's location fields get no "Unknown site" text.
 - After step 3: `109 - <Unknown site>` is gone, and A1 has no Dive Lens field, location or GPS left. Write down whether the "Dive Lens" set is still there, empty, or gone too (see UNDO-03).
 - In French (optional): `109 - <Site inconnu>`; in German: `109 - <Unbekannter Tauchplatz>`.
