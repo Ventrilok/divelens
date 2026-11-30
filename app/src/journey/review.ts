@@ -7,7 +7,7 @@
 import { searchAgain } from "../apply/failure";
 import { groupName, placeLabel, type Place } from "../collections/collectionPlace";
 import { t } from "../i18n";
-import { DASH } from "../ui/format";
+import { siteName } from "../ui/format";
 import type {
   ApplyError,
   CollectionChoices,
@@ -120,7 +120,7 @@ export function siteRadios(j: Journey, dives: Dive[]): SiteRadios {
       picker: on && source === "other",
     };
   }
-  const name = !dive ? t("tag.noDiveChosen") : dive.site.id === null ? t("tag.diveHasNoSite") : (dive.site.name ?? DASH);
+  const name = !dive ? t("tag.noDiveChosen") : dive.site.id === null ? t("tag.diveHasNoSite") : siteName(dive.site);
   return {
     source,
     diveSite: { label: t("journey.site.diveSite", { name }), enabled: on && dive !== null && dive.site.id !== null },
@@ -140,12 +140,13 @@ export function chooseOtherSite(j: Journey, dives: Dive[]): Partial<Options> {
 
 /**
  * A dive's collection as the engine names it (core collections::collection_name):
- * "<number> - <site>", what it has of them, or its start, read from the wall-clock text.
+ * "<number> - <site>", or its start read from the wall-clock text without a number;
+ * a dive without a site gets "<Unknown site>" in angle brackets.
  */
 export function collectionName(d: Dive): string {
   const start = `${d.start.slice(0, 10)} ${d.start.slice(11, 16)}`;
-  if (d.number !== null) return d.site.name !== null ? `${d.number} - ${d.site.name}` : String(d.number);
-  return d.site.name !== null ? `${start} - ${d.site.name}` : start;
+  const site = d.site.name !== null ? d.site.name : `<${siteName(d.site)}>`;
+  return `${d.number !== null ? d.number : start} - ${site}`;
 }
 
 /** "Trips › Dive Lens › 12 - Blue Arch": a collection under the place chosen in Settings; the place alone without one. */

@@ -40,7 +40,7 @@ describe("summary, catalog path", () => {
         { label: "Collections", n: 2 },
       ],
       warnings: [
-        "Dive 14: no photo, no collection created. If the clock changed that day, handle it separately with its own offset.",
+        "Dive 14 Unknown site: no photo, no collection created. If the clock changed that day, handle it separately with its own offset.",
         "9 photos outside the dives got nothing.",
       ],
     });
@@ -53,7 +53,7 @@ describe("summary, catalog path", () => {
         { label: "Collections", n: 2 },
       ],
       warnings: [
-        "Plongée 14 : aucune photo, pas de collection créée. Si l'horloge a changé ce jour-là, traitez-la à part avec son propre décalage.",
+        "Plongée 14 Site inconnu : aucune photo, pas de collection créée. Si l'horloge a changé ce jour-là, traitez-la à part avec son propre décalage.",
         "9 photos hors plongée n'ont rien reçu.",
       ],
     });
@@ -66,6 +66,24 @@ describe("summary, catalog path", () => {
     expect(s.head).toBe("From 30 Dec 2025 to 2 Jan 2026 · 1 camera · collections");
     expect(s.stats[2]).toEqual({ label: "Collection", n: 1 });
     expect(s.warnings).toEqual([]);
+  });
+});
+
+describe("summary, a dive with neither number nor site", () => {
+  it("is named \"Site inconnu\" in the warning about a dive without photo", () => {
+    setLanguage("fr");
+    const j = run(catalogAt4, { type: "goTo", step: 2 }, { type: "next" }, { type: "next" }, { type: "applied" });
+    const applied: Applied = {
+      path: "catalog",
+      result: { collections: [], photos: 0, withDepth: 0, emptyDives: ["d3"] },
+      outside: 0,
+      cameras: [],
+      ignored: [],
+    };
+    const dives = log.dives.map((d) => (d.id === "d3" ? { ...d, number: null } : d));
+    const warning = summary({ journey: j, applied, dives }).warnings[0];
+    expect(warning).toContain("Site inconnu");
+    expect(warning).not.toContain("14");
   });
 });
 

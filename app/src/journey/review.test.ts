@@ -30,6 +30,7 @@ import {
   counts,
   d1,
   d3,
+  d4,
   input,
   log,
   noDiveAt4,
@@ -152,6 +153,13 @@ describe("siteRadios", () => {
     });
   });
 
+  it("a dive with a site but no name: the site is named \"Unknown site\"", () => {
+    const j = run(selectionAt4, { type: "goTo", step: 2 }, { type: "pickDive", pick: { kind: "dive", id: "d4" } });
+    expect(siteRadios(j, log.dives).diveSite.label).toBe("Dive's site: Unknown site");
+    setLanguage("fr");
+    expect(siteRadios(j, log.dives).diveSite.label).toBe("Site de la plongée : Site inconnu");
+  });
+
   it("no dive: another site, the dive's greyed", () => {
     expect(siteRadios(noDiveAt4, log.dives)).toEqual({
       source: "other",
@@ -185,11 +193,19 @@ describe("chooseOtherSite", () => {
 });
 
 describe("collectionName: the engine's \"number - site\"", () => {
-  it("a dive's number and site, or what it has, else its start", () => {
+  it("a dive's number and site, else its start", () => {
     expect(collectionName(d1)).toBe("12 - Blue Arch");
-    expect(collectionName(d3)).toBe("14");
     expect(collectionName({ ...d1, number: null })).toBe("2025-12-30 09:00 - Blue Arch");
-    expect(collectionName({ ...d3, number: null })).toBe("2026-01-02 08:00");
+  });
+
+  it("a dive without a site is named in angle brackets, as the engine does, in every language", () => {
+    const unknown = { en: "Unknown site", fr: "Site inconnu", de: "Unbekannter Tauchplatz" } as const;
+    for (const lang of ["en", "fr", "de"] as const) {
+      setLanguage(lang);
+      expect(collectionName(d3)).toBe(`14 - <${unknown[lang]}>`);
+      expect(collectionName(d4)).toBe(`15 - <${unknown[lang]}>`); // a position, no name
+      expect(collectionName({ ...d3, number: null })).toBe(`2026-01-02 08:00 - <${unknown[lang]}>`);
+    }
   });
 });
 
@@ -271,7 +287,7 @@ describe("knowLines", () => {
     const j = run(catalogAt4, { type: "goTo", step: 2 }, { type: "toggleDive", id: "d3" }, { type: "next" }, { type: "next" });
     const withEmpty = { ...preview, dives: [...preview.dives, { id: "d3", photos: 0, inDive: 0, cameras: 0 }] };
     expect(knowLines(input(j, { catalog: { search: ready, preview: withEmpty, previewFailed: false } }))).toEqual([
-      { text: "Dive 14: no photo, no collection.", warn: true },
+      { text: "Dive 14 Unknown site: no photo, no collection.", warn: true },
       { text: "9 photos outside the dives get nothing: on land, on the boat…", warn: false },
     ]);
   });

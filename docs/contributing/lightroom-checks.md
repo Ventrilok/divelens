@@ -19,7 +19,7 @@ Play them before a release that touches the plug-in or the catalog writes, and a
 - [Tests by feature](#tests-by-feature)
   - [Journey and frame](#journey-and-frame): JRN-01 to JRN-12
   - [Catalog path](#catalog-path): CAT-01 to CAT-12
-  - [Selection path](#selection-path): SEL-01 to SEL-09
+  - [Selection path](#selection-path): SEL-01 to SEL-10
   - [Camera clock offset](#camera-clock-offset): CLK-01 and CLK-02
   - [Units and altitude](#units-and-altitude): UNIT-01 to UNIT-04
   - [Settings](#settings): SET-01 to SET-07
@@ -882,6 +882,27 @@ This test writes nothing.
   - the summary reads "The selected photo · site details", "Photos tagged" 1, "With depth" 0, "Collections" 0;
   - **Done** leads to Scope.
 
+#### SEL-10 · A dive without a site: its collection is named with "Unknown site"
+
+**Before:** [clean start](#clean-start). Select A1. Dive 109 is the dive without a site (its site has a GPS position and no name).
+
+**Steps**
+
+1. [Selection path with dive 109](#shortcuts-used-in-the-steps). Read the row of dive 109 at **Dives**, then **Review & Apply**.
+2. Click **Apply to 1 photo**.
+3. **Edit › Undo Dive Lens**.
+
+**Expected**
+
+- After step 1, dive 109 is named "109 Unknown site":
+  - at **Dives**, in the bottom bar;
+  - at **Clocks**, in "The photo is attached to 109 Unknown site, whatever its time…";
+  - in the line "Photos: …" under the steps, which ends with "dive 109 Unknown site", and at **Review & Apply**, where the option reads "Dive's site: Unknown site".
+- A1 was taken four days before dive 109: that is normal here. At Clocks, "Outside the dive's times · 1 photo"; at Review & Apply, "Good to know before applying" warns "1 photo taken before going into the water…: dive data and location, without depth". A1 gets dive 109's data and GPS, without depth.
+- After step 2: a "Dive Lens" set with the collection `109 - <Unknown site>` (angle brackets included), holding A1; the summary lists it "created". A1's location fields get no "Unknown site" text.
+- After step 3: `109 - <Unknown site>` is gone, and A1 has no Dive Lens field, location or GPS left. Write down whether the "Dive Lens" set is still there, empty, or gone too (see UNDO-03).
+- In French (optional): `109 - <Site inconnu>`; in German: `109 - <Unbekannter Tauchplatz>`.
+
 ### Camera clock offset
 
 Play these two tests one after the other: CLK-02 ends by setting Test Camera B back to 0:00, which the other tests need.
@@ -1284,6 +1305,7 @@ Windows <version>, Lightroom Classic <version>
 | SEL-07 The dive that covers the selection is marked | | |
 | SEL-08 Search and rating filters | | |
 | SEL-09 No dive — location only | | |
+| SEL-10 A dive without a site: its collection is named with "Unknown site" | | |
 | CLK-01 Suggest a clock offset | | |
 | CLK-02 The offset is remembered, on both paths | | |
 | UNIT-01 Writing in feet, with the depth copied to the altitude | | |

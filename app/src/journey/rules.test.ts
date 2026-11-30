@@ -107,6 +107,7 @@ describe("tagChoice", () => {
       search: 7,
       offsets: { a: 60 },
       options: { dive: true, altitude: false, place: true, gps: true, collections: true },
+      noSite: "Unknown site",
     });
   });
 
@@ -153,6 +154,7 @@ describe("tagChoice", () => {
     const j = withOptions(noDiveAt4, { pick: pickBlueArch });
     expect(tagChoice({ journey: j, dive: null, selection: read, offsets: { a: 60 } })).toEqual({
       diveId: null,
+      noSite: "Unknown site",
       location: { kind: "site", siteId: "s1", lat: -8.5, lon: 115.25 },
       search: null,
       offsets: {},

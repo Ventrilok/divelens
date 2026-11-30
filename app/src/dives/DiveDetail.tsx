@@ -1,7 +1,7 @@
 // Dive detail card, at step 2 of the journey on either path.
 
 import { lazy, Suspense, useEffect, useState } from "react";
-import { formatDepth, formatDiveSpan, formatDuration, formatGps, formatTemps } from "../ui/format";
+import { formatDepth, formatDiveSpan, formatDuration, formatGps, formatTemps, siteName } from "../ui/format";
 import { t } from "../i18n";
 import { profiles } from "./profiles";
 import { sourceName } from "../sourceText";
@@ -137,7 +137,7 @@ export function DiveDetail({
             </span>
           )}
         </span>
-        <h2>{dive.site.name ?? t("detail.unknownSite")}</h2>
+        <h2>{siteName(dive.site)}</h2>
         {siteSubtitle(dive) && <span className="detail-place">{siteSubtitle(dive)}</span>}
         <span className="muted small">{formatDiveSpan(dive.start, dive.end)}</span>
       </div>

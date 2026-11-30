@@ -573,6 +573,30 @@ fn a_second_group_of_the_same_new_name_is_completed() {
     );
 }
 
+/// The angle brackets of a dive without a site are part of the name: the
+/// collection is created and found again under that exact name.
+#[test]
+fn a_name_with_angle_brackets() {
+    let out = json_of(
+        &lua(),
+        &format!(
+            r#"{GROUPS_LUA}
+        local groups = {{ group("14 - <Site inconnu>", {{ {{ id = "1" }} }}) }}
+        return Json.encode {{
+            new = Tagging.collectionWrites(groups, {{}}, {{}}).results,
+            there = Tagging.collectionWrites(groups, {{}}, {{ ["14 - <Site inconnu>"] = true }}).results,
+        }}"#
+        ),
+    );
+    assert_eq!(
+        out,
+        serde_json::json!({
+            "new": [{ "collection": "14 - <Site inconnu>", "count": 1, "created": true }],
+            "there": [{ "collection": "14 - <Site inconnu>", "count": 1, "created": false }],
+        })
+    );
+}
+
 /// Which groups write their collection in the catalogue (the envelope makes
 /// or completes `plan.groups[gi].collectionToWrite` with the group's photos found):
 /// only a group with a name and at least one photo found, whether the

@@ -5,7 +5,7 @@
 // the chosen dive: browsing never changes what gets written.
 
 import { Fragment, useEffect, useRef, type ReactNode } from "react";
-import { formatDepth, formatDuration, formatMonth, formatRowDate, formatTemp, monthKey } from "../ui/format";
+import { formatDepth, formatDuration, formatMonth, formatRowDate, formatTemp, monthKey, siteName } from "../ui/format";
 import { hasGps, hasNotes } from "./filters";
 import { t } from "../i18n";
 import type { Capabilities, Dive, Units } from "../types";
@@ -164,7 +164,7 @@ export function DiveList({ dives, mode, grouped, focusedId, onFocus, selected, o
                   <td className="num">{d.number ?? ""}</td>
                   <td>{formatRowDate(d.start)}</td>
                   <td className="site-cell">
-                    <span className="site-name">{d.site.name ?? t("detail.unknownSite")}</span>
+                    <span className="site-name">{siteName(d.site)}</span>
                     {d.site.location && <span className="muted"> · {d.site.location}</span>}
                     {d.invalid && (
                       <span className="badge badge-invalid" title={t("list.invalidHint", { source })}>

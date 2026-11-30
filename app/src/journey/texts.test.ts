@@ -67,8 +67,15 @@ describe("diveLabel", () => {
   it("is the dive's number and site, as the screens name a dive", () => {
     expect(diveLabel(dive("d", 707, "Coral Steps"))).toBe("707 Coral Steps");
     expect(diveLabel(dive("d", null, "Coral Steps"))).toBe("Coral Steps");
-    expect(diveLabel(dive("d", 14, null))).toBe("14");
-    expect(diveLabel(dive("d", null, null))).toBe("—");
+  });
+
+  it("names a dive without a site \"Unknown site\", in every language", () => {
+    const unknown = { en: "Unknown site", fr: "Site inconnu", de: "Unbekannter Tauchplatz" } as const;
+    for (const lang of ["en", "fr", "de"] as const) {
+      setLanguage(lang);
+      expect(diveLabel(dive("d", 14, null))).toBe(`14 ${unknown[lang]}`);
+      expect(diveLabel(dive("d", null, null))).toBe(unknown[lang]);
+    }
   });
 });
 
