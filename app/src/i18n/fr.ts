@@ -107,6 +107,7 @@ export const fr: Record<Key, string> = {
   "sel.none": "Cochez une ou plusieurs plongées",
 
   "err.retry": "Réessayer",
+  "err.openSettings": "Ouvrir Réglages Système",
   "settings.chooseFile": "Choisir un fichier…",
   "settings.chooseFolder": "Choisir un dossier…",
   "diver.title": "Quel plongeur ?",

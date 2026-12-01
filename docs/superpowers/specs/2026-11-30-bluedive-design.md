@@ -16,7 +16,7 @@ Réussite : le carnet BlueDive du propriétaire s'ouvre avec l'application sign�
 - Pas de seuil d'écart d'heure, pas de détection des corrections d'heure : écartés par le propriétaire, rien ne les justifie.
 - Pas de « Tous les plongeurs », pas de choix du plongeur pour Subsurface.
 - Aucune collection existante renommée, déplacée ou supprimée. Noms « numéro - site », ensemble « Dive Lens », identifiants des champs : inchangés. `PROTOCOL` et `schemaVersion` : inchangés.
-- Pas de lien vers les réglages de macOS, pas de mesure pour le cas « réglages BlueDive non autorisés » au-delà du repli m et °C.
+- Bouton « Ouvrir Réglages Système » sur l'écran de base refusée : décidé par le propriétaire le 2026-12-01 (ouvre la page Fichiers et dossiers). Pas de mesure pour le cas « réglages BlueDive non autorisés » au-delà du repli m et °C.
 - Aucune donnée réelle dans le dépôt : données fictives seulement. La base du propriétaire se lit en local, sur une copie, avec `verify_log`.
 
 ## Approches

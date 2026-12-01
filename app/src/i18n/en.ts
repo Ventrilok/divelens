@@ -105,6 +105,7 @@ export const en = {
   "sel.none": "Check one or more dives",
 
   "err.retry": "Try again",
+  "err.openSettings": "Open System Settings",
   "settings.chooseFile": "Choose a file…",
   "settings.chooseFolder": "Choose a folder…",
   "diver.title": "Which diver?",

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { setLanguage } from "./i18n";
-import { appOf, chooseButtons, errorKind, errorText, readText, setApps, withDiver, withLocation } from "./sourceText";
+import { appOf, chooseButtons, errorKind, errorText, opensSystemSettings, readText, setApps, withDiver, withLocation } from "./sourceText";
 import type { AppTexts, DiveApp, ReaderError } from "./types";
 
 // Fictional applications, described as the back end describes them
@@ -143,5 +143,14 @@ describe("the dive applications", () => {
       divers: { fileLog: "Ada Coral", eitherLog: "Max Lagoon" },
     });
     expect(source.divers.eitherLog, "unchanged").toBe("Ada Coral");
+  });
+});
+
+describe("opensSystemSettings", () => {
+  it("is true only for a refused access the application explains", () => {
+    expect(opensSystemSettings("accessDenied")).toBe(true);
+    // accessDenied of an application without a text is shown as "database".
+    expect(opensSystemSettings("database")).toBe(false);
+    expect(opensSystemSettings("notFound")).toBe(false);
   });
 });

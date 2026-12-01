@@ -109,6 +109,7 @@ export const de: Record<Key, string> = {
   "sel.none": "Kreuzen Sie einen oder mehrere Tauchgänge an",
 
   "err.retry": "Erneut versuchen",
+  "err.openSettings": "Systemeinstellungen öffnen",
   "settings.chooseFile": "Datei wählen…",
   "settings.chooseFolder": "Ordner wählen…",
   "diver.title": "Welcher Taucher?",
