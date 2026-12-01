@@ -126,11 +126,12 @@ fn reference_log(dir: &Path) -> PathBuf {
     path
 }
 
-/// BlueDive's run of the common tests: its copy of the reference log.
+/// BlueDive's run of the common tests: its copy of the reference log, opened
+/// as the app opens it.
 pub(crate) fn conformance() -> Vec<crate::conformance::Run> {
     vec![crate::conformance::Run {
         write_log: reference_log,
-        open: |path| Ok(Box::new(BlueDive::open(path)?)),
+        open: |path| Ok((APP.open)(path, &crate::apps::Kept::default())?.log),
         capabilities: Capabilities {
             temperature: true,
             rating: true,
@@ -141,13 +142,6 @@ pub(crate) fn conformance() -> Vec<crate::conformance::Run> {
         marks_invalid: false,
         unused_sites: false,
     }]
-}
-
-#[test]
-fn passes_the_common_tests() {
-    for run in conformance() {
-        crate::conformance::check(&run);
-    }
 }
 
 /// A log holding the dives `sql` inserts.

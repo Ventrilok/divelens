@@ -25,7 +25,10 @@ use crate::profile::Sample;
 use crate::sqlite::{self, CORE_DATA_EPOCH};
 use crate::{Error, Result};
 
+mod app;
 mod sites;
+
+pub use app::APP;
 
 pub struct BlueDive {
     conn: Connection,

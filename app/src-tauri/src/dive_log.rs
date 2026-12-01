@@ -454,7 +454,7 @@ mod tests {
         )
         .unwrap();
         assert_eq!(ada.diver.as_deref(), Some("Ada"));
-        let unknown = serde_json::json!({"kind": "blueDive", "path": "/x"});
+        let unknown = serde_json::json!({"kind": "noSuchApp", "path": "/x"});
         assert!(serde_json::from_value::<LogId>(unknown).is_err());
     }
 

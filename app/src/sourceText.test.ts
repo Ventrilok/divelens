@@ -74,7 +74,7 @@ describe("the dive applications", () => {
     expect(appOf("eitherLog")).toBe(eitherApp);
     expect(appOf("fileLog")).toBe(fileApp);
     // Settings from another system or a newer version.
-    expect(appOf("blueDive")).toBe(fileApp);
+    expect(appOf("noSuchApp")).toBe(fileApp);
     setApps([eitherApp]);
     expect(appOf("fileLog")).toBe(eitherApp);
   });
