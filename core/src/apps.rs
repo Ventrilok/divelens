@@ -193,7 +193,8 @@ pub struct Texts {
     pub locate: Option<&'static str>,
     /// What the screens say of a reader error, by its kind as the reader
     /// reports it: `notFound`, `notADiveLog` and `database` at least; any
-    /// other kind reads as `database`.
+    /// other kind reads as `database`; `accessDenied` (the system refusing
+    /// to let the application read the log) may be explained too.
     #[serde(serialize_with = "as_map")]
     pub problems: &'static [(&'static str, Problem)],
 }
@@ -361,6 +362,7 @@ mod tests {
         [
             Error::NotFound(p.clone()),
             Error::NotADiveLog(p.clone()),
+            Error::AccessDenied(p.clone()),
             Error::OldFormat(p.clone()),
             Error::SeveralLogs(p),
             Error::Database(String::new()),

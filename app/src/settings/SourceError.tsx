@@ -40,7 +40,8 @@ export function SourceError({ failure, onRetry }: { failure: LoadError; onRetry:
         <h1>{errorText(app, failure.error, "title")}</h1>
         <p className="muted">{errorText(app, failure.error, "text")}</p>
         <p className="path">{failure.source.path}</p>
-        {kind === "database" && <p className="path">{failure.error.detail}</p>}
+        {/* A refused access has no detail of its own: its path is shown just above. */}
+        {kind === "database" && failure.error.kind !== "accessDenied" && <p className="path">{failure.error.detail}</p>}
         {refused !== null && (
           <p className="set-error" role="alert">
             <Icon name="warn" size={16} />

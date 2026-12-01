@@ -55,6 +55,8 @@ describe("errorKind", () => {
     expect(errorKind(fileApp, { kind: "notFound", detail: "" })).toBe("notFound");
     expect(errorKind(eitherApp, { kind: "notADiveLog", detail: "" })).toBe("notADiveLog");
     expect(errorKind(eitherApp, { kind: "badProfile", detail: "" })).toBe("database");
+    // An application without a text for a refused access says it could not read the log.
+    expect(errorKind(fileApp, { kind: "accessDenied", detail: "" })).toBe("database");
     // Only the application's own texts, never an object's built-in keys.
     expect(errorKind(fileApp, { kind: "constructor", detail: "" } as unknown as ReaderError)).toBe("database");
   });

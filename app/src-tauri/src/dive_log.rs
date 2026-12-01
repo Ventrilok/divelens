@@ -288,6 +288,13 @@ pub(crate) async fn load_dives(app: AppHandle) -> Result<DiveLog, LoadError> {
             let shown = divers::show(log.dives()?, source.diver.as_deref());
             Ok((o.format, log.capabilities(), shown, log.sites()?))
         });
+        if matches!(result, Err(Error::AccessDenied(_))) {
+            // The preferences are another place the system may refuse, and
+            // macOS lists each refused place in System Settings only once it
+            // is tried: read them too, ignoring the result, so that the diver
+            // finds both lines (database and settings) after this attempt.
+            let _ = source_units(&app, &source);
+        }
         match &result {
             Ok((_, _, shown, sites)) => log::info!(
                 "dive log {}: {} dives, {} sites",

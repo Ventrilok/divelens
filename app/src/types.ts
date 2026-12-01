@@ -126,6 +126,7 @@ export type ReaderError =
   | { kind: "notFound"; detail: string }
   | { kind: "notADiveLog"; detail: string }
   | { kind: "database"; detail: string }
+  | { kind: "accessDenied"; detail: string }
   | { kind: "oldFormat"; detail: string }
   | { kind: "severalLogs"; detail: string }
   | { kind: "unknownDive"; detail: string }
