@@ -31,6 +31,7 @@ const dive = (id: string, start: string): Dive => ({
   id,
   number: null,
   start,
+  shownStart: null,
   end: start.replace("T09", "T10"),
   durationS: 3600,
   maxDepthM: 18,

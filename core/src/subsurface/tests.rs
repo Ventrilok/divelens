@@ -389,6 +389,7 @@ pub(crate) fn conformance() -> Vec<crate::conformance::Run> {
             diver: false,
         },
         marks_invalid: true,
+        unused_sites: true,
     };
     vec![run(reference_xml_log), run(reference_git_log)]
 }

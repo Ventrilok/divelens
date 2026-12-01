@@ -74,6 +74,7 @@ export const de: Record<Key, string> = {
   "detail.label": "Tauchgang Nr. {n}",
   "detail.labelNoNumber": "Tauchgang",
   "detail.unknownSite": "Unbekannter Tauchplatz",
+  "detail.shownTime": "Uhrzeit des Tauchcomputers · {app} zeigt {time}",
   "detail.duration": "Dauer",
   "detail.depth": "Max. Tiefe",
   "detail.temp": "Temperatur",
@@ -108,6 +109,7 @@ export const de: Record<Key, string> = {
   "sel.none": "Kreuzen Sie einen oder mehrere Tauchgänge an",
 
   "err.retry": "Erneut versuchen",
+  "err.openSettings": "Systemeinstellungen öffnen",
   "settings.chooseFile": "Datei wählen…",
   "settings.chooseFolder": "Ordner wählen…",
   "diver.title": "Welcher Taucher?",
@@ -276,6 +278,9 @@ export const de: Record<Key, string> = {
   "journey.dives.coversWhy": "Deckt die Auswahl ab: {n} der {total} Fotos fallen in diesen Tauchgang, mit dem gemerkten Zeitversatz von {camera} ({offset}).",
   "journey.dives.willAttach_one": "Das ausgewählte Foto wird ihm zugeordnet",
   "journey.dives.willAttach_other": "Die {n} ausgewählten Fotos werden ihm zugeordnet",
+  "journey.dives.otherTime_one": "{n} Tauchgang hat in {app} eine andere Uhrzeit. Dive Lens verwendet die des Tauchcomputers.",
+  "journey.dives.otherTime_other": "{n} Tauchgänge haben in {app} eine andere Uhrzeit. Dive Lens verwendet die des Tauchcomputers.",
+  "journey.dives.otherTimeMore": "Mehr erfahren",
 
   "journey.clocks.marginText": "Auf dem Boot kurz vor dem Einstieg oder kurz nach dem Ausstieg. Sie erhalten die Tauchgangsdaten, ohne Tiefe.",
   "journey.clocks.outside_one": "Außerhalb der Tauchgänge · {n} Foto",

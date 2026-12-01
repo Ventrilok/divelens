@@ -51,6 +51,9 @@ export function errorKind(app: DiveApp, error: ReaderError): string {
   return Object.prototype.hasOwnProperty.call(appTexts(app).problems, error.kind) ? error.kind : "database";
 }
 
+/** Whether the error screen offers System Settings first: macOS refused access and the application explains it. */
+export const opensSystemSettings = (kind: string): boolean => kind === "accessDenied";
+
 /** Title or explanation of a reader error, worded for the application. */
 export function errorText(app: DiveApp, error: ReaderError, field: "title" | "text"): string {
   return appTexts(app).problems[errorKind(app, error)][field];

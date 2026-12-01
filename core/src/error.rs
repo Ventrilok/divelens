@@ -12,6 +12,10 @@ pub enum Error {
     NotFound(PathBuf),
     /// The file exists but is not a database of the expected application.
     NotADiveLog(PathBuf),
+    /// The file exists but the system refuses to let this application read
+    /// it (macOS does so for another developer's data until the diver allows
+    /// it in System Settings).
+    AccessDenied(PathBuf),
     /// A dive log saved by a version of the application too old to be read;
     /// opening and saving it again in that application updates it.
     OldFormat(PathBuf),
@@ -34,6 +38,7 @@ impl fmt::Display for Error {
         match self {
             Error::NotFound(p) => write!(f, "no dive log at {}", p.display()),
             Error::NotADiveLog(p) => write!(f, "{} is not a dive log", p.display()),
+            Error::AccessDenied(p) => write!(f, "access to {} is refused", p.display()),
             Error::OldFormat(p) => write!(f, "{} uses an old format", p.display()),
             Error::SeveralLogs(p) => write!(f, "{} holds several dive logs", p.display()),
             Error::Database(m) => write!(f, "database error: {m}"),

@@ -11,7 +11,7 @@
 
 use std::path::{Path, PathBuf};
 
-use divelens_core::apps::Preferences;
+use divelens_core::apps::{Preference, Preferences};
 use divelens_core::tags::{DepthUnit, TempUnit, Units};
 use serde::Serialize;
 
@@ -72,13 +72,14 @@ fn mac_preference_files(home: &Path, domain: &str) -> [PathBuf; 2] {
     ]
 }
 
-/// A number, possibly stored as text (Qt does both).
+/// A preference value from a property list: a number (a boolean counts as
+/// 0 or 1) or a text.
 #[cfg_attr(windows, allow(dead_code))]
-fn number(value: Option<&plist::Value>) -> Option<i64> {
+fn preference(value: Option<&plist::Value>) -> Option<Preference> {
     match value? {
-        plist::Value::Integer(i) => i.as_signed(),
-        plist::Value::String(s) => s.trim().parse().ok(),
-        plist::Value::Boolean(b) => Some(i64::from(*b)),
+        plist::Value::Integer(i) => i.as_signed().map(Preference::Number),
+        plist::Value::String(s) => Some(Preference::Text(s.clone())),
+        plist::Value::Boolean(b) => Some(Preference::Number(i64::from(*b))),
         _ => None,
     }
 }
@@ -102,7 +103,7 @@ fn read_mac(prefs: &Preferences, home: &Path) -> Units {
     else {
         return METRIC;
     };
-    (prefs.units)(&|key| number(dict.get(&mac_key(key))))
+    (prefs.units)(&|key| preference(dict.get(&mac_key(key))))
 }
 
 /// Qt keeps `Group/key` as the value `key` of the subkey `Group` of the
@@ -128,13 +129,13 @@ fn read_windows(prefs: &Preferences) -> Units {
         return METRIC;
     }
     // Qt stores numbers as DWORD or as text depending on its version.
-    let value = |key: &str| -> Option<i64> {
+    let value = |key: &str| -> Option<Preference> {
         let (path, name) = registry_value(root, key);
         let key = user.open_subkey(path).ok()?;
         key.get_value::<u32, _>(name)
             .ok()
-            .map(i64::from)
-            .or_else(|| key.get_value::<String, _>(name).ok()?.trim().parse().ok())
+            .map(|n| Preference::Number(i64::from(n)))
+            .or_else(|| key.get_value::<String, _>(name).ok().map(Preference::Text))
     };
     (prefs.units)(&value)
 }
@@ -142,6 +143,7 @@ fn read_windows(prefs: &Preferences) -> Units {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use divelens_core::apps::PreferenceValue;
     use divelens_core::{macdive, subsurface};
 
     const FEET_F: Units = Units {
@@ -222,6 +224,53 @@ mod tests {
             &[("MainWindow.geometry", plist::Value::Boolean(true))],
         );
         assert_eq!(read_mac(ss, &dir), METRIC, "units never set");
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    /// An application that keeps its units as text.
+    fn text_units(value: &PreferenceValue<'_>) -> Units {
+        Units {
+            depth: match value("depthUnit") {
+                Some(p) if p.text() == Some("feet") => DepthUnit::Feet,
+                _ => DepthUnit::Metres,
+            },
+            temp: match value("temperatureUnit") {
+                Some(p) if p.text() == Some("fahrenheit") => TempUnit::Fahrenheit,
+                _ => TempUnit::Celsius,
+            },
+        }
+    }
+
+    #[test]
+    fn reads_preferences_kept_as_text() {
+        let domain = "com.example.Blue";
+        let prefs = Preferences {
+            mac_domain: Some(domain),
+            windows_key: None,
+            units: text_units,
+        };
+        let dir = home("text");
+        let file = dir
+            .join("Library/Containers")
+            .join(domain)
+            .join("Data/Library/Preferences")
+            .join(format!("{domain}.plist"));
+        write_prefs(
+            &file,
+            &[
+                ("depthUnit", plist::Value::String("feet".into())),
+                ("temperatureUnit", plist::Value::String("fahrenheit".into())),
+            ],
+        );
+        assert_eq!(read_mac(&prefs, &dir), FEET_F);
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            std::fs::set_permissions(&file, std::fs::Permissions::from_mode(0o000)).unwrap();
+            let unreadable = read_mac(&prefs, &dir);
+            std::fs::set_permissions(&file, std::fs::Permissions::from_mode(0o644)).unwrap();
+            assert_eq!(unreadable, METRIC, "unreadable");
+        }
         std::fs::remove_dir_all(dir).unwrap();
     }
 

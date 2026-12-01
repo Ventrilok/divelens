@@ -47,7 +47,7 @@ use chrono::NaiveDateTime;
 use rusqlite::types::Type;
 use rusqlite::{Connection, Row};
 
-use crate::model::{Capabilities, Dive, DiveSource, Site, clean_notes};
+use crate::model::{Capabilities, Dive, DiveSource, Site, clean_notes, non_empty};
 use crate::profile::Sample;
 use crate::sqlite;
 use crate::{Error, Result};
@@ -86,11 +86,6 @@ fn wall_clock(r: &Row) -> rusqlite::Result<NaiveDateTime> {
     let text: String = r.get(i)?;
     NaiveDateTime::parse_from_str(text.trim(), TIME_FORMAT)
         .map_err(|e| rusqlite::Error::FromSqlConversionFailure(i, Type::Text, e.into()))
-}
-
-/// Blank text is a missing value.
-fn non_empty(s: Option<String>) -> Option<String> {
-    s.map(|s| s.trim().to_string()).filter(|s| !s.is_empty())
 }
 
 /// Site from the `site_id, site, place, country, lat, lon` columns; no site
@@ -132,6 +127,7 @@ fn dive_from_row(r: &Row) -> rusqlite::Result<Dive> {
             .get::<_, Option<i64>>("number")?
             .and_then(|n| u32::try_from(n).ok()),
         start,
+        shown_start: None,
         end: start + chrono::Duration::seconds(i64::from(duration_s)),
         duration_s,
         // ADAPT: metres and °C, converted here if the application stores

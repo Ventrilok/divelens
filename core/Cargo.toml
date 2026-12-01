@@ -9,9 +9,12 @@ authors.workspace = true
 
 [dependencies]
 libdivecomputer-sys = { path = "../libdivecomputer-sys" }
-chrono = { version = "0.4.45", default-features = false, features = ["serde", "std"] }
+# `clock` gives the computer's time zone, in which BlueDive shows its dives.
+chrono = { version = "0.4.45", default-features = false, features = ["clock", "serde", "std"] }
 rusqlite = { version = "0.42.0", features = ["bundled"] }
 serde = { version = "1", features = ["derive"] }
+# BlueDive stores dive profiles as JSON.
+serde_json = "1.0.154"
 gix = { version = "0.90", default-features = false, features = ["sha1"] }
 quick-xml = "0.42"
 # Time zones of MacDive dives, built in: the same on every system.
@@ -20,5 +23,4 @@ chrono-tz = "0.10.4"
 plist = { version = "1.10.3", default-features = false }
 
 [dev-dependencies]
-serde_json = "1.0.154"
 tempfile = "3.27.0"

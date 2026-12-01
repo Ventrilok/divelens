@@ -70,6 +70,7 @@ export const en = {
   "detail.label": "Dive no. {n}",
   "detail.labelNoNumber": "Dive",
   "detail.unknownSite": "Unknown site",
+  "detail.shownTime": "dive computer's time · {app} shows {time}",
   "detail.duration": "Duration",
   "detail.depth": "Max depth",
   "detail.temp": "Temperature",
@@ -104,6 +105,7 @@ export const en = {
   "sel.none": "Check one or more dives",
 
   "err.retry": "Try again",
+  "err.openSettings": "Open System Settings",
   "settings.chooseFile": "Choose a file…",
   "settings.chooseFolder": "Choose a folder…",
   "diver.title": "Which diver?",
@@ -272,6 +274,9 @@ export const en = {
   "journey.dives.coversWhy": "Covers the selection: {n} of the {total} photos fall in this dive, with the remembered offset of the {camera} ({offset}).",
   "journey.dives.willAttach_one": "The selected photo will be attached to it",
   "journey.dives.willAttach_other": "The {n} selected photos will be attached to it",
+  "journey.dives.otherTime_one": "{n} dive has a different time in {app}. Dive Lens uses the dive computer's.",
+  "journey.dives.otherTime_other": "{n} dives have a different time in {app}. Dive Lens uses the dive computer's.",
+  "journey.dives.otherTimeMore": "Learn more",
 
   "journey.clocks.marginText": "On the boat just before going in, or just after getting out. They get the dive data, without depth.",
   "journey.clocks.outside_one": "Outside the dives · {n} photo",

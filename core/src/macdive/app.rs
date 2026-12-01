@@ -141,7 +141,7 @@ fn open(path: &Path, _: &Kept) -> Result<Opened> {
 
 /// MacDive's global `units` preference.
 fn units(value: &PreferenceValue<'_>) -> Units {
-    preference_units(value("units"))
+    preference_units(value("units").and_then(|p| p.number()))
 }
 
 /// 0 = m and °C, 1 = ft and °F, 2 (Canadian) = ft and °C, anything else =
@@ -166,6 +166,7 @@ fn preference_units(value: Option<i64>) -> Units {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::apps::Preference;
 
     const METRIC: Units = Units {
         depth: DepthUnit::Metres,
@@ -187,7 +188,7 @@ mod tests {
         assert_eq!(preference_units(Some(2)), feet_c);
         assert_eq!(preference_units(Some(7)), METRIC, "unknown value");
         assert_eq!(preference_units(None), METRIC, "missing value");
-        let canadian = |key: &str| (key == "units").then_some(2);
+        let canadian = |key: &str| (key == "units").then_some(Preference::Number(2));
         assert_eq!((APP.preferences.units)(&canadian), feet_c);
     }
 }

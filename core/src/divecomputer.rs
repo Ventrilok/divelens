@@ -1,14 +1,15 @@
 //! Decoding of a dive computer's raw download with libdivecomputer.
 //!
-//! Dive-log applications (MacDive, and others later) keep the bytes the dive
-//! computer sent. libdivecomputer turns them into a profile, given the
-//! computer model. Approach proven in DiverCity (GH #297): MacDive stores
-//! libdivecomputer-ready bytes, except Shearwater logs, which are kept in
-//! their transport compression and must be expanded first.
+//! Dive-log applications (MacDive, BlueDive) keep the bytes the dive
+//! computer sent. libdivecomputer turns them into a profile and a start time,
+//! given the computer model. Approach proven in DiverCity (GH #297): MacDive
+//! stores libdivecomputer-ready bytes, except Shearwater logs, which are kept
+//! in their transport compression and must be expanded first.
 
 use std::ffi::{CStr, c_void};
 use std::ptr;
 
+use chrono::{NaiveDate, NaiveDateTime};
 use libdivecomputer_sys as dc;
 
 use crate::profile::Sample;
@@ -19,6 +20,12 @@ struct Descriptor {
     vendor: String,
     product: String,
     raw: *mut dc::dc_descriptor_t,
+}
+
+impl Descriptor {
+    fn is_shearwater(&self) -> bool {
+        self.vendor.eq_ignore_ascii_case("shearwater")
+    }
 }
 
 /// The list of dive computers libdivecomputer can decode.
@@ -117,43 +124,129 @@ impl Catalog {
 
     /// Decodes a raw dive download into profile samples, sorted by time.
     pub fn profile(&self, model: Model, raw: &[u8]) -> Result<Vec<Sample>> {
-        let d = &self.descriptors[model.0];
         let expanded;
-        let data = if d.vendor.eq_ignore_ascii_case("shearwater") {
+        let data = if self.descriptors[model.0].is_shearwater() {
             expanded = shearwater_decompress(raw);
             expanded.as_deref().unwrap_or(raw)
         } else {
             raw
         };
+        let parser = self.parser(model, data)?;
         let mut collector = Collector::default();
-        // SAFETY: `data` outlives the parser, which is destroyed before
-        // returning; the callback only touches `collector` through `userdata`.
-        unsafe {
-            let mut parser = ptr::null_mut();
-            let status =
-                dc::dc_parser_new2(&mut parser, self.context, d.raw, data.as_ptr(), data.len());
-            if status != dc::DC_STATUS_SUCCESS || parser.is_null() {
-                return Err(Error::Decoder(format!(
-                    "{} data not recognised (status {status})",
-                    self.name(model)
-                )));
-            }
-            let status = dc::dc_parser_samples_foreach(
-                parser,
+        // SAFETY: the parser is open; the callback only touches `collector`
+        // through `userdata`.
+        let status = unsafe {
+            dc::dc_parser_samples_foreach(
+                parser.0,
                 Some(on_sample),
                 &mut collector as *mut Collector as *mut c_void,
-            );
-            dc::dc_parser_destroy(parser);
-            if status != dc::DC_STATUS_SUCCESS {
-                return Err(Error::Decoder(format!(
-                    "{} profile unreadable (status {status})",
-                    self.name(model)
-                )));
-            }
+            )
+        };
+        if status != dc::DC_STATUS_SUCCESS {
+            return Err(Error::Decoder(format!(
+                "{} profile unreadable (status {status})",
+                self.name(model)
+            )));
         }
         let mut samples = collector.finish();
         samples.sort_by_key(|s| s.time_s);
         Ok(samples)
+    }
+
+    /// The wall-clock time the dive started at, as the computer recorded it.
+    /// `None` when the raw download gives no possible date, or when the model
+    /// has no reliable clock. Shearwater downloads are read as they are first:
+    /// a log can hold both expanded and compressed ones.
+    pub fn start_time(&self, model: Model, raw: &[u8]) -> Option<NaiveDateTime> {
+        // The decoder of the Oceans S1 reads no data at all as 1970.
+        if raw.is_empty() || !self.reliable_clock(model) {
+            return None;
+        }
+        self.decoded_start_time(model, raw).or_else(|| {
+            if !self.descriptors[model.0].is_shearwater() {
+                return None;
+            }
+            self.decoded_start_time(model, &shearwater_decompress(raw)?)
+        })
+    }
+
+    fn decoded_start_time(&self, model: Model, data: &[u8]) -> Option<NaiveDateTime> {
+        let parser = self.parser(model, data).ok()?;
+        let mut t = dc::dc_datetime_t::default();
+        // SAFETY: the parser is open; `t` is a plain out-parameter.
+        let status = unsafe { dc::dc_parser_get_datetime(parser.0, &mut t) };
+        if status != dc::DC_STATUS_SUCCESS {
+            return None;
+        }
+        let part = |value| u32::try_from(value).ok();
+        NaiveDate::from_ymd_opt(t.year, part(t.month)?, part(t.day)?)?.and_hms_opt(
+            part(t.hour)?,
+            part(t.minute)?,
+            part(t.second)?,
+        )
+    }
+
+    /// Whether the decoder gives the time the computer recorded, rather than
+    /// one completed with the time zone or the clock of the computer Dive Lens
+    /// runs on.
+    fn reliable_clock(&self, model: Model) -> bool {
+        let raw = self.descriptors[model.0].raw;
+        // SAFETY: the descriptor lives as long as the catalog.
+        let (family, number) = unsafe {
+            (
+                dc::dc_descriptor_get_type(raw),
+                dc::dc_descriptor_get_model(raw),
+            )
+        };
+        match family {
+            // Smart Pro, Smart Com, Smart Tec, Smart Z
+            dc::DC_FAMILY_UWATEC_SMART => !matches!(number, 0x10 | 0x14 | 0x18 | 0x1C),
+            dc::DC_FAMILY_UWATEC_ALADIN
+            | dc::DC_FAMILY_UWATEC_MEMOMOUSE
+            | dc::DC_FAMILY_REEFNET_SENSUS
+            | dc::DC_FAMILY_REEFNET_SENSUSPRO
+            | dc::DC_FAMILY_REEFNET_SENSUSULTRA
+            | dc::DC_FAMILY_COCHRAN_COMMANDER
+            | dc::DC_FAMILY_HALCYON_SYMBIOS
+            | dc::DC_FAMILY_DIVESYSTEM_IDIVE => false,
+            _ => true,
+        }
+    }
+
+    /// Opens a raw download with the model's decoder.
+    fn parser(&self, model: Model, data: &[u8]) -> Result<Parser> {
+        let mut parser = ptr::null_mut();
+        // SAFETY: the context and the descriptor live as long as the catalog;
+        // the parser keeps its own copy of `data`.
+        let status = unsafe {
+            dc::dc_parser_new2(
+                &mut parser,
+                self.context,
+                self.descriptors[model.0].raw,
+                data.as_ptr(),
+                data.len(),
+            )
+        };
+        if status != dc::DC_STATUS_SUCCESS || parser.is_null() {
+            return Err(Error::Decoder(format!(
+                "{} data not recognised (status {status})",
+                self.name(model)
+            )));
+        }
+        Ok(Parser(parser))
+    }
+}
+
+/// A parser opened by [`Catalog::parser`].
+struct Parser(*mut dc::dc_parser_t);
+
+impl Drop for Parser {
+    fn drop(&mut self) {
+        // SAFETY: the pointer comes from `dc_parser_new2` and is released
+        // exactly once.
+        unsafe {
+            dc::dc_parser_destroy(self.0);
+        }
     }
 }
 
@@ -268,8 +361,9 @@ pub fn shearwater_decompress(data: &[u8]) -> Option<Vec<u8>> {
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
+    use chrono::{Datelike, Timelike};
 
     /// Packs 9-bit values MSB-first, as Shearwater does.
     fn pack(values: &[u16]) -> Vec<u8> {
@@ -342,5 +436,129 @@ mod tests {
         assert_eq!(shearwater_decompress(&[0; 9]), None); // ends immediately
         // A run that would expand far beyond a real log.
         assert_eq!(shearwater_decompress(&pack(&[255; 8])), None);
+    }
+
+    /// 2025-06-14T09:30:00, the start of every fictional dive below.
+    fn start() -> NaiveDateTime {
+        NaiveDate::from_ymd_opt(2025, 6, 14)
+            .unwrap()
+            .and_hms_opt(9, 30, 0)
+            .unwrap()
+    }
+
+    /// A Sporasub SP2 download: its header alone, with the start time.
+    pub(crate) fn sp2(start: NaiveDateTime) -> [u8; 32] {
+        let year = start.year() as u32 - 2000;
+        let date = [start.day(), start.month(), year];
+        let time = [start.second(), start.minute(), start.hour()];
+        let mut raw = [0; 32];
+        raw[2..5].copy_from_slice(&date.map(|part| part as u8));
+        raw[5..8].copy_from_slice(&time.map(|part| part as u8));
+        raw
+    }
+
+    /// An expanded Shearwater download: opening records 0 to 4 (the start time
+    /// is in record 0), a few samples, closing records 0 to 4.
+    fn shearwater() -> Vec<u8> {
+        let seconds = u32::try_from(start().and_utc().timestamp()).unwrap();
+        let types = [0x10, 0x11, 0x12, 0x13, 0x14]
+            .into_iter()
+            .chain([0x01; 8])
+            .chain([0x20, 0x21, 0x22, 0x23, 0x24]);
+        let mut raw = Vec::new();
+        for (i, kind) in types.enumerate() {
+            let mut record = [0; 32];
+            record[0] = kind;
+            record[2] = i as u8; // no two records alike
+            if kind == 0x10 {
+                record[12..16].copy_from_slice(&seconds.to_be_bytes());
+            }
+            raw.extend(record);
+        }
+        raw
+    }
+
+    /// The same bytes in Shearwater's transport compression.
+    fn shearwater_compress(raw: &[u8]) -> Vec<u8> {
+        let mut values = Vec::new();
+        for (i, byte) in raw.iter().enumerate() {
+            let byte = if i < 32 { *byte } else { byte ^ raw[i - 32] };
+            match values.last_mut() {
+                Some(run) if byte == 0 && *run < 0xFF => *run += 1,
+                _ if byte == 0 => values.push(1),
+                _ => values.push(0x100 | u16::from(byte)),
+            }
+        }
+        pack(&values)
+    }
+
+    #[test]
+    fn start_time_is_the_wall_clock_time_of_the_computer() {
+        let c = Catalog::new().unwrap();
+        let m = c.find("Sporasub SP2").unwrap();
+        assert_eq!(c.start_time(m, &sp2(start())), Some(start()));
+    }
+
+    #[test]
+    fn no_start_time_without_a_possible_date() {
+        let c = Catalog::new().unwrap();
+        let sp2_model = c.find("Sporasub SP2").unwrap();
+        let mut month_13 = sp2(start());
+        month_13[3] = 13;
+        assert_eq!(c.start_time(sp2_model, &month_13), None);
+        for m in (0..c.descriptors.len()).map(Model) {
+            assert_eq!(c.start_time(m, &[]), None, "{}", c.name(m));
+            assert_eq!(c.start_time(m, &[1, 2, 3]), None, "{}", c.name(m));
+        }
+    }
+
+    #[test]
+    fn no_start_time_from_a_clock_that_needs_this_computer() {
+        let c = Catalog::new().unwrap();
+        for computer in [
+            "Shearwater Perdix 2",
+            "Mares Genius",
+            "Scubapro G2",
+            "Scubapro Aladin A2",
+            "Suunto D5",
+        ] {
+            let m = c.find(computer).unwrap();
+            assert_eq!(c.name(m), computer);
+            assert!(c.reliable_clock(m), "{computer}");
+        }
+        for computer in [
+            "Uwatec Smart Pro",
+            "Uwatec Smart Com",
+            "Uwatec Smart Tec",
+            "Uwatec Smart Z",
+            "Uwatec Aladin Pro",
+            "Uwatec Memomouse",
+            "Reefnet Sensus",
+            "Reefnet Sensus Pro",
+            "Reefnet Sensus Ultra",
+            "Cochran EMC-20H",
+            "Halcyon Symbios Handset",
+            "Ratio iDive Easy",
+            "DiveSystem iDive Pro",
+        ] {
+            let m = c.find(computer).unwrap();
+            assert_eq!(c.name(m), computer);
+            assert!(!c.reliable_clock(m), "{computer}");
+            // Bytes most of these decoders give a date for.
+            assert_eq!(c.start_time(m, &[0; 2048]), None, "{computer}");
+        }
+    }
+
+    #[test]
+    fn shearwater_start_time_expanded_or_compressed() {
+        let c = Catalog::new().unwrap();
+        let m = c.find("Shearwater Perdix 2").unwrap();
+        let raw = shearwater();
+        // An expanded download whose length is also one of compressed data.
+        assert!(raw.len().is_multiple_of(288));
+        assert_eq!(c.start_time(m, &raw), Some(start()));
+        let compressed = shearwater_compress(&raw);
+        assert_eq!(shearwater_decompress(&compressed).as_ref(), Some(&raw));
+        assert_eq!(c.start_time(m, &compressed), Some(start()));
     }
 }

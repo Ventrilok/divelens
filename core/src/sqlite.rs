@@ -2,12 +2,16 @@
 //! or creating any file next to it. Shared by every reader of a SQLite log.
 
 use std::fs::File;
-use std::io::Read;
+use std::io::{ErrorKind, Read};
 use std::path::Path;
 
 use rusqlite::{Connection, OpenFlags};
 
 use crate::{Error, Result};
+
+/// Seconds between 1970-01-01 and 2001-01-01, the reference date of the
+/// databases Core Data writes (MacDive, BlueDive).
+pub(crate) const CORE_DATA_EPOCH: i64 = 978_307_200;
 
 /// Opens the database at `path` read-only; the application may stay open
 /// meanwhile. `tables` are the tables every database of the application
@@ -20,6 +24,13 @@ use crate::{Error, Result};
 pub(crate) fn open_read_only(path: &Path, tables: &[&str]) -> Result<Connection> {
     if !path.is_file() {
         return Err(Error::NotFound(path.to_path_buf()));
+    }
+    // The system may refuse the read, which SQLite reports as a file it
+    // cannot open: ask the file system first, to tell the two apart.
+    if let Err(e) = File::open(path)
+        && e.kind() == ErrorKind::PermissionDenied
+    {
+        return Err(Error::AccessDenied(path.to_path_buf()));
     }
     let not_a_log = |_| Error::NotADiveLog(path.to_path_buf());
     let flags = OpenFlags::SQLITE_OPEN_READ_ONLY | OpenFlags::SQLITE_OPEN_NO_MUTEX;
@@ -159,6 +170,29 @@ mod tests {
             .unwrap();
         assert!(!is_closed_wal(&journal));
         assert_eq!(dives(&open_read_only(&journal, &["dives"]).unwrap()), 0);
+    }
+
+    #[test]
+    #[cfg(unix)]
+    fn tells_a_database_the_system_refuses_to_read() {
+        use std::os::unix::fs::PermissionsExt;
+
+        let dir = TempDir::new().unwrap();
+        let path = dir.path().join("log.sqlite");
+        Connection::open(&path)
+            .unwrap()
+            .execute_batch("CREATE TABLE dives (n);")
+            .unwrap();
+        std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o000)).unwrap();
+        let readable = File::open(&path).is_ok();
+        let result = open_read_only(&path, &["dives"]);
+        // Let the temporary folder be deleted.
+        std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o600)).unwrap();
+        if readable {
+            // Root reads it anyway: nothing is refused.
+            return;
+        }
+        assert!(matches!(result, Err(Error::AccessDenied(p)) if p == path));
     }
 
     #[test]

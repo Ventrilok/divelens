@@ -354,6 +354,7 @@ mod tests {
             id: "A".into(),
             number: Some(701),
             start,
+            shown_start: None,
             end: start + Duration::minutes(50),
             duration_s: 3000,
             max_depth_m: Some(30.0),

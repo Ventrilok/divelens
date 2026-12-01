@@ -12,21 +12,20 @@
 
 ## Global Constraints
 
-- Branche `feat/bluedive-reader`, depuis `main` une fois le lot 2 fusionné. Titre `feat(bluedive): read bluedive dive logs` (portée `bluedive` ajoutée à la liste de `CLAUDE.md`). Pas de push ni de pull request sans demande. Ne pas toucher à `output/`.
+- Branche `feat/bluedive-reader`, depuis `main` une fois le lot 2 fusionné. Titre `feat(bluedive): read bluedive dive logs` (portée `bluedive` ajoutée à la liste de `CLAUDE.md`). Poussée et pull request sans demander, jamais de fusion (`CLAUDE.md`). Arbre de travail séparé. Ne pas toucher à `output/`.
 - Seule la table `ZDIVE` est lue. Rien n'est écrit, aucun fichier créé à côté de la base (`crate::sqlite::open_read_only`).
 - Identifiants définitifs : application `blueDive`, nom `BlueDive`, décalages `clock-offsets-bluedive.json`. Dernière de `ALL`, macOS seulement.
 - Aucun écran ne nomme BlueDive en dur : textes avec `{app}`.
 - Données fictives seulement. La base du propriétaire : lecture locale d'une copie avec `verify_log`, sortie jamais versée. `*.store` ajouté à `.gitignore`.
 - Pas de règle au-delà de la spécification : ni seuil d'écart, ni décodage complet exigé, ni correction des marques en deux mots.
+- Écartés le 2026-12-01, jamais rencontrés (règle « Simplicity » de `CLAUDE.md`) : données rangées à part de la base (octet `02`), base d'une version plus ancienne, heure répétée ou sautée. Une donnée qui ne commence pas par `01` compte comme absente.
 - Vérifications de `CLAUDE.md` avant chaque commit. `core` gagne la fonction `clock` de chrono et la dépendance `serde_json` (aujourd'hui de test seulement).
 
 ## Review Focus
 
 1. Base ouverte par BlueDive, dernières plongées encore dans `-wal` : elles sont lues, et seul `-shm` peut changer (Tasks 4 et 8).
-2. Base BlueDive d'une version plus ancienne, sans `ZDURATIONSECONDS` : erreur « impossible de lire », jamais de valeur fausse ni de plantage (Task 4).
-3. Données brutes tronquées ou illisibles, ou date impossible : la plongée est listée avec l'heure de BlueDive, les autres plongées ne sont pas touchées (Tasks 3 et 4).
-4. Plongée pendant l'heure répétée ou sautée du changement d'heure, sans données brutes : une heure, jamais de panique (Task 4).
-5. Réglages BlueDive refusés par macOS, base lue : m et °C, aucun message ; puis accordés : unités à jour à la lecture suivante (Tasks 1 et 2).
+2. Données brutes tronquées ou illisibles, ou date impossible : la plongée est listée avec l'heure de BlueDive, les autres plongées ne sont pas touchées (Tasks 3 et 4).
+3. Réglages BlueDive refusés par macOS, base lue : m et °C, aucun message ; puis accordés : unités à jour à la lecture suivante (Tasks 1 et 2).
 
 ---
 
@@ -74,12 +73,12 @@
 ### Task 4: le lecteur et sa copie du carnet de référence
 
 **Files:**
-- Create: `core/src/bluedive.rs`, `core/src/bluedive/sites.rs`, `core/src/bluedive/stored.rs`, `core/src/bluedive/tests.rs`
+- Create: `core/src/bluedive.rs`, `core/src/bluedive/sites.rs`, `core/src/bluedive/tests.rs`
 - Modify: `core/src/lib.rs`, `core/src/model.rs`, `core/src/conformance.rs`, `core/Cargo.toml`, `.gitignore`, tous les constructeurs de `Dive` et de `Run`
 
 **Interfaces:**
 - Consumes: `Catalog::start_time`, `Error::AccessDenied`, `Dive.diver`.
-- Produces: `Dive.shown_start: Option<NaiveDateTime>` (JSON `shownStart`) ; `Run.unused_sites: bool` (vrai pour MacDive, Subsurface, l'exemple ; faux pour BlueDive : Blue Lagoon n'est alors pas attendu) ; `BlueDive::open(path) -> Result<Self>` ; `stored::read(blob, base: &Path) -> Option<Vec<u8>>` ; `shown_by_bluedive<Tz: TimeZone>(core_data_s: f64, zone: &Tz) -> NaiveDateTime` ; `sites::site(..) -> Site`.
+- Produces: `Dive.shown_start: Option<NaiveDateTime>` (JSON `shownStart`) ; `Run.unused_sites: bool` (vrai pour MacDive, Subsurface, l'exemple ; faux pour BlueDive : Blue Lagoon n'est alors pas attendu) ; `BlueDive::open(path) -> Result<Self>` ; `shown_by_bluedive<Tz: TimeZone>(core_data_s: f64, zone: &Tz) -> NaiveDateTime` ; `sites::site(..) -> Site`.
 
 Règles, colonnes de `ZDIVE` (spécification, section 8) :
 
@@ -93,21 +92,19 @@ Règles, colonnes de `ZDIVE` (spécification, section 8) :
 | site | `ZSITENAME`, `ZLOCATION`, `ZSITECOUNTRY` | textes de site et lieu inconnus de la spécification, espaces de bord ôtés, sans casse |
 | GPS | `ZSITELATITUDE/LONGITUDE`, sinon `ZEXITLATITUDE/LONGITUDE` | les deux ou rien ; 0/0 = rien |
 | plongeur | `ZDIVERNAME` | espaces de bord ôtés, vide = aucun |
-| courbe | `ZPROFILEDATA` | octet `01` puis JSON, `time` en minutes ; `02` puis nom de fichier ; `[]` = pas de courbe |
-| heure brute | `ZRAWDIVECOMPUTERDATA`, `ZCOMPUTERNAME` | `Catalog::find` puis `start_time` |
+| courbe | `ZPROFILEDATA` | octet `01` puis JSON, `time` en minutes ; `[]`, ou une autre forme = pas de courbe |
+| heure brute | `ZRAWDIVECOMPUTERDATA`, `ZCOMPUTERNAME` | octet `01` puis le relevé ; `Catalog::find` puis `start_time` |
 | reste | `ZDIVENUMBER`, `ZRATING`, `ZNOTES` | note 1 à 5 sinon aucune ; `clean_notes` |
 
-- [ ] **Step 1: tests qui échouent** — `reference_log` construit la base en SQL (WAL, fermée), runs de `conformance` avec `temperature, rating, gps, profile, diver: true`, `marks_invalid: false`, `unused_sites: false`. Plongées avec courbe : données brutes SP2 portant la date de référence, courbe en JSON. 101 : `ZTIMESTAMP` une heure plus tard (l'heure brute l'emporte). 102 : pieds et °F. Plongée sans numéro : site « SITE INCONNU », lieu « Inconnu ». 109 : GPS de sortie seul. 106 : courbe rangée à part (octet `02`). 100, 103, 104 : sans données brutes, `ZTIMESTAMP` calculé dans le fuseau local au moment d'écrire, donc aussi à UTC+14. Tests propres :
+- [ ] **Step 1: tests qui échouent** — `reference_log` construit la base en SQL (WAL, fermée), runs de `conformance` avec `temperature, rating, gps, profile, diver: true`, `marks_invalid: false`, `unused_sites: false`. Plongées avec courbe : données brutes SP2 portant la date de référence, courbe en JSON. 101 : `ZTIMESTAMP` une heure plus tard (l'heure brute l'emporte). 102 : pieds et °F. Plongée sans numéro : site « SITE INCONNU », lieu « Inconnu ». 109 : GPS de sortie seul. 100, 103, 104 : sans données brutes, `ZTIMESTAMP` calculé dans le fuseau local au moment d'écrire, donc aussi à UTC+14. Tests propres :
   - `shown_start_only_when_the_minute_differs` : 20 s d'écart → `None` ; une heure → l'heure de BlueDive.
   - `unknown_site_in_every_language` : les six textes et les six lieux, casse et espaces variés.
   - `seconds_that_disagree_with_minutes_are_ignored`.
   - `raw_data_that_does_not_decode_falls_back`.
   - `sites_come_from_dives` : une ligne par nom, lieu et pays ; GPS de la plongée la plus récente qui en a un ; ni plongée sans nom ni site sans plongée.
-  - `external_data_missing` : pas de courbe, plongée listée.
-  - `a_clock_change_is_no_panic` : `shown_by_bluedive` avec `chrono_tz::Europe::Zurich`, instants autour des deux changements d'heure de 2025 (2025-03-30 00:59:59 et 01:00:00 UTC → 01:59:59 et 03:00:00 ; 2025-10-26 00:30 et 01:30 UTC → 02:30 les deux).
-  - `an_older_database` : colonne absente → `Error::Database`.
+  - `shown_in_summer_and_winter_time` : `shown_by_bluedive` avec `chrono_tz::Europe::Zurich`, 2025-01-15 08:00 UTC → 09:00, 2025-07-15 08:00 UTC → 10:00.
   - `reads_dives_still_in_the_wal` : base gardée ouverte en écriture par une autre connexion.
-- [ ] **Step 2 à 4:** échec, implémentation, `cargo test -p divelens-core` passe. Le format du nom rangé à part (octet `02`) n'a pas d'exemple réel : vérifier sur une base d'essai écrite par Core Data si l'outil est disponible, sinon suivre la forme `02` + nom UUID + zéro final et le dire dans la pull request.
+- [ ] **Step 2 à 4:** échec, implémentation, `cargo test -p divelens-core` passe.
 - [ ] **Step 5:** commit `feat(bluedive): read the bluedive database`.
 
 ### Task 5: la description

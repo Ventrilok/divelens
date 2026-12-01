@@ -81,12 +81,12 @@ The [user guide](docs/user/en.md#1-install) also covers the zip install, uninsta
 
 | | |
 |---|---|
-| **Dive logs** | MacDive (macOS), Subsurface (macOS and Windows) |
+| **Dive logs** | MacDive (macOS), Subsurface (macOS and Windows), BlueDive (macOS) |
 | **Computers** | macOS (Intel and Apple Silicon), Windows |
 | **Lightroom** | Lightroom Classic 14 or later |
 | **Languages** | English, French, German |
 
-BlueDive and Submersion are planned next. Using another dive application? [Ask for it](https://github.com/Ventrilok/divelens/issues/new/choose).
+Submersion is planned next. Using another dive application? [Ask for it](https://github.com/Ventrilok/divelens/issues/new/choose).
 
 ## Your data stays yours
 
