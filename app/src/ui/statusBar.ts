@@ -43,8 +43,10 @@ export function lightroomItems(lr: LightroomStatus): LightroomGroup {
 
 export function logItems(log: DiveLog | null): string[] {
   if (!log) return [];
-  return [
-    t("status.logApp", { name: sourceName(log.source.kind) }),
-    t("status.logDives", { n: formatInt(log.dives.length) }),
-  ];
+  const items = [t("status.logApp", { name: sourceName(log.source.kind) })];
+  // A diver must be chosen: no dives are shown.
+  if (log.chooseDiver) return items;
+  if (log.diver !== null) items.push(t("status.diver", { name: log.diver }));
+  items.push(t("status.logDives", { n: formatInt(log.dives.length) }));
+  return items;
 }

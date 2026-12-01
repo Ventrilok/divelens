@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { setLanguage } from "./i18n";
-import { appOf, chooseButtons, errorKind, errorText, readText, setApps, withLocation } from "./sourceText";
+import { appOf, chooseButtons, errorKind, errorText, readText, setApps, withDiver, withLocation } from "./sourceText";
 import type { AppTexts, DiveApp, ReaderError } from "./types";
 
 // Fictional applications, described as the back end describes them
@@ -108,15 +108,38 @@ describe("the dive applications", () => {
   });
 
   it("changes one application's location only", () => {
-    const source = { kind: "eitherLog", locations: { fileLog: "/Logs/a.flog", eitherLog: "/Logs/b.xml" } };
+    const source = {
+      kind: "eitherLog",
+      locations: { fileLog: "/Logs/a.flog", eitherLog: "/Logs/b.xml" },
+      divers: { eitherLog: "Ada Coral" },
+    };
     expect(withLocation(source, eitherApp, "/Logs/c")).toEqual({
       kind: "eitherLog",
       locations: { fileLog: "/Logs/a.flog", eitherLog: "/Logs/c" },
+      divers: { eitherLog: "Ada Coral" },
     });
     expect(withLocation(source, fileApp, null), "standard location").toEqual({
       kind: "eitherLog",
       locations: { eitherLog: "/Logs/b.xml" },
+      divers: { eitherLog: "Ada Coral" },
     });
     expect(source.locations.fileLog, "unchanged").toBe("/Logs/a.flog");
+  });
+
+  it("changes one application's diver only", () => {
+    const source = {
+      kind: "eitherLog",
+      locations: { fileLog: "/Logs/a.flog", eitherLog: "/Logs/b.xml" },
+      divers: { fileLog: "Ada Coral", eitherLog: "Ada Coral" },
+    };
+    expect(withDiver(source, eitherApp, "Max Lagoon")).toEqual({
+      ...source,
+      divers: { fileLog: "Ada Coral", eitherLog: "Max Lagoon" },
+    });
+    expect(withDiver({ ...source, divers: { fileLog: "Ada Coral" } }, eitherApp, "Max Lagoon"), "first choice").toEqual({
+      ...source,
+      divers: { fileLog: "Ada Coral", eitherLog: "Max Lagoon" },
+    });
+    expect(source.divers.eitherLog, "unchanged").toBe("Ada Coral");
   });
 });

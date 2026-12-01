@@ -2,6 +2,7 @@ mod applog;
 mod apply;
 mod collections;
 mod dive_log;
+mod divers;
 mod files;
 mod lightroom;
 mod settings;

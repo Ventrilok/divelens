@@ -234,6 +234,7 @@ mod tests {
             app: &subsurface::APP,
             path: path.into(),
             is_default_path: false,
+            diver: None,
         };
         let (a, b) = (at("/Logs/a.xml"), at("/Logs/b.xml"));
         let session = || Session::new(1, Vec::new(), Vec::new(), &Offsets::default());
@@ -267,6 +268,7 @@ mod tests {
             app: &subsurface::APP,
             path: path.into(),
             is_default_path: false,
+            diver: None,
         };
         let (a, b) = (at("/Logs/a.xml"), at("/Logs/b.xml"));
         let described = || Selection::new(3, Vec::new(), &Offsets::default());

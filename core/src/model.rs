@@ -51,6 +51,10 @@ pub struct Dive {
     /// The diver's own notes on the dive, line breaks kept; `None` when the
     /// log has none.
     pub notes: Option<String>,
+    /// Name of the diver the dive belongs to, edge spaces trimmed; `None`
+    /// when the log gives none (or the reader cannot, see
+    /// [`Capabilities::diver`]).
+    pub diver: Option<String>,
 }
 
 /// Notes as shown: line breaks as `\n`, blank notes as `None`.
@@ -68,6 +72,8 @@ pub struct Capabilities {
     pub rating: bool,
     pub gps: bool,
     pub profile: bool,
+    /// The log tells whose dive each one is (`Dive::diver`).
+    pub diver: bool,
 }
 
 /// A dive-log reader, once its log is opened: the interface every reader

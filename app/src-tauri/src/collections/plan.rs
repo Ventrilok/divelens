@@ -379,6 +379,7 @@ mod tests {
             has_profile,
             invalid: false,
             notes: None,
+            diver: None,
         }
     }
 
@@ -583,6 +584,7 @@ mod tests {
         LogId {
             app,
             path: path.into(),
+            diver: None,
         }
     }
 

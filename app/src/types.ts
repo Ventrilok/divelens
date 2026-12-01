@@ -82,12 +82,21 @@ export interface SourceInfo {
   kind: SourceKind;
   path: string;
   isDefaultPath: boolean;
+  /** The diver chosen in the settings for this application (null: none), who may differ from the one in service (DiveLog.diver). */
+  diver: string | null;
 }
 
-/** The dive log a screen shows, named by every action on it (application and location). */
+/** The dive log a screen shows, named by every action on it (application, location and diver chosen). */
 export interface LogRef {
   kind: SourceKind;
   path: string;
+  diver: string | null;
+}
+
+/** A diver of the log and how many dives are theirs. */
+export interface Diver {
+  name: string;
+  dives: number;
 }
 
 export interface DiveLog {
@@ -95,7 +104,16 @@ export interface DiveLog {
   /** How the log is stored, as its reader tells (a key of AppTexts.read). */
   format: string;
   capabilities: Capabilities;
+  /** The dives shown: those of the diver in service and those without a diver; none while one must be chosen. */
   dives: Dive[];
+  /** The divers of the log who have dives, sorted by name. */
+  divers: Diver[];
+  /** The diver in service, whom the screens name; null when the log has none or one must be chosen. */
+  diver: string | null;
+  /** The log holds several divers and none is chosen: one must be. */
+  chooseDiver: boolean;
+  /** Every dive of the log, whoever dived it. */
+  totalDives: number;
   /** Every named site of the log, including sites with no dive yet. */
   sites: Site[];
   /** Units in use: the dive application's unless forced in Settings (set by the app). */
@@ -353,8 +371,8 @@ export type Sort = "recent" | "oldest" | "depth";
 
 export interface Settings {
   version: number;
-  /** Application chosen, and the location chosen for each, by id (none: its standard location). */
-  source: { kind: SourceKind; locations: Record<SourceKind, string> };
+  /** Application chosen, and for each, by id: the location chosen (none: its standard location) and the diver chosen (none: no choice). */
+  source: { kind: SourceKind; locations: Record<SourceKind, string>; divers: Record<SourceKind, string> };
   units: { depth: "source" | "m" | "ft"; temp: "source" | "c" | "f" };
   language: "system" | "en" | "fr" | "de";
   /** Where "Create collections" (step 4 of the journey) puts the collections. */

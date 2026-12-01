@@ -27,6 +27,7 @@ import { lang, setLanguage, t, type Key } from "./i18n";
 import { Journey } from "./journey/Journey";
 import { SettingsScreen, type LogState } from "./settings/SettingsScreen";
 import { SourceError } from "./settings/SourceError";
+import { WhichDiver } from "./settings/WhichDiver";
 import { UpdateBanner } from "./updates/UpdateBanner";
 import { noticeVersion } from "./updates/updates";
 import type { AppInfo, DiveLog, LightroomStatus, LoadError, Settings, Sort, SourceInfo, SourceKind, UpdateStatus } from "./types";
@@ -96,10 +97,10 @@ function App({ initialSettings }: { initialSettings: Settings }) {
 
   // Each read of the dive log forgets the profiles shown so far, and only the
   // latest read counts: a slow read of the previous log never replaces it.
-  // A read showing another log than the previous one (application in use and
-  // location, as the back end checks them), even one that fails, starts the
-  // journey again at step 1 with nothing chosen. The journey keeps the last
-  // log that loaded while another read is under way.
+  // A read showing another log than the previous one (application in use,
+  // location and diver chosen, as the back end checks them), even one that
+  // fails, starts the journey again at step 1 with nothing chosen. The journey
+  // keeps the last log that loaded while another read is under way.
   const reads = useMemo(latestOnly, []);
   const [otherLog] = useState(logWatch);
   const [logChanges, setLogChanges] = useState(0);
@@ -122,11 +123,11 @@ function App({ initialSettings }: { initialSettings: Settings }) {
     );
   }, [reads, otherLog]);
 
-  // The dive log is read again whenever the application or its location
-  // changes, whichever way (Settings, the dive-log error screen, an import,
-  // the previous plugin's settings taken over). A change of the other
-  // application's location only reads nothing: the log in use stays on
-  // screen, and so do the flows.
+  // The dive log is read again whenever the application, its location or its
+  // diver changes, whichever way (Settings, the dive-log error screen, the
+  // choice of a diver, an import, the previous plugin's settings taken over).
+  // A change of another application's location or diver only reads nothing:
+  // the log in use stays on screen, and so do the flows.
   const source = settings.source;
   const sourceKey = JSON.stringify(source);
   const readFor = useRef(source);
@@ -184,8 +185,8 @@ function App({ initialSettings }: { initialSettings: Settings }) {
   setLanguage(settings.language);
 
   const change = useCallback((patch: Partial<Settings>) => {
-    // Shown at once (a new dive log is read once its location is saved, not
-    // before); if saving fails, the last saved value comes back.
+    // Shown at once (a new dive log is read once its location or its diver is
+    // saved, not before); if saving fails, the last saved value comes back.
     if (!patch.source) setSettings((s) => ({ ...s, ...patch }));
     updateSettings(patch)
       .then((s) => {
@@ -279,9 +280,12 @@ function App({ initialSettings }: { initialSettings: Settings }) {
         {screen === "journey" && state.status === "error" && (
           <SourceError key={`error-${lang}`} failure={state.failure} onRetry={load} />
         )}
-        {/* Hidden, not unmounted, while Settings show or the log is read again: choices survive. */}
+        {screen === "journey" && state.status === "ok" && state.log.chooseDiver && (
+          <WhichDiver key={`diver-${lang}`} log={state.log} source={settings.source} />
+        )}
+        {/* Hidden, not unmounted, while Settings show, the log is read again or "Which diver?" shows. Choices survive Settings and a new read of the same log. */}
         {journeyLog && (
-          <div className="journey" hidden={screen === "settings" || state.status !== "ok"}>
+          <div className="journey" hidden={screen === "settings" || state.status !== "ok" || state.log.chooseDiver}>
             <Journey
               log={journeyLog}
               lr={lr}

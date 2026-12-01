@@ -29,7 +29,7 @@ export function useProfile(log: LogRef, dive: Dive | null): ProfileState {
   const hasProfile = dive?.hasProfile ?? false;
   useEffect(() => {
     if (id === null || !hasProfile) return;
-    const source = { kind: log.kind, path: log.path };
+    const source = { kind: log.kind, path: log.path, diver: log.diver };
     const cached = profiles.get(source, id);
     if (cached) {
       setState({ id, profile: { status: "ok", samples: cached } });
@@ -44,7 +44,7 @@ export function useProfile(log: LogRef, dive: Dive | null): ProfileState {
     return () => {
       live = false;
     };
-  }, [log.kind, log.path, id, hasProfile]);
+  }, [log.kind, log.path, log.diver, id, hasProfile]);
   return state.id === id ? state.profile : { status: "loading" };
 }
 

@@ -251,6 +251,7 @@ mod tests {
             has_profile: true,
             invalid: false,
             notes: None,
+            diver: None,
         }
     }
 

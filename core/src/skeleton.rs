@@ -150,6 +150,8 @@ fn dive_from_row(r: &Row) -> rusqlite::Result<Dive> {
         // `marks_invalid: true` in its conformance run).
         invalid: false,
         notes: clean_notes(r.get("notes")?),
+        // ADAPT: the application's owner of the dive, if it records one.
+        diver: non_empty(r.get("diver")?),
     })
 }
 
@@ -163,6 +165,7 @@ impl DiveSource for Example {
             rating: true,
             gps: true,
             profile: true,
+            diver: true,
         }
     }
 
@@ -171,7 +174,7 @@ impl DiveSource for Example {
         // samples, which `profile` gives.
         let mut stmt = self.conn.prepare(
             "SELECT D.id, D.number, D.start, D.duration_s, D.max_depth_m,
-                    D.temp_min_c, D.temp_max_c, D.rating, D.notes,
+                    D.temp_min_c, D.temp_max_c, D.rating, D.notes, D.diver,
                     EXISTS (SELECT 1 FROM samples P WHERE P.dive_id = D.id) AS has_profile,
                     S.id AS site_id, S.name AS site, S.place, S.country,
                     S.latitude AS lat, S.longitude AS lon

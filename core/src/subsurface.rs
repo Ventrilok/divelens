@@ -257,6 +257,7 @@ fn dive(id: String, d: RawDive, site: Site) -> (Dive, Vec<Sample>) {
         has_profile,
         invalid: d.invalid,
         notes: clean_notes(d.notes),
+        diver: None,
     };
     (dive, if has_profile { samples } else { Vec::new() })
 }
@@ -268,6 +269,7 @@ impl DiveSource for Subsurface {
             rating: true,
             gps: true,
             profile: true,
+            diver: false,
         }
     }
 

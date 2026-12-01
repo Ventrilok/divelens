@@ -229,6 +229,10 @@ button.flow-link:focus-visible { outline: 2px solid var(--accent); outline-offse
 .empty-icon { width: 48px; height: 48px; border-radius: 50%; background: var(--line-soft); color: var(--text-3); display: flex; align-items: center; justify-content: center; }
 .path { font-size: 12px; color: var(--muted); word-break: break-all; font-variant-numeric: tabular-nums; }
 .actions { display: flex; gap: 8px; margin-top: 4px; }
+/* "Which diver?": the options as wide as the card, a long name on several lines. The
+   list scrolls on its own, short enough that the card fits the smallest window. */
+.divers { align-self: stretch; max-height: min(320px, calc(100vh - 506px)); text-align: left; }
+.divers .option-name { white-space: normal; overflow-wrap: anywhere; }
 
 /* Shared by the steps */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
