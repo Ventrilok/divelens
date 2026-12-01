@@ -7,8 +7,8 @@ assignees: ''
 ---
 
 <!--
-Dive Lens reads MacDive and Subsurface today. BlueDive and Submersion are
-already planned: no need to ask for them again.
+Dive Lens reads MacDive, Subsurface and BlueDive today. Submersion is already
+planned: no need to ask for it again.
 
 This repository is public: everyone can read this issue, forever.
 Never attach your dive log, your dive-log database or an export of it. A

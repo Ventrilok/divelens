@@ -1,6 +1,6 @@
 # Dive Lens — Benutzerhandbuch
 
-Dive Lens verknüpft Ihre Unterwasserfotos in Adobe Lightroom Classic mit Ihrem Logbuch. Es liest Ihr Logbuch aus **MacDive** (Mac) oder **Subsurface** (Mac und Windows). In einem Ablauf mit fünf Schritten wählen Sie die Fotos und die Tauchgänge, stellen die Kamerauhren ein, prüfen, was geschrieben wird, und wenden dann an: Dive Lens legt die Fotos in eine Sammlung pro Tauchgang und schreibt die Tauchgangsdaten darauf: Tauchgangsnummer, Zeiten, Tiefe, Temperaturen, Bewertung und Tauchplatz. Hat der Tauchgang ein Profil, erhält jedes Foto außerdem die **Tiefe, die Wassertemperatur und die Tauchzeit im Moment der Aufnahme**.
+Dive Lens verknüpft Ihre Unterwasserfotos in Adobe Lightroom Classic mit Ihrem Logbuch. Es liest Ihr Logbuch aus **MacDive** (Mac), **Subsurface** (Mac und Windows) oder **BlueDive** (Mac). In einem Ablauf mit fünf Schritten wählen Sie die Fotos und die Tauchgänge, stellen die Kamerauhren ein, prüfen, was geschrieben wird, und wenden dann an: Dive Lens legt die Fotos in eine Sammlung pro Tauchgang und schreibt die Tauchgangsdaten darauf: Tauchgangsnummer, Zeiten, Tiefe, Temperaturen, Bewertung und Tauchplatz. Hat der Tauchgang ein Profil, erhält jedes Foto außerdem die **Tiefe, die Wassertemperatur und die Tauchzeit im Moment der Aufnahme**.
 
 Dive Lens ist kostenlos und Open Source (GPL v3).
 
@@ -10,7 +10,7 @@ Dive Lens ist kostenlos und Open Source (GPL v3).
 
 ## 1. Installieren
 
-Sie brauchen Lightroom Classic und MacDive oder Subsurface auf demselben Computer. Unter Windows ist nur Subsurface verfügbar.
+Sie brauchen Lightroom Classic und MacDive, Subsurface oder BlueDive auf demselben Computer. Unter Windows ist nur Subsurface verfügbar.
 
 **Sie kommen vom früheren Dive Lens-Zusatzmodul (0.9 und älter)?** Entfernen Sie es, bevor Sie das Installationsprogramm verwenden: in Lightroom **Datei › Zusatzmodul-Manager…**, Dive Lens wählen, **Entfernen**, dann **Fertig**. Ist **Entfernen** ausgegraut, liegt das alte Zusatzmodul bereits dort, wo das Installationsprogramm es ersetzt: Es ist nichts zu tun. Ihre Fotos behalten ihre Tauchgangsdaten, und die App übernimmt beim ersten Start Ihre früheren Einstellungen (Speicherort des Logbuchs und Reihenfolge der Tauchgänge). Dive Lens ist jetzt kostenlos: Es gibt keinen Lizenzschlüssel mehr.
 
@@ -65,9 +65,9 @@ Der Eintrag Dive Lens in **Datei › Zusatzmodul-Manager…** hat außerdem die 
 
 Ist die App bereits geöffnet, holt das Menü ihr Fenster nach vorn. Während des Ablaufs gewählt, bringt **Dive Lens öffnen…** Sie zu Schritt 1 zurück und behält Ihre Auswahl; in der Zusammenfassung gewählt, beginnt es einen neuen Durchlauf.
 
-Lightroom muss geöffnet bleiben, solange Sie die App verwenden. Prüfen Sie beim ersten Mal die **Einstellungen** (Abschnitt 9): die Tauchanwendung und den Speicherort Ihres Logbuchs.
+Lightroom muss geöffnet bleiben, solange Sie die App verwenden. Prüfen Sie beim ersten Mal die **Einstellungen** (Abschnitt 9): die Tauchanwendung und den Speicherort Ihres Logbuchs. Mit BlueDive unter macOS 27 müssen Sie Dive Lens außerdem in den Systemeinstellungen erlauben, es zu lesen (Abschnitt 11).
 
-Enthält Ihr MacDive-Logbuch die Tauchgänge mehrerer Taucher, fragt Dive Lens zuerst, welcher es sein soll (siehe „Welcher Taucher?“ weiter unten).
+Enthält Ihr MacDive- oder BlueDive-Logbuch die Tauchgänge mehrerer Taucher, fragt Dive Lens zuerst, welcher es sein soll (siehe „Welcher Taucher?“ weiter unten).
 
 ### Das Fenster
 
@@ -77,13 +77,13 @@ Enthält Ihr MacDive-Logbuch die Tauchgänge mehrerer Taucher, fragt Dive Lens z
   - **Katalog:** der Name des in Lightroom geöffneten Katalogs;
   - **Kataloggröße:** wie viele Fotos er enthält, jedes Mal neu gezählt, wenn Sie zu Schritt 1 zurückkehren;
   - **Ausgewählte Fotos:** wie viele in Lightroom ausgewählt sind, live (**keine**, wenn keines ausgewählt ist).
-- Rechts in der Statusleiste Ihr Logbuch: **Logbuch-App:** MacDive oder Subsurface; **Taucher:** der Taucher, dessen Tauchgänge angezeigt werden (nur MacDive; nicht angezeigt, wenn das Logbuch keinen Taucher enthält); und **Tauchgänge im Logbuch:** wie viele Tauchgänge angezeigt werden. Solange Dive Lens nach dem Taucher fragt, fehlen der Taucher und die Zahl der Tauchgänge.
+- Rechts in der Statusleiste Ihr Logbuch: **Logbuch-App:** MacDive, Subsurface oder BlueDive; **Taucher:** der Taucher, dessen Tauchgänge angezeigt werden (nur MacDive und BlueDive; nicht angezeigt, wenn das Logbuch keinen Taucher enthält); und **Tauchgänge im Logbuch:** wie viele Tauchgänge angezeigt werden. Solange Dive Lens nach dem Taucher fragt, fehlen der Taucher und die Zahl der Tauchgänge.
 
 Meldet die Statusleiste **Lightroom nicht verbunden**, kann nichts geschrieben werden: Prüfen Sie, ob Lightroom geöffnet und das Zusatzmodul im Zusatzmodul-Manager aktiviert ist. Meldet sie **Lightroom neu starten**, wurde Dive Lens aktualisiert, während Lightroom geöffnet war: Beenden Sie Lightroom und starten Sie es neu.
 
 ### Welcher Taucher?
 
-Dive Lens zeigt jeweils die Tauchgänge eines Tauchers. Enthält Ihr MacDive-Logbuch die Tauchgänge mehrerer Taucher und ist noch keiner gewählt, ersetzt ein Bildschirm den Ablauf, beim ersten Öffnen von Dive Lens oder wenn Sie ein Logbuch wählen:
+Dive Lens zeigt jeweils die Tauchgänge eines Tauchers. Enthält Ihr MacDive- oder BlueDive-Logbuch die Tauchgänge mehrerer Taucher und ist noch keiner gewählt, ersetzt ein Bildschirm den Ablauf, beim ersten Öffnen von Dive Lens oder wenn Sie ein Logbuch wählen:
 
 - der Titel „Welcher Taucher?“ und der Text „Dieses Logbuch enthält die Tauchgänge mehrerer Taucher. Dive Lens zeigt jeweils nur einen. Sie können ihn in den Einstellungen ändern.“;
 - eine Zeile pro Taucher, mit der Zahl seiner Tauchgänge. Niemand ist vorausgewählt, und **Weiter** bleibt ausgegraut, bis Sie wählen.
@@ -115,7 +115,7 @@ Wählen Sie in Schritt 1 den anderen Weg, beginnen die folgenden Schritte von vo
 
 Die Liste zeigt jeden Tauchgang Ihres Logbuchs (die des gewählten Tauchers und die ohne Taucher, wenn Ihr Logbuch mehrere Taucher enthält), nach Monat gruppiert. Suchen Sie nach Nummer, Tauchplatz, Ort oder Land und grenzen Sie mit den Filtern ein (**Zeitraum**, **Land**, **Tiefe**, **Bewertung**, **Mit Profil**, **Mit GPS**, **Mit Notizen**). **Sortieren** ordnet die Liste (**Neueste zuerst**, **Älteste zuerst**, **Max. Tiefe**); Dive Lens merkt sich Ihre Wahl. Klicken Sie auf einen Tauchgang, um rechts seine Details zu sehen: Profil, Dauer, max. Tiefe, Temperaturen, Bewertung, GPS des Tauchplatzes mit Karte und Ihre Notizen.
 
-Jede Zeile hat am Ende drei Markierungen, die nur erscheinen, wenn der Tauchgang sie hat: **Profil**, **GPS** (sein Tauchplatz hat eine GPS-Position) und **Notizen**. Sonst bleibt die Zelle leer. Fahren Sie mit der Maus über eine Markierung, um sie zu lesen, zum Beispiel „GPS des Tauchplatzes vorhanden“. Die Spalte **GPS** und der Filter **Mit GPS** erscheinen nur, wenn die Tauchanwendung Positionen der Tauchplätze liefert, wie MacDive und Subsurface es tun.
+Jede Zeile hat am Ende drei Markierungen, die nur erscheinen, wenn der Tauchgang sie hat: **Profil**, **GPS** (sein Tauchplatz hat eine GPS-Position) und **Notizen**. Sonst bleibt die Zelle leer. Fahren Sie mit der Maus über eine Markierung, um sie zu lesen, zum Beispiel „GPS des Tauchplatzes vorhanden“. Die Spalte **GPS** und der Filter **Mit GPS** erscheinen nur, wenn die Tauchanwendung Positionen der Tauchplätze liefert, wie MacDive, Subsurface und BlueDive es tun.
 
 - **Gesamter Katalog**: Kreuzen Sie einen oder mehrere Tauchgänge an, dann **Weiter**. Die Leiste zeigt, wie viele angekreuzt sind, und ihre Tage; **Auswahl aufheben** entfernt die Kreuze.
 - **Lightroom-Auswahl**: Klicken Sie auf einen Tauchgang, dann **Weiter**.
@@ -161,7 +161,7 @@ Auf dem Weg **Lightroom-Auswahl**:
 - **Tauchplatzdetails**: der Ort und das GPS des Tauchplatzes des Tauchgangs oder eines anderen Tauchplatzes aus Ihrem Logbuch.
   - **Gesamter Katalog**: **Tauchplatz jedes Tauchgangs** oder **Anderer Tauchplatz, derselbe für alle Fotos…**.
   - **Lightroom-Auswahl**: **Tauchplatz des Tauchgangs: <Name>** oder **Anderer Tauchplatz…**.
-  - **Anderer Tauchplatz**: gewählt über Land › Ort › Tauchplatz unter den Tauchplätzen Ihres Logbuchs. Sein GPS lässt sich vor dem Anwenden bearbeiten, in Dezimalgrad (zum Beispiel `12.5000` und `-45.2500`). Die Sammlungen behalten den Namen des eigenen Tauchplatzes ihres Tauchgangs.
+  - **Anderer Tauchplatz**: gewählt über Land › Ort › Tauchplatz unter den Tauchplätzen Ihres Logbuchs. Sein GPS lässt sich vor dem Anwenden bearbeiten, in Dezimalgrad (zum Beispiel `12.5000` und `-45.2500`). Die Sammlungen behalten den Namen des eigenen Tauchplatzes ihres Tauchgangs. BlueDive hat keine Liste der Tauchplätze: Dive Lens stellt sie aus den Tauchgängen zusammen.
   - **Ort**: Land, Stadt und Ortsdetail. **GPS**: die Position. Entfernen Sie ein Kreuz, um nur das andere zu schreiben. Ein Tauchplatz ohne GPS lässt das GPS, das das Foto schon hat, unverändert.
 
 **Sammlungen**
@@ -380,16 +380,16 @@ Das Zahnrad oben öffnet die Einstellungen, ebenso **Hilfe › Plug-in-Extras �
 Jede Änderung wird sofort gespeichert.
 
 **Logbuch**
-- **Anwendung**: MacDive oder Subsurface. Nur die auf Ihrem System verfügbaren Anwendungen werden angeboten: unter Windows Subsurface. Die Anwendung wird nur hier geändert, nie aus dem Ablauf heraus.
-- **MacDive-Datenbank** / **Subsurface-Logbuch**: Der Standardspeicherort wird verwendet, sofern Sie keinen anderen wählen. Ein Subsurface-Logbuch ist entweder eine Datei (.xml oder .ssrf) oder der Ordner seines Git-Speichers (der Cloud-Speicher hält einen auf Ihrem Computer). Unter dem Speicherort zeigt Dive Lens, ob das Logbuch gültig ist und wie viele Tauchgänge und Tauchplätze es enthält. Die Zahl der Tauchgänge ist die der angezeigten Tauchgänge (die des gewählten Tauchers und die ohne Taucher; solange kein Taucher gewählt ist, alle des Logbuchs); die Tauchplätze sind die des ganzen Logbuchs.
+- **Anwendung**: MacDive, Subsurface oder BlueDive. Nur die auf Ihrem System verfügbaren Anwendungen werden angeboten: unter Windows Subsurface. Die Anwendung wird nur hier geändert, nie aus dem Ablauf heraus.
+- **MacDive-Datenbank** / **Subsurface-Logbuch** / **BlueDive-Datenbank**: Der Standardspeicherort wird verwendet, sofern Sie keinen anderen wählen. Ein Subsurface-Logbuch ist entweder eine Datei (.xml oder .ssrf) oder der Ordner seines Git-Speichers (der Cloud-Speicher hält einen auf Ihrem Computer). Ein auf dem iPhone importierter Tauchgang erscheint in Dive Lens erst, wenn BlueDive auf dem Mac aktuell ist. Unter dem Speicherort zeigt Dive Lens, ob das Logbuch gültig ist und wie viele Tauchgänge und Tauchplätze es enthält. Die Zahl der Tauchgänge ist die der angezeigten Tauchgänge (die des gewählten Tauchers und die ohne Taucher; solange kein Taucher gewählt ist, alle des Logbuchs); die Tauchplätze sind die des ganzen Logbuchs.
 - Jede Anwendung behält ihren eigenen Speicherort: Wechseln Sie von der einen zur anderen und zurück, ist Ihrer wieder da.
-- **Taucher** (MacDive): „Dive Lens zeigt jeweils die Tauchgänge eines Tauchers. Tauchgänge ohne Taucher bleiben sichtbar.“ Eine Liste, wenn das Logbuch mehrere Taucher enthält, nur der Name bei einem, keine Zeile bei keinem. Angeboten werden nur Taucher, die Tauchgänge haben. Solange Sie nicht gewählt haben, steht in der Zeile **Wählen…**, und die Zahl der Tauchgänge ist die des ganzen Logbuchs. Die Wahl wird für jede Anwendung gemerkt.
+- **Taucher** (MacDive und BlueDive): „Dive Lens zeigt jeweils die Tauchgänge eines Tauchers. Tauchgänge ohne Taucher bleiben sichtbar.“ Eine Liste, wenn das Logbuch mehrere Taucher enthält, nur der Name bei einem, keine Zeile bei keinem. Angeboten werden nur Taucher, die Tauchgänge haben. Solange Sie nicht gewählt haben, steht in der Zeile **Wählen…**, und die Zahl der Tauchgänge ist die des ganzen Logbuchs. Die Wahl wird für jede Anwendung gemerkt.
 - **Ein Logbuch auf einmal.** Die Anwendung, das Logbuch oder den Taucher zu ändern beginnt den Ablauf wieder bei Schritt 1, ohne jede Wahl: kein Tauchgang angekreuzt oder gewählt, Uhren und Optionen vergessen. Das gilt, wie auch immer das Logbuch wechselt: hier, durch den Import von Einstellungen, über den Bildschirm, der erscheint, wenn das Logbuch nicht gelesen werden kann, oder wenn Dive Lens beim Verbinden mit Lightroom die Einstellungen des früheren Zusatzmoduls übernimmt (Abschnitt 1).
 - Während Dive Lens in Lightroom schreibt, kann das Logbuch nicht wechseln: **Anwendung**, **Taucher**, **Wählen…** (oder **Datei wählen…** / **Ordner wählen…**), **Standardspeicherort**, **Importieren…** und **Ersetzen** sind ausgegraut, mit dem Hinweis „Es wird in Lightroom geschrieben: Das Logbuch kann geändert werden, sobald das Schreiben beendet ist.“
 
 **Anzeige**
 - **Sprache**: standardmäßig die des Systems. Die Menüs und Felder in Lightroom folgen der Sprache von Lightroom.
-- **Tiefe** und **Temperatur**: **Wie MacDive** / **Wie Subsurface** (die in dieser Anwendung gewählten Einheiten) oder fest auf Meter / Fuß und °C / °F. Sie gelten in der App und für die auf die Fotos geschriebenen Werte. Die GPS-Höhe ist immer in Metern (Abschnitt 6).
+- **Tiefe** und **Temperatur**: **Wie MacDive** / **Wie Subsurface** / **Wie BlueDive** (die in dieser Anwendung gewählten Einheiten) oder fest auf Meter / Fuß und °C / °F. Sie gelten in der App und für die auf die Fotos geschriebenen Werte. Die GPS-Höhe ist immer in Metern (Abschnitt 6).
 
 **Sammlungen**
 - **Ablegen in**: die oberste Ebene des Katalogs oder ein vorhandener Sammlungssatz (Lightroom muss verbunden sein, um sie zu durchsuchen). Dort legt die Option **Sammlungen erstellen** von Schritt 4 die Sammlungen ab.
@@ -398,7 +398,7 @@ Jede Änderung wird sofort gespeichert.
 
 **Gemerkte Zeitversätze**
 - Unter dem Titel: „Nach „Anwenden“ für jede Kamera aufbewahrt und im Schritt Uhren erneut angeboten, für <Anwendung>.“ Die Liste zeigt die Kameras, deren Zeitversatz für die oben gewählte Tauchanwendung gemerkt ist, nach Namen sortiert wie in Schritt 3. Jede Zeile gibt den Namen der Kamera wie auf ihrer Karte in Schritt 3 an (ihr Modell oder „Unbekannte Kamera“), darunter „Nr. <Seriennummer>“, wenn die Fotos eine liefern; rechts ihren Zeitversatz wie auf der Karte (zum Beispiel „+4:00“, „0:00“ oder „−0:30“) und **Vergessen**. Gibt es keinen: „Kein Zeitversatz gemerkt.“
-- **Vergessen** entfernt den Zeitversatz dieser Kamera sofort, ohne Rückfrage, und ihre Zeile verschwindet. Beim nächsten Mal beginnt ihre Karte in Schritt 3 bei 0:00, ohne **gemerkter Zeitversatz**; **Vorschlagen** findet den Zeitversatz wieder. Die anderen Kameras und die für die andere Tauchanwendung aufbewahrten Zeitversätze bleiben.
+- **Vergessen** entfernt den Zeitversatz dieser Kamera sofort, ohne Rückfrage, und ihre Zeile verschwindet. Beim nächsten Mal beginnt ihre Karte in Schritt 3 bei 0:00, ohne **gemerkter Zeitversatz**; **Vorschlagen** findet den Zeitversatz wieder. Die anderen Kameras und die für die anderen Tauchanwendungen aufbewahrten Zeitversätze bleiben.
 - In Lightroom ändert sich nichts: Der bereits auf Fotos geschriebene Zeitversatz bleibt.
 - Während eines Ablaufs vergessen, auf beiden Wegen: Zurück aus den Einstellungen wird die Kamera nicht mehr als gemerkt angezeigt. Trug ihre Karte in Schritt 3 noch das Kennzeichen **gemerkter Zeitversatz**, geht sie auf 0:00 zurück, wie eine neue Suche sie zeigen würde; ein von Hand eingestellter Zeitversatz bleibt, wie er ist, ebenso ein mit **Vorschlagen** gefundener, es sei denn, er entspricht dem gemerkten Zeitversatz (die Karte zeigt dann weiterhin das Kennzeichen). Das Kennzeichen verschwindet, ebenso „mit dem gemerkten Zeitversatz von …“ unter **Deckt die Auswahl ab** in Schritt 2. Die Zahlen und **Deckt die Auswahl ab** folgen dem Zeitversatz, den die Karte nun zeigt, und **Anwenden** schreibt und merkt sich nur, was die Karten zeigen.
 
@@ -407,7 +407,7 @@ Jede Änderung wird sofort gespeichert.
 - **Exportieren…** speichert sie in einer Datei, „Dive Lens Einstellungen.json“ genannt, sofern Sie keinen anderen Namen wählen. Die Datei enthält: die Tauchanwendung, den Speicherort des Logbuchs und den Namen des gewählten Tauchers jeder Anwendung, Sprache, Einheiten, den Ablageort der Sammlungen, die automatische Suche nach Updates, die Protokollstufe und die Reihenfolge der Tauchgangsliste. Die für jede Kamera gemerkten Zeitversätze sind nicht darin: Sie bleiben auf diesem Computer.
 - **Importieren…** fragt, bevor etwas geändert wird: **Ersetzen** setzt die Einstellungen der Datei an die Stelle aller Einstellungen dieses Bildschirms, **Abbrechen** lässt sie, wie sie sind.
 - Ist das Logbuch der Datei nicht auf diesem Computer, meldet Dive Lens es und behält seinen Speicherort, bis Sie den richtigen wählen (**Wählen…**, oder **Datei wählen…** / **Ordner wählen…** für Subsurface). Ist der in **Ablegen in** gewählte Sammlungssatz nicht in diesem Katalog, meldet Schritt 4 es, solange **Sammlungen erstellen** angekreuzt ist: Wählen Sie in den Einstellungen einen anderen Ort.
-- Eine Datei von einem Mac, der MacDive verwendet, unter Windows importiert: Dive Lens verwendet Subsurface, die dort verfügbare Anwendung, und behält den MacDive-Speicherort: Diese Einstellungen, erneut exportiert und auf einem Mac importiert, verwenden dort weiterhin MacDive.
+- Eine Datei von einem Mac, der MacDive oder BlueDive verwendet, unter Windows importiert: Dive Lens verwendet Subsurface, die dort verfügbare Anwendung, und behält den Speicherort von MacDive oder BlueDive: Diese Einstellungen, erneut exportiert und auf einem Mac importiert, verwenden dort weiterhin dieselbe Anwendung.
 - Eine Datei, die nicht wie eine Dive Lens-Einstellungsdatei aussieht, wird abgelehnt, und nichts ändert sich. Eine von einer früheren Version von Dive Lens exportierte Datei lässt sich weiterhin importieren; ihre Einstellung „Tiefe in die GPS-Höhe kopieren“ wird ignoriert, da die Option jetzt in Schritt 4 steht.
 - Nach einem Import übernimmt Dive Lens die Einstellungen des früheren Zusatzmoduls nicht mehr (Abschnitt 1): Die importierten Einstellungen sind die, die gelten.
 
@@ -445,6 +445,8 @@ Die Dive Lens-Felder bleiben im Lightroom-Katalog: Sie werden nicht in die Fotod
 
 **„MacDive-Datenbank nicht gefunden“.** Die Datenbank wurde vielleicht verschoben, zum Beispiel in iCloud: Verwenden Sie **Datenbank suchen…** oder **Einstellungen › Wählen…**. Liegt sie in iCloud, prüfen Sie, ob sie auf diesen Mac geladen ist.
 
+**„macOS erlaubt den Zugriff auf BlueDive nicht“.** Unter macOS 27 verweigert macOS Dive Lens das erste Lesen von BlueDive, ohne Sie zu fragen, und fügt in **Systemeinstellungen › Datenschutz & Sicherheit › Dateien & Ordner** unter Dive Lens zwei BlueDive-Zeilen hinzu: eine für die Datenbank, eine für die Einstellungen von BlueDive, aus denen die Einheiten **Wie BlueDive** stammen. Aktivieren Sie beide und öffnen Sie Dive Lens erneut. Ist nur die Zeile der Datenbank aktiviert, gelten Meter und °C; in den Einstellungen können Sie andere Einheiten erzwingen. Die Erlaubnis bleibt, wenn Dive Lens geschlossen wird.
+
 **„Das Logbuch hat sich geändert…“.** Das verwendete Logbuch hat gewechselt (zum Beispiel in den Einstellungen), während Dive Lens mit dem vorherigen arbeitete, die Aktion wurde also abgelehnt. Nach **Anwenden** lautet der orange Hinweis „Das Logbuch hat sich geändert. Es wurde nichts geschrieben: Beginnen Sie von vorn.“ Nach einer Aktion, die nichts schreibt (Fotos suchen, ein Profil anzeigen), lautet er „Das Logbuch hat sich geändert: Beginnen Sie von vorn.“ Er erscheint in Schritt 1, unter den Schritten, bis Sie auf **Schließen** oder **Weiter** klicken. Wählen Sie die Tauchgänge erneut: Sie stammen nun aus dem neuen Logbuch.
 
 **Dive Lens ist nach der Installation deaktiviert.** Lightroom zeigt Dive Lens möglicherweise als deaktiviert, insbesondere wenn ein früheres Dive Lens-Zusatzmodul deaktiviert worden war, bevor es entfernt wurde. Wählen Sie in **Datei › Zusatzmodul-Manager…** Dive Lens, klicken Sie auf **Aktivieren**, dann auf **Fertig**. Das ist nur einmal nötig.
@@ -453,7 +455,7 @@ Die Dive Lens-Felder bleiben im Lightroom-Katalog: Sie werden nicht in die Fotod
 
 **Die App öffnet sich nicht (Mac).** Meldet macOS, dass es die App nicht überprüfen kann, laden Sie Dive Lens erneut von seiner Release-Seite herunter: Veröffentlichte Versionen sind signiert und von Apple geprüft und öffnen sich ohne diese Meldung.
 
-**Von MacDive zu Subsurface wechseln.** Nichts zu migrieren. Einen Tauchgang erneut durchzuführen findet seine Sammlung, wenn der Name „<Nummer> - <Tauchplatz>“ derselbe ist; sonst wird daneben eine neue Sammlung erstellt. Zeitversätze werden für jede Anwendung getrennt gemerkt.
+**Zu einer anderen Tauchanwendung wechseln.** Nichts zu migrieren. Einen Tauchgang erneut durchzuführen findet seine Sammlung, wenn der Name „\<Nummer> - \<Tauchplatz>“ derselbe ist; sonst wird daneben eine neue Sammlung erstellt. Zeitversätze werden für jede Anwendung getrennt gemerkt.
 
 **Ein Problem melden.** Stellen Sie **Einstellungen › Diagnose › Protokollstufe** auf **Ausführlich**, lösen Sie das Problem erneut aus, dann **Protokoll anzeigen**: Der Ordner enthält die beiden Protokolldateien. [Eröffnen Sie dann ein Issue](https://github.com/Ventrilok/divelens/issues/new/choose), das das Problem beschreibt, ohne die Protokolldateien anzuhängen: Das GitHub-Repository ist öffentlich, und die Protokolle enthalten Ihre Tauchplätze und Dateipfade. Werden sie gebraucht, werden Sie darum gebeten: Senden Sie sie nur per E-Mail an [divelens@querton.com](mailto:divelens@querton.com), mit der Issue-Nummer.
 
@@ -465,7 +467,7 @@ BlueDive speichert die Uhrzeit eines Tauchgangs nach der Zeitzone des Mac oder i
 
 ## 12. Datenschutz
 
-- Ihr Logbuch wird nur gelesen, nie verändert. MacDive oder Subsurface können währenddessen geöffnet bleiben.
+- Ihr Logbuch wird nur gelesen, nie verändert. MacDive, Subsurface oder BlueDive können währenddessen geöffnet bleiben.
 - Dive Lens sendet keine Tauchdaten irgendwohin. Es geht nur für zwei Dinge ins Internet:
   - die Karte des Tauchplatzes: Der Kartendienst (OpenFreeMap, OpenStreetMap-Daten) erhält den Bereich der angezeigten Karte, sonst nichts. Ohne Internet wird die Karte durch die Meldung „Karte ohne Internet nicht verfügbar.“ ersetzt;
   - Updates: GitHub erhält die Anfrage nach der neuesten Version und, wenn Sie installieren, den Download, sonst nichts. **Einstellungen › Updates › Automatisch suchen** schaltet die Suche beim Start aus.
