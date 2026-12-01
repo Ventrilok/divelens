@@ -74,7 +74,7 @@ Règles : section 8 « BlueDive » de la spécification.
 - Durée : secondes si présentes et si leurs minutes arrondies (30 s vers le haut) sont celles de BlueDive ; sinon les minutes.
 - Heure : données brutes décodées avec le modèle trouvé d'après le nom de l'ordinateur ; les données Shearwater existent sous deux formes dans une même base, déjà décompressées (Bluetooth) ou compressées (venues de MacDive par le script de BlueDive) : elles sont décodées telles quelles d'abord, et décompressées seulement si cela échoue (le test actuel, « longueur multiple de 9 », confond les deux ; les deux formes ont été constatées dans une même base le 2026-11-30). Les deux formes sont testées avec des données fictives. Décoder toutes les plongées à chaque lecture est sans coût sensible (mesuré sur un grand carnet). Date illisible ou absente, modèle inconnu, modèle sans heure fiable (liste de la spécification, par famille et numéro de modèle de libdivecomputer) : l'instant de BlueDive dans le fuseau du Mac (règles d'heure d'été comprises).
 - Heure affichée par BlueDive : donnée seulement quand elle diffère, à la minute, de l'heure utilisée. La fiche et l'étape Plongées ne nomment aucune application en dur : elles prennent le nom de l'application en service.
-- Données rangées à part (octet `02`) : lues dans le dossier voisin de la base ; introuvables ou illisibles : plongée sans courbe, ou sans heure d'ordinateur.
+- Données rangées à part de la base (octet `02`) : écartées le 2026-12-01, jamais rencontrées (règle « Simplicity » de `CLAUDE.md`) ; une donnée qui ne commence pas par `01` compte comme absente.
 
 **Accès refusé** : nouvelle sorte d'erreur des lecteurs, pour un fichier qui existe mais que le système interdit de lire. Elle se distingue de « ce n'est pas un carnet ». Les applications sans texte pour elle gardent leur message « impossible de lire ». La tentative de lecture des réglages de l'application de plongée a lieu même quand la base est refusée.
 
@@ -82,7 +82,7 @@ Règles : section 8 « BlueDive » de la spécification.
 - Un run des tests communs déclare si l'application donne les sites sans plongée ; sinon Blue Lagoon n'est pas attendu. Le lecteur ne peut pas se l'accorder lui-même.
 - Les réglages d'unités d'une application peuvent être du texte (`feet`), en plus des nombres.
 - Une seule source de réglages : déjà le cas (un domaine, dans son dossier habituel ou dans celui de l'application) ; rien à ajouter.
-- Carnet de référence BlueDive construit en SQL dans les tests. Les plongées avec courbe ont une heure brute ; au moins une a, côté BlueDive, une heure décalée, pour prouver que l'heure brute l'emporte. Les plongées sans données brutes sont écrites dans le fuseau de l'ordinateur, comme BlueDive le fait : le même résultat est attendu à UTC+14. Au moins une plongée en pieds et °F, une sans site par son texte, un GPS de sortie seul, et une donnée rangée à part.
+- Carnet de référence BlueDive construit en SQL dans les tests. Les plongées avec courbe ont une heure brute ; au moins une a, côté BlueDive, une heure décalée, pour prouver que l'heure brute l'emporte. Les plongées sans données brutes sont écrites dans le fuseau de l'ordinateur, comme BlueDive le fait : le même résultat est attendu à UTC+14. Au moins une plongée en pieds et °F, une sans site par son texte, et un GPS de sortie seul.
 - `docs/contributing/reference-log.md`, `CLAUDE.md` (liste des applications) et le README suivent.
 
 **Guide** (trois langues) : application BlueDive, synchronisation, autorisations, heures (dépannage, cible de « En savoir plus »), avec les textes ci-dessous.
@@ -99,5 +99,4 @@ Règles : section 8 « BlueDive » de la spécification.
 ## Risques connus
 
 - macOS 14 à 26 : fenêtre d'accord non constatée.
-- Le format des données rangées à part n'a pas d'exemple réel.
 - BlueDive peut changer sa base : une table ou une colonne absente donne « ce n'est pas une base BlueDive » ou « impossible de lire », jamais de valeur fausse.
