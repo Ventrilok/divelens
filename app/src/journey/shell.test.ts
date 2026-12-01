@@ -12,6 +12,7 @@ const dive = (id: string): Dive => ({
   id,
   number: 12,
   start: "2026-03-06T09:00:00",
+  shownStart: null,
   end: "2026-03-06T09:50:00",
   durationS: 3000,
   maxDepthM: 18,

@@ -21,6 +21,7 @@ const dive = (id: string, number: number | null, site: string | null, hasProfile
   id,
   number,
   start: "2026-03-06T14:40:00",
+  shownStart: null,
   end: "2026-03-06T15:38:00",
   durationS: 3480,
   maxDepthM: 18,

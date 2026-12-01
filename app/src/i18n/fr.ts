@@ -72,6 +72,7 @@ export const fr: Record<Key, string> = {
   "detail.label": "Plongée n° {n}",
   "detail.labelNoNumber": "Plongée",
   "detail.unknownSite": "Site inconnu",
+  "detail.shownTime": "heure de l'ordinateur de plongée · {app} affiche {time}",
   "detail.duration": "Durée",
   "detail.depth": "Prof. max",
   "detail.temp": "Température",
@@ -274,6 +275,9 @@ export const fr: Record<Key, string> = {
   "journey.dives.coversWhy": "Couvre la sélection : {n} des {total} photos tombent dans cette plongée, avec le décalage mémorisé de l'{camera} ({offset}).",
   "journey.dives.willAttach_one": "La photo sélectionnée y sera rattachée",
   "journey.dives.willAttach_other": "Les {n} photos sélectionnées y seront rattachées",
+  "journey.dives.otherTime_one": "{n} plongée a une autre heure dans {app}. Dive Lens utilise celle de l'ordinateur de plongée.",
+  "journey.dives.otherTime_other": "{n} plongées ont une autre heure dans {app}. Dive Lens utilise celle de l'ordinateur de plongée.",
+  "journey.dives.otherTimeMore": "En savoir plus",
 
   "journey.clocks.marginText": "Sur le bateau juste avant la mise à l'eau, ou juste après la sortie. Elles reçoivent les infos de plongée, sans profondeur.",
   "journey.clocks.outside_one": "Hors plongée · {n} photo",

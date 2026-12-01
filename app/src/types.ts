@@ -15,6 +15,8 @@ export interface Dive {
   number: number | null;
   /** Wall-clock time without time zone: "YYYY-MM-DDTHH:MM:SS". */
   start: string;
+  /** The start the dive application shows, like `start`, only when it is not the one used. */
+  shownStart: string | null;
   end: string;
   durationS: number;
   maxDepthM: number | null;
