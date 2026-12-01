@@ -121,13 +121,39 @@ pub struct Preferences {
     pub windows_key: Option<&'static str>,
     /// The units the application shows, from its preference values:
     /// `value("Group/key")` (Qt's notation; `value("key")` without a group)
-    /// gives a number when it is set. Used once the preferences are found;
+    /// gives a number or a text when it is set. Used once the preferences are found;
     /// without them, Dive Lens uses metres and °C.
     pub units: fn(&PreferenceValue<'_>) -> Units,
 }
 
 /// A preference value by key, as [`Preferences::units`] reads them.
-pub type PreferenceValue<'a> = dyn Fn(&str) -> Option<i64> + 'a;
+pub type PreferenceValue<'a> = dyn Fn(&str) -> Option<Preference> + 'a;
+
+/// A preference value: a number or a text.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Preference {
+    Number(i64),
+    Text(String),
+}
+
+impl Preference {
+    /// The value as a number; a text holding one counts (Qt writes numbers
+    /// both ways).
+    pub fn number(&self) -> Option<i64> {
+        match self {
+            Self::Number(n) => Some(*n),
+            Self::Text(s) => s.trim().parse().ok(),
+        }
+    }
+
+    /// The value as a text, when it is one.
+    pub fn text(&self) -> Option<&str> {
+        match self {
+            Self::Text(s) => Some(s),
+            Self::Number(_) => None,
+        }
+    }
+}
 
 /// Something said in each language of the app.
 #[derive(Debug, Clone, Copy, Serialize)]

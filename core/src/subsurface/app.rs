@@ -210,10 +210,11 @@ fn open(path: &Path, kept: &Kept) -> Result<Opened> {
 /// 2 personalized) decides; with nothing at all, Subsurface's default:
 /// metric.
 fn units(value: &PreferenceValue<'_>) -> Units {
+    let number = |key| value(key).and_then(|p| p.number());
     preference_units(
-        value("Units/length"),
-        value("Units/temperature"),
-        value("Units/unit_system"),
+        number("Units/length"),
+        number("Units/temperature"),
+        number("Units/unit_system"),
     )
 }
 
@@ -238,6 +239,7 @@ fn preference_units(length: Option<i64>, temperature: Option<i64>, system: Optio
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::apps::Preference;
 
     const METRIC: Units = Units {
         depth: DepthUnit::Metres,
@@ -275,12 +277,12 @@ mod tests {
     #[test]
     fn reads_qt_keys() {
         let prefs = |key: &str| match key {
-            "Units/length" => Some(1),
-            "Units/temperature" => Some(0),
+            "Units/length" => Some(Preference::Number(1)),
+            "Units/temperature" => Some(Preference::Text("0".into())),
             _ => None,
         };
         assert_eq!((APP.preferences.units)(&prefs), FEET_C);
-        let system = |key: &str| (key == "Units/unit_system").then_some(1);
+        let system = |key: &str| (key == "Units/unit_system").then_some(Preference::Number(1));
         assert_eq!((APP.preferences.units)(&system), FEET_F);
     }
 
