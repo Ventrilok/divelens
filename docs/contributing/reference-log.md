@@ -31,8 +31,9 @@ The common tests read each copy and check that the reader:
 - gives **wall-clock times** exactly as the log holds them: the start and end
   the app receives are the literal times below, with no time zone, and the
   end is the start plus the duration. Nothing depends on the computer's time
-  zone, except the BlueDive dives whose raw download gives no time (below):
-  on macOS and Linux the tests run a second time, 14 hours ahead of UTC;
+  zone (on macOS and Linux the tests run a second time, 14 hours ahead of
+  UTC), except the start of the BlueDive dives whose raw download, if any,
+  gives no time (below);
 - gives **stable identifiers**: the same id for each dive and each site when
   the log is read again or opened again; no two dives share an id (even when
   they start at the same second); dives at the same site share its id;
@@ -63,7 +64,7 @@ another way), the reader translates it so that the result matches.
 One exception: a BlueDive dive starts at the dive computer's time, when its
 raw download gives one. If BlueDive shows another time, seconds ignored, the
 reader gives it too (`shown_start`), and the app tells the diver. The common
-tests do not check it: BlueDive's own do.
+tests do not check `shown_start`: BlueDive's own do.
 
 ## The dives
 
@@ -155,7 +156,7 @@ multiple of 10 s, so a copy can come from a dive computer that records every
 
 The list of sites holds the seven named ones, including Blue Lagoon, which
 has no dive yet. An application that keeps no list of sites (BlueDive) gives
-the other six: its run of the common tests declares it (`unused_sites`).
+the other six: its run of the common tests declares it (`unused_sites: false`).
 Traps: sites without a country (Shark Point, Pearl Bank, Blue Lagoon),
 without GPS (Shark Point, Pearl Bank), without a place (Lemuria, Blue
 Lagoon); a "/" in a name that must stay whole (Shark Point / Bay has two
@@ -238,7 +239,8 @@ with nothing but a date, and a raw download libdivecomputer cannot decode
   list of sites. A site's id comes from its name, place and country, or from
   its position when it has nothing else (109);
 - the dive without number has the texts BlueDive writes for no site and no
-  place ("SITE INCONNU", "Inconnu"); 109 has a blank name and no position
+  place ("Site inconnu", here in capitals since case does not count, and
+  "Inconnu"); 109 has a blank name and no position
   where the dive started, only where it ended;
 - GPS 0/0 means no position (Pearl Bank), rating 0 means unrated (102 and the
   dives without rating), blank fields mean nothing (the place of Lemuria, the

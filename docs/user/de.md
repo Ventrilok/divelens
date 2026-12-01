@@ -65,7 +65,7 @@ Der Eintrag Dive Lens in **Datei › Zusatzmodul-Manager…** hat außerdem die 
 
 Ist die App bereits geöffnet, holt das Menü ihr Fenster nach vorn. Während des Ablaufs gewählt, bringt **Dive Lens öffnen…** Sie zu Schritt 1 zurück und behält Ihre Auswahl; in der Zusammenfassung gewählt, beginnt es einen neuen Durchlauf.
 
-Lightroom muss geöffnet bleiben, solange Sie die App verwenden. Prüfen Sie beim ersten Mal die **Einstellungen** (Abschnitt 9): die Tauchanwendung und den Speicherort Ihres Logbuchs. Mit BlueDive unter macOS 27 müssen Sie Dive Lens außerdem in den Systemeinstellungen erlauben, es zu lesen (Abschnitt 11).
+Lightroom muss geöffnet bleiben, solange Sie die App verwenden. Prüfen Sie beim ersten Mal die **Einstellungen** (Abschnitt 9): die Tauchanwendung und den Speicherort Ihres Logbuchs. Mit BlueDive unter macOS 27 müssen Sie Dive Lens außerdem in den Systemeinstellungen das Lesen von BlueDive erlauben (Abschnitt 11).
 
 Enthält Ihr MacDive- oder BlueDive-Logbuch die Tauchgänge mehrerer Taucher, fragt Dive Lens zuerst, welcher es sein soll (siehe „Welcher Taucher?“ weiter unten).
 
@@ -161,7 +161,7 @@ Auf dem Weg **Lightroom-Auswahl**:
 - **Tauchplatzdetails**: der Ort und das GPS des Tauchplatzes des Tauchgangs oder eines anderen Tauchplatzes aus Ihrem Logbuch.
   - **Gesamter Katalog**: **Tauchplatz jedes Tauchgangs** oder **Anderer Tauchplatz, derselbe für alle Fotos…**.
   - **Lightroom-Auswahl**: **Tauchplatz des Tauchgangs: <Name>** oder **Anderer Tauchplatz…**.
-  - **Anderer Tauchplatz**: gewählt über Land › Ort › Tauchplatz unter den Tauchplätzen Ihres Logbuchs. Sein GPS lässt sich vor dem Anwenden bearbeiten, in Dezimalgrad (zum Beispiel `12.5000` und `-45.2500`). Die Sammlungen behalten den Namen des eigenen Tauchplatzes ihres Tauchgangs. BlueDive hat keine Liste der Tauchplätze: Dive Lens stellt sie aus den Tauchgängen zusammen.
+  - **Anderer Tauchplatz**: gewählt über Land › Ort › Tauchplatz unter den Tauchplätzen Ihres Logbuchs. Sein GPS lässt sich vor dem Anwenden bearbeiten, in Dezimalgrad (zum Beispiel `12.5000` und `-45.2500`). Die Sammlungen behalten den Namen des eigenen Tauchplatzes ihres Tauchgangs. BlueDive hat keine Liste der Tauchplätze: Dive Lens stellt eine aus den Tauchgängen zusammen.
   - **Ort**: Land, Stadt und Ortsdetail. **GPS**: die Position. Entfernen Sie ein Kreuz, um nur das andere zu schreiben. Ein Tauchplatz ohne GPS lässt das GPS, das das Foto schon hat, unverändert.
 
 **Sammlungen**
@@ -445,7 +445,7 @@ Die Dive Lens-Felder bleiben im Lightroom-Katalog: Sie werden nicht in die Fotod
 
 **„MacDive-Datenbank nicht gefunden“.** Die Datenbank wurde vielleicht verschoben, zum Beispiel in iCloud: Verwenden Sie **Datenbank suchen…** oder **Einstellungen › Wählen…**. Liegt sie in iCloud, prüfen Sie, ob sie auf diesen Mac geladen ist.
 
-**„macOS erlaubt den Zugriff auf BlueDive nicht“.** Unter macOS 27 verweigert macOS Dive Lens das erste Lesen von BlueDive, ohne Sie zu fragen, und fügt in **Systemeinstellungen › Datenschutz & Sicherheit › Dateien & Ordner** unter Dive Lens zwei BlueDive-Zeilen hinzu: eine für die Datenbank, eine für die Einstellungen von BlueDive, aus denen die Einheiten **Wie BlueDive** stammen. Aktivieren Sie beide und öffnen Sie Dive Lens erneut. Ist nur die Zeile der Datenbank aktiviert, gelten Meter und °C; in den Einstellungen können Sie andere Einheiten erzwingen. Die Erlaubnis bleibt, wenn Dive Lens geschlossen wird.
+**„macOS erlaubt den Zugriff auf BlueDive nicht“.** Unter macOS 27 verweigert das System Dive Lens zunächst den Zugriff auf BlueDive, ohne Sie zu fragen, und fügt in **Systemeinstellungen › Datenschutz & Sicherheit › Dateien & Ordner** unter Dive Lens zwei BlueDive-Zeilen hinzu: eine für die Datenbank, eine für die Einstellungen von BlueDive, aus denen die Einheiten **Wie BlueDive** stammen. Aktivieren Sie beide und öffnen Sie Dive Lens erneut. Ist nur die Zeile der Datenbank aktiviert, gelten Meter und °C; in den Einstellungen können Sie andere Einheiten erzwingen. Die Erlaubnis bleibt bestehen, wenn Dive Lens geschlossen wird.
 
 **„Das Logbuch hat sich geändert…“.** Das verwendete Logbuch hat gewechselt (zum Beispiel in den Einstellungen), während Dive Lens mit dem vorherigen arbeitete, die Aktion wurde also abgelehnt. Nach **Anwenden** lautet der orange Hinweis „Das Logbuch hat sich geändert. Es wurde nichts geschrieben: Beginnen Sie von vorn.“ Nach einer Aktion, die nichts schreibt (Fotos suchen, ein Profil anzeigen), lautet er „Das Logbuch hat sich geändert: Beginnen Sie von vorn.“ Er erscheint in Schritt 1, unter den Schritten, bis Sie auf **Schließen** oder **Weiter** klicken. Wählen Sie die Tauchgänge erneut: Sie stammen nun aus dem neuen Logbuch.
 

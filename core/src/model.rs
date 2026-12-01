@@ -35,8 +35,8 @@ pub struct Dive {
     /// Dive number from the log. This is what the `DiveId` field holds.
     pub number: Option<u32>,
     pub start: NaiveDateTime,
-    /// The start the dive application shows, only when it is not the one
-    /// used.
+    /// The start the dive application shows, only when its minute differs from
+    /// the one used.
     pub shown_start: Option<NaiveDateTime>,
     pub end: NaiveDateTime,
     pub duration_s: u32,

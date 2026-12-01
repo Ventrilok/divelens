@@ -1,10 +1,10 @@
 //! Decoding of a dive computer's raw download with libdivecomputer.
 //!
-//! Dive-log applications (MacDive, and others later) keep the bytes the dive
-//! computer sent. libdivecomputer turns them into a profile, given the
-//! computer model. Approach proven in DiverCity (GH #297): MacDive stores
-//! libdivecomputer-ready bytes, except Shearwater logs, which are kept in
-//! their transport compression and must be expanded first.
+//! Dive-log applications (MacDive, BlueDive) keep the bytes the dive
+//! computer sent. libdivecomputer turns them into a profile and a start time,
+//! given the computer model. Approach proven in DiverCity (GH #297): MacDive
+//! stores libdivecomputer-ready bytes, except Shearwater logs, which are kept
+//! in their transport compression and must be expanded first.
 
 use std::ffi::{CStr, c_void};
 use std::ptr;

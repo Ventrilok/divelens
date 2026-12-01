@@ -1,5 +1,6 @@
 //! Raw declarations for the part of libdivecomputer DiveLens uses: listing
-//! supported dive computers and parsing a stored dive into samples.
+//! supported dive computers and parsing a stored dive into samples and a
+//! start time.
 //! See `third_party/libdivecomputer/include/libdivecomputer/*.h`.
 #![allow(non_camel_case_types)]
 

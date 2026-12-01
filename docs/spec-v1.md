@@ -22,7 +22,7 @@ La V1 apporte en plus une fonctionnalité nouvelle : la **profondeur, la tempér
 
 | Inclus | Exclu (plus tard) |
 |---|---|
-| Sources : **MacDive et Subsurface** **[Décidé]** | BlueDive, Submersion |
+| Sources : **MacDive, Subsurface et BlueDive (Mac)** **[Décidé]** | Submersion |
 | **macOS (Intel et Apple Silicon) et Windows** **[Décidé]** ; MacDive sur Mac seulement, Subsurface sur les deux | Signature Windows (après la première version publique, section 9) |
 | Les trois usages actuels du plugin, repensés | Notion de « voyage » |
 | Données par photo (profondeur, température, temps écoulé) | Ajustement visuel sur la courbe de plongée |
@@ -150,7 +150,7 @@ Au premier lancement, l'application reprend automatiquement les réglages exista
 
 **Écran Réglages [Décidé, 2026-11-12]** — sections, dans l'ordre : Carnet de plongée, Affichage, Collections, Décalages d'horloge mémorisés (depuis le 2026-11-25, plus bas ; sa place **[Proposé, 2026-11-25]**), Sauvegarde des réglages (F11, depuis le 2026-11-13), Mises à jour (F13, depuis le 2026-11-15), Diagnostic, À propos. Chaque modification est enregistrée immédiatement, sans bouton « Enregistrer ». La ligne « Profondeur copiée dans l'altitude » quitte l'écran (plus bas) ; la section « Écriture sur les photos », qui ne contenait qu'elle, disparaît **[Proposé, 2026-11-24]**. Avant le 2026-11-24 : « Écriture sur les photos » entre Affichage et Collections.
 
-- **Source de plongée** : MacDive (Mac) ou Subsurface (Mac et Windows). Emplacement pré-rempli avec l'emplacement standard de l'application choisie, modifiable via un sélecteur. Pas de recherche automatique ailleurs sur le disque. **[Décidé]**
+- **Source de plongée** : MacDive (Mac), Subsurface (Mac et Windows) ou BlueDive (Mac). Emplacement pré-rempli avec l'emplacement standard de l'application choisie, modifiable via un sélecteur. Pas de recherche automatique ailleurs sur le disque. **[Décidé]**
   - Sur Windows, seul Subsurface est proposé : MacDive n'apparaît pas dans la liste. **[Décidé, 2026-11-12]**
   - Sous l'emplacement : état de la base (« Base valide · N plongées · N sites », ou le problème rencontré), « Choisir… » et, si l'emplacement n'est pas le standard, « Emplacement standard ». **[Décidé, 2026-11-12]**
   - **Subsurface [Décidé, 2026-11-12]** : un carnet Subsurface est soit un fichier (`.xml` ou `.ssrf`), soit un dossier (stockage git). Deux boutons, « Choisir un fichier… » et « Choisir un dossier… » ; l'état indique le format reconnu (« Fichier XML · N plongées · N sites » ou « Stockage git · N plongées · N sites »). Emplacement pré-rempli : le fichier standard de Subsurface, `<utilisateur>.xml` dans son dossier (`~/Library/Application Support/Subsurface/` sur Mac, `%APPDATA%\Subsurface\` sur Windows). Le « fichier par défaut » réglé dans Subsurface n'est pas lu.
@@ -423,7 +423,7 @@ Chemin « catalogue » (repris de Créer les collections d'avant le 2026-11-24) 
 - Une photo seulement dans la marge reçoit les infos de plongée et le lieu, mais **pas** les données par photo. **[Décidé]**
 - Une photo qui tomberait dans deux plongées (marges qui se chevauchent) va à la plongée dont elle est le plus proche. **[Décidé, 2026-11-12]**
 - Une plongée sans photo ne crée pas de collection : elle est seulement signalée. **[Décidé]**
-- **Plongées lues une seule fois [Décidé, 2026-11-14]** : les plongées choisies, leurs courbes et l'application dont elles viennent sont lues au passage de l'étape 2 à l'étape 3, avec la recherche des photos. « Appliquer » écrit celles-là, sans relire le carnet : jamais de mélange entre deux carnets, et le champ Source (« MacDive » / « Subsurface », section 7) est toujours celui du carnet lu. Si le carnet réglé a changé entre-temps, « Appliquer » est refusé et il faut recommencer (F2). Revenir à l'étape 2 puis repasser à l'étape 3 lance une nouvelle recherche ; seule la dernière lancée compte : une recherche plus lente lancée avant (plus de plongées) ne la remplace jamais, ni pour les compteurs, ni pour « Suggérer », ni pour « Appliquer ». (Avant le 2026-11-24 : au passage de l'étape 1 à l'étape 2 de Créer les collections.)
+- **Plongées lues une seule fois [Décidé, 2026-11-14]** : les plongées choisies, leurs courbes et l'application dont elles viennent sont lues au passage de l'étape 2 à l'étape 3, avec la recherche des photos. « Appliquer » écrit celles-là, sans relire le carnet : jamais de mélange entre deux carnets, et le champ Source (« MacDive » / « Subsurface » / « BlueDive », section 7) est toujours celui du carnet lu. Si le carnet réglé a changé entre-temps, « Appliquer » est refusé et il faut recommencer (F2). Revenir à l'étape 2 puis repasser à l'étape 3 lance une nouvelle recherche ; seule la dernière lancée compte : une recherche plus lente lancée avant (plus de plongées) ne la remplace jamais, ni pour les compteurs, ni pour « Suggérer », ni pour « Appliquer ». (Avant le 2026-11-24 : au passage de l'étape 1 à l'étape 2 de Créer les collections.)
 - **Relancer** un groupe ne fait qu'ajouter : les photos mal classées lors d'un passage précédent restent où elles sont, et l'utilisateur les corrige lui-même. Les photos reprises voient leurs valeurs réécrites. **[Décidé]** L'altitude que Dive Lens y avait écrite suit la règle du repère d'altitude (F7) : effacée si la photo n'a plus de profondeur (passée dans la marge, plongée sans courbe) **[Décidé, 2026-11-15]**, et aussi si elle passe dans une autre plongée sans nouvelle altitude (option altitude décochée), comme dans le chemin « sélection » **[Proposé, 2026-11-15]**.
 - Si l'utilisateur change l'horloge de l'appareil ou de l'ordinateur de plongée en cours de voyage, il traite deux groupes séparés. **[Décidé]**
 
@@ -713,11 +713,7 @@ Contenu du format commun pour une plongée :
 - les photos déjà taguées gardent leurs valeurs jusqu'à une nouvelle application, qui écrit alors les heures et la durée de Subsurface ;
 - la documentation (F12) le dit en une phrase.
 
-### Sources suivantes **[Décidé]**
-
-BlueDive (ci-dessous), puis Submersion, après examen de son stockage.
-
-#### BlueDive **[Décidé, 2026-11-30]**
+### BlueDive (Mac) **[Décidé, 2026-11-30]**
 
 Mac seulement, base SQLite lue sur place, en lecture seule. Dernière de la liste des applications dans Réglages : MacDive reste celle par défaut sur Mac. Seules les plongées sont lues (ni certifications, ni assurances, ni matériel, ni photos).
 
@@ -763,6 +759,10 @@ Mac seulement, base SQLite lue sur place, en lecture seule. Dernière de la list
 **Textes de Réglages et de l'écran d'erreur** : ceux de MacDive, adaptés ; « Base BlueDive introuvable. Aucune base à l'emplacement indiqué. BlueDive la crée à sa première ouverture sur ce Mac. » ; « Ce fichier n'est pas une base BlueDive. Choisissez le fichier default.store. » ; « Impossible de lire la base BlueDive. Réessayez dans un instant. » (EN « BlueDive database not found. There is no database at this location. BlueDive creates it the first time it opens on this Mac. » ; « This is not a BlueDive database. Choose the default.store file. » ; « The BlueDive database could not be read. Try again in a moment. » DE « BlueDive-Datenbank nicht gefunden. An diesem Ort gibt es keine Datenbank. BlueDive legt sie beim ersten Öffnen auf diesem Mac an. » ; « Das ist keine BlueDive-Datenbank. Wählen Sie die Datei default.store. » ; « Die BlueDive-Datenbank konnte nicht gelesen werden. Versuchen Sie es gleich noch einmal. »)
 
 **Hors périmètre [Décidé, 2026-11-30]** : les signets et les photos rattachées dans BlueDive.
+
+### Sources suivantes **[Décidé]**
+
+Submersion, après examen de son stockage.
 
 ## 9. Points techniques à vérifier avant développement
 

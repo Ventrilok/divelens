@@ -161,7 +161,7 @@ On the **Lightroom selection** path:
 - **Site details**: the location and GPS of the dive's site, or of another site of your log.
   - **Entire catalog**: **Each dive's site**, or **Other site, the same for all photos…**.
   - **Lightroom selection**: **Dive's site: <name>**, or **Other site…**.
-  - **Other site**: chosen by country › location › site among the sites of your log. Its GPS can be edited before applying, in decimal degrees (for example `12.5000` and `-45.2500`). The collections keep the name of their dive's own site. BlueDive has no list of sites: Dive Lens builds it from the dives.
+  - **Other site**: chosen by country › location › site among the sites of your log. Its GPS can be edited before applying, in decimal degrees (for example `12.5000` and `-45.2500`). The collections keep the name of their dive's own site. BlueDive has no list of sites: Dive Lens builds one from the dives.
   - **Location**: country, city and location. **GPS**: the position. Untick one to write only the other. A site without GPS leaves the GPS already on the photo in place.
 
 **Collections**
@@ -445,7 +445,7 @@ The Dive Lens fields stay in the Lightroom catalog: they are not written into th
 
 **"MacDive database not found".** The database may have moved, for example to iCloud: use **Locate the database…** or **Settings › Choose…**. If it is in iCloud, check that it is downloaded on this Mac.
 
-**"macOS does not allow access to BlueDive".** On macOS 27, the first time Dive Lens reads BlueDive, macOS refuses without asking you anything, and adds two BlueDive lines under Dive Lens in **System Settings › Privacy & Security › Files & Folders**: one for the database, one for BlueDive's settings, which give the **As BlueDive** units. Turn on both, then reopen Dive Lens. With only the database's line on, units are metres and °C; you can force them in Settings. The permission stays once Dive Lens is closed.
+**"macOS does not allow access to BlueDive".** On macOS 27, when Dive Lens first tries to read BlueDive, macOS refuses without asking you anything, and adds two BlueDive lines under Dive Lens in **System Settings › Privacy & Security › Files & Folders**: one for the database, one for BlueDive's settings, which give the **As BlueDive** units. Turn on both, then reopen Dive Lens. With only the database's line on, units are metres and °C; you can force them in Settings. The permission is kept after Dive Lens is closed.
 
 **"The dive log has changed…".** The dive log in use changed (in Settings, for example) while Dive Lens was working with the previous one, so the action was refused. After **Apply**, the orange notice reads "The dive log has changed. Nothing was written: start again." After an action that writes nothing (finding the photos, showing a profile), it reads "The dive log has changed: start again." It shows at step 1, under the steps, until you click **Close** or **Next**. Choose the dives again: they now come from the new log.
 
