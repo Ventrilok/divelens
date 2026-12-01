@@ -337,6 +337,7 @@ mod tests {
             id: id.into(),
             number: Some(700),
             start,
+            shown_start: None,
             end: start + chrono::Duration::seconds(2100),
             duration_s: 2100,
             max_depth_m: Some(31.2),

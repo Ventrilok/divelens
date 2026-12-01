@@ -35,6 +35,9 @@ pub struct Dive {
     /// Dive number from the log. This is what the `DiveId` field holds.
     pub number: Option<u32>,
     pub start: NaiveDateTime,
+    /// The start the dive application shows, only when it is not the one
+    /// used.
+    pub shown_start: Option<NaiveDateTime>,
     pub end: NaiveDateTime,
     pub duration_s: u32,
     pub max_depth_m: Option<f64>,
@@ -55,6 +58,11 @@ pub struct Dive {
     /// when the log gives none (or the reader cannot, see
     /// [`Capabilities::diver`]).
     pub diver: Option<String>,
+}
+
+/// Text without the spaces around it; blank text is a missing value.
+pub(crate) fn non_empty(s: Option<String>) -> Option<String> {
+    s.map(|s| s.trim().to_string()).filter(|s| !s.is_empty())
 }
 
 /// Notes as shown: line breaks as `\n`, blank notes as `None`.
@@ -90,7 +98,7 @@ pub trait DiveSource {
     fn dives(&self) -> Result<Vec<Dive>>;
     /// Profile of one dive, sorted by time; empty when the dive has none.
     fn profile(&self, dive_id: &str) -> Result<Vec<Sample>>;
-    /// Every named site of the log, including sites with no dive yet, in no
-    /// particular order.
+    /// Every named site of the log, including sites with no dive yet when the
+    /// application keeps a list of sites, in no particular order.
     fn sites(&self) -> Result<Vec<Site>>;
 }

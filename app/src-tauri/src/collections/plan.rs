@@ -366,6 +366,7 @@ mod tests {
             id: id.into(),
             number: Some(number),
             start,
+            shown_start: None,
             end: start + Duration::minutes(minutes),
             duration_s: (minutes * 60) as u32,
             max_depth_m: Some(20.0),

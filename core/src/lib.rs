@@ -9,6 +9,7 @@
 //! platform in CI.
 
 pub mod apps;
+pub mod bluedive;
 pub mod collections;
 #[cfg(test)]
 mod conformance;

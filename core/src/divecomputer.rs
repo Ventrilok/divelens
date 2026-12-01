@@ -361,8 +361,9 @@ pub fn shearwater_decompress(data: &[u8]) -> Option<Vec<u8>> {
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
+    use chrono::{Datelike, Timelike};
 
     /// Packs 9-bit values MSB-first, as Shearwater does.
     fn pack(values: &[u16]) -> Vec<u8> {
@@ -446,9 +447,13 @@ mod tests {
     }
 
     /// A Sporasub SP2 download: its header alone, with the start time.
-    fn sp2() -> [u8; 32] {
+    pub(crate) fn sp2(start: NaiveDateTime) -> [u8; 32] {
+        let year = start.year() as u32 - 2000;
+        let date = [start.day(), start.month(), year];
+        let time = [start.second(), start.minute(), start.hour()];
         let mut raw = [0; 32];
-        raw[2..8].copy_from_slice(&[14, 6, 25, 0, 30, 9]);
+        raw[2..5].copy_from_slice(&date.map(|part| part as u8));
+        raw[5..8].copy_from_slice(&time.map(|part| part as u8));
         raw
     }
 
@@ -491,14 +496,14 @@ mod tests {
     fn start_time_is_the_wall_clock_time_of_the_computer() {
         let c = Catalog::new().unwrap();
         let m = c.find("Sporasub SP2").unwrap();
-        assert_eq!(c.start_time(m, &sp2()), Some(start()));
+        assert_eq!(c.start_time(m, &sp2(start())), Some(start()));
     }
 
     #[test]
     fn no_start_time_without_a_possible_date() {
         let c = Catalog::new().unwrap();
         let sp2_model = c.find("Sporasub SP2").unwrap();
-        let mut month_13 = sp2();
+        let mut month_13 = sp2(start());
         month_13[3] = 13;
         assert_eq!(c.start_time(sp2_model, &month_13), None);
         for m in (0..c.descriptors.len()).map(Model) {

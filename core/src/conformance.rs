@@ -53,6 +53,9 @@ pub(crate) struct Run {
     pub capabilities: Capabilities,
     /// The application can mark a dive invalid (Subsurface).
     pub marks_invalid: bool,
+    /// The application keeps a list of sites, so that a site no dive uses is
+    /// listed too. Without one (BlueDive), the sites are those of the dives.
+    pub unused_sites: bool,
 }
 
 /// Runs every common test on `run`'s reader; panics with the list of what
@@ -68,7 +71,7 @@ pub(crate) fn check(run: &Run) {
         let again = open();
         problems.same("capabilities", log.capabilities(), run.capabilities);
         check_dives(log.as_ref(), run, &mut problems);
-        check_sites(log.as_ref(), run.capabilities, &mut problems);
+        check_sites(log.as_ref(), run, &mut problems);
         check_ids(log.as_ref(), again.as_ref(), &mut problems);
         match log.profile("no such dive") {
             Err(Error::UnknownDive(_)) => {}
@@ -280,12 +283,14 @@ fn check_profile(
     }
 }
 
-fn check_sites(log: &dyn DiveSource, caps: Capabilities, p: &mut Problems) {
+fn check_sites(log: &dyn DiveSource, run: &Run, p: &mut Problems) {
     let sites = log
         .sites()
         .unwrap_or_else(|e| panic!("sites not read: {e}"));
-    p.same("number of sites", sites.len(), reference::SITES.len());
-    for r in reference::SITES {
+    let mut expected = reference::SITES.to_vec();
+    expected.retain(|r| run.unused_sites || !ptr::eq(*r, &reference::BLUE_LAGOON));
+    p.same("number of sites", sites.len(), expected.len());
+    for r in expected {
         let found: Vec<&Site> = sites
             .iter()
             .filter(|s| s.name.as_deref() == r.name)
@@ -296,7 +301,7 @@ fn check_sites(log: &dyn DiveSource, caps: Capabilities, p: &mut Problems) {
                 if s.id.as_deref().is_none_or(str::is_empty) {
                     p.add(format!("{what}: no id"));
                 }
-                check_site(&what, s, r, caps, p);
+                check_site(&what, s, r, run.capabilities, p);
             }
             _ => p.add(format!("{what}: listed {} times", found.len())),
         }

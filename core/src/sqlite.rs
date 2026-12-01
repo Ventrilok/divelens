@@ -9,6 +9,10 @@ use rusqlite::{Connection, OpenFlags};
 
 use crate::{Error, Result};
 
+/// Seconds between 1970-01-01 and 2001-01-01, the reference date of the
+/// databases Core Data writes (MacDive, BlueDive).
+pub(crate) const CORE_DATA_EPOCH: i64 = 978_307_200;
+
 /// Opens the database at `path` read-only; the application may stay open
 /// meanwhile. `tables` are the tables every database of the application
 /// has: a file without them is not one of its logs.
