@@ -419,6 +419,15 @@ Every change is saved at once.
 - Then **restart Lightroom**: it loads the new Dive Lens part only when it starts. Until then, Dive Lens shows "Restart Lightroom to finish updating Dive Lens.", and the status bar **Restart Lightroom**.
 - On Windows, a copy installed with the zip then appears in **Settings › Apps › Installed apps**, where you had put it.
 - If Dive Lens cannot change its folder, it offers **Download from GitHub**: then install the new version yourself (section 1).
+- **Get beta versions** (off by default), under **Check automatically**: "Trial versions, before their release: they may contain errors. What a beta writes on your photos stays there if you go back to the stable version."
+  - Off, Dive Lens offers only stable versions, as before. On, it offers the most recent published version, beta or stable: a beta is shown with its label ("Version 2.3.0-beta.1 available") and installs like any other version.
+  - A stable version is always offered to those who have its beta (2.3.0 to a copy on 2.3.0-beta.2).
+  - Unticking the box installs nothing: the beta stays until the next stable version, or until you go back.
+- **Go back to the stable version**: on a beta, once a check has found it, this line appears (and again at the next launches) with a button, for example **Go back to 2.2.0**: "Installs Dive Lens 2.2.0 in place of this beta. Your settings are kept, except those 2.2.0 does not have yet."
+  - It installs like an update, then restarts Dive Lens on Settings; **restart Lightroom** afterwards. It also unticks **Get beta versions**, otherwise the next check would offer the beta again.
+  - Kept: your settings and the remembered clock offsets that the stable version knows. A setting added by the beta is forgotten once the stable version saves, and asked again when it comes back.
+  - Not undone: what the beta wrote in the Lightroom catalog (fields, positions, collections). Only Lightroom's **Undo** removes it, right after the write.
+- If a beta no longer starts, install the stable version over it, with the installer downloaded from GitHub (section 1).
 
 **Diagnostics**
 - **Log level**: Normal or Detailed. Raise it only to report a problem.
@@ -464,4 +473,4 @@ The Dive Lens fields stay in the Lightroom catalog: they are not written into th
 - Your dive log is only read, never modified. MacDive or Subsurface can stay open meanwhile.
 - Dive Lens sends no dive data anywhere. It goes on the Internet for two things only:
   - the site map: the map service (OpenFreeMap, OpenStreetMap data) receives the area of the map displayed, nothing else. Without Internet, the map is replaced by the message "Map unavailable without Internet.";
-  - updates: GitHub receives the request for the latest version, and the download if you install, nothing else. **Settings › Updates › Check automatically** turns off the check at launch.
+  - updates: GitHub receives the request for the latest version, and the download if you install, nothing else. With **Get beta versions** ticked, or on a beta, GitHub also receives the request for the list of published versions. **Settings › Updates › Check automatically** turns off the check at launch.

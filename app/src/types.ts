@@ -382,6 +382,8 @@ export interface Settings {
   legacyImported: boolean;
   /** Look for a new version at launch, at most once a day (spec F13). */
   checkUpdates: boolean;
+  /** Offer beta versions too (spec F13). */
+  betaUpdates: boolean;
 }
 
 /** A settings file's dive log on this computer (spec F11). */
@@ -447,6 +449,8 @@ export interface UpdateStatus {
   dismissed: string | null;
   /** Notes of the version found. */
   notesUrl: string | null;
+  /** The stable version to go back to, on a beta copy. */
+  back: string | null;
   /** Where to download Dive Lens by hand. */
   releasesUrl: string;
 }

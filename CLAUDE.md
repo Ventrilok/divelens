@@ -99,6 +99,7 @@ Also never:
   - `PROTOCOL` in `lightroom.rs` and `Link.lua`, both together, when a message changes in a way the other side would misread;
   - `schemaVersion` in `Metadata.lua`, when a field is added or its definition changes;
   - `CURRENT_VERSION` in `app/src-tauri/src/settings/file.rs` and in `app/src-tauri/src/apply/offsets.rs`, when the file layout changes, keeping older files readable.
+- A beta is a version with a label (`2.3.0-beta.1`), published like any other and offered only to divers who tick "Get beta versions". A beta never changes the settings or offsets files in a way the previous stable version cannot read; before publishing a beta that adds or changes a Dive Lens field, check in Lightroom that going back to the stable version keeps the values (spec F13, section 9).
 
 ## Git & GitHub
 

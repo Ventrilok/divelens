@@ -46,3 +46,16 @@ export function isBusy(status: UpdateStatus | null): boolean {
   const state = status?.phase.state;
   return state === "checking" || state === "downloading" || state === "installing";
 }
+
+/** The stable version to go back to, or null. */
+export function backVersion(status: UpdateStatus | null): string | null {
+  return status?.back ?? null;
+}
+
+/** The download, install or failure under way is the way back's: shown on its row. */
+export function isGoingBack(status: UpdateStatus | null): boolean {
+  const back = backVersion(status);
+  const phase = status?.phase;
+  if (back === null || !phase) return false;
+  return (phase.state === "downloading" || phase.state === "installing" || phase.state === "failed") && phase.version === back;
+}

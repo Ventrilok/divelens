@@ -12,6 +12,7 @@ const base = {
   diveSort: null,
   legacyImported: false,
   checkUpdates: true,
+  betaUpdates: false,
 } as unknown as Settings;
 
 const shown = (s: Settings, patch: Partial<Settings>): Settings => ({ ...s, ...patch });

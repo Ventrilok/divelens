@@ -160,5 +160,7 @@ export const checkUpdate = (automatic = false) => invoke<void>("check_update", {
 export const dismissUpdate = (version: string) => invoke<void>("dismiss_update", { version });
 /** Downloads and installs the version found; Dive Lens then starts again. */
 export const installUpdate = () => invoke<void>("install_update");
+/** Goes back from a beta to the stable version `back` shows; Dive Lens then starts again. */
+export const goBack = () => invoke<void>("go_back");
 export const onUpdateStatus = (handler: (s: UpdateStatus) => void): Promise<UnlistenFn> =>
   listen<UpdateStatus>("update-status", (e) => handler(e.payload));

@@ -31,6 +31,10 @@ plist = "1.10.3"
 # signature; installing is ours (the whole plug-in folder is replaced).
 tauri-plugin-updater = { version = "2", default-features = false, features = ["rustls-tls", "system-proxy"] }
 semver = "1"
+# The list of published releases (to choose which update to offer); same
+# options as the updater's own, so a single reqwest is compiled.
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider", "system-proxy", "json"] }
+rustls = { version = "0.23", default-features = false, features = ["ring"] }
 
 [dev-dependencies]
 # Runs the plugin's pure-Lua modules under Lua 5.1, the version Lightroom embeds.
