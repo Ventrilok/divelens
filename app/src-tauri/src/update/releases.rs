@@ -2,9 +2,6 @@
 //! offered only when the diver ticked the box, and a beta can always go back
 //! to the latest stable version.
 
-// Nothing calls this module until the update check uses it (next task).
-#![expect(dead_code, reason = "used by the update check, next task")]
-
 use serde::Deserialize;
 
 /// A release as GitHub's list gives it; other fields are ignored.

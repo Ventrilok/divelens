@@ -25,7 +25,7 @@ use crate::dive_log::{
 use crate::files::config_dir;
 use crate::lightroom::commands::send_log_level;
 use crate::lightroom::events::Lightroom;
-use crate::update::check_update;
+use crate::update::{self, Check};
 
 /// Where the app writes its log (`None`: no home folder).
 pub(crate) struct LogFile(pub(crate) Option<PathBuf>);
@@ -188,9 +188,18 @@ pub(crate) fn change_settings(
             send_log_level(app, after.log_level);
         }
         let _ = app.emit("settings-changed", after.clone());
-        if after.check_updates && !before.check_updates {
+        // The beta box changes what is offered: look again at once. Its check
+        // also covers turning automatic checks on (fewer conditions).
+        let check = if after.beta_updates != before.beta_updates {
+            Some(Check::Quiet)
+        } else if after.check_updates && !before.check_updates {
+            Some(Check::Launch)
+        } else {
+            None
+        };
+        if let Some(kind) = check {
             let app = app.clone();
-            tauri::async_runtime::spawn(async move { check_update(app, true).await });
+            tauri::async_runtime::spawn(async move { update::check(app, kind).await });
         }
     }
     Ok(after)

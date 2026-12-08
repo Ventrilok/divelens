@@ -108,7 +108,9 @@ pub fn run() {
                 found: Mutex::new(None),
             });
             let handle = app.handle().clone();
-            tauri::async_runtime::spawn(async move { update::check_update(handle, true).await });
+            tauri::async_runtime::spawn(async move {
+                update::check(handle, update::Check::Launch).await
+            });
             // Writes are told to the UI from a thread of their own, in order:
             // never from under the lock that settings changes wait on.
             let (writing, told) = mpsc::channel::<bool>();
