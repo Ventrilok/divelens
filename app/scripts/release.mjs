@@ -26,7 +26,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { isCorrectionBranch, releaseProblem } from "./release-rules.mjs";
+import { branchProblem, isCorrectionBranch, releaseProblem } from "./release-rules.mjs";
 
 const app = join(dirname(fileURLToPath(import.meta.url)), "..");
 const root = join(app, "..");
@@ -65,15 +65,10 @@ if (run("gh", ["auth", "status"], { allowFailure: true }) === null) {
   fail("the GitHub CLI is not signed in: run `gh auth login` first");
 }
 
-// The branch, and what it accepts: on a correction branch, the latest
-// published stable version (GitHub's "Latest", never a pre-release).
+// The branch: main or a correction branch, checked before touching anything.
 const base = run("git", ["rev-parse", "--abbrev-ref", "HEAD"]);
-const from = currentVersion();
-const latestStable = isCorrectionBranch(base)
-  ? run("gh", ["release", "view", "--json", "tagName", "--jq", ".tagName"]).replace(/^v/, "")
-  : null;
-const problem = releaseProblem({ branch: base, request, from, latestStable });
-if (problem) fail(problem);
+const wrongBranch = branchProblem(base);
+if (wrongBranch) fail(wrongBranch);
 
 // The clone: nothing uncommitted, same commit as GitHub's branch.
 if (run("git", ["status", "--porcelain", "--untracked-files=no"]) !== "") {
@@ -83,6 +78,15 @@ run("git", ["fetch", "--quiet", "origin", base, "--tags"]);
 if (run("git", ["rev-parse", "HEAD"]) !== run("git", ["rev-parse", `origin/${base}`])) {
   fail(`${base} is not the same as GitHub's: run \`git pull\` (and push nothing to ${base} directly)`);
 }
+
+// What the branch accepts: on a correction branch, the latest published
+// stable version (GitHub's "Latest", never a pre-release).
+const from = currentVersion();
+const latestStable = isCorrectionBranch(base)
+  ? run("gh", ["release", "view", "--json", "tagName", "--jq", ".tagName"]).replace(/^v/, "")
+  : null;
+const problem = releaseProblem({ branch: base, request, from, latestStable });
+if (problem) fail(problem);
 
 // Writes the version in package.json, package-lock.json, the plug-in's
 // Info.lua, Cargo.toml and Cargo.lock.

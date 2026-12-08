@@ -13,15 +13,22 @@ export function isCorrectionBranch(branch) {
   return branch.startsWith("release/");
 }
 
+/** Why the command does not run on `branch` at all, or null when it does. */
+export function branchProblem(branch) {
+  if (branch !== "main" && !isCorrectionBranch(branch)) {
+    return "switch to main, or to a correction branch release/<major>.<minor>";
+  }
+  return null;
+}
+
 /**
  * Why the command refuses `request` on `branch`, or null when it accepts it.
  * `from` is the current version; `latestStable` the latest published stable
  * version, without its "v" (needed on a correction branch only).
  */
 export function releaseProblem({ branch, request, from, latestStable }) {
-  if (branch !== "main" && !isCorrectionBranch(branch)) {
-    return "switch to main, or to a correction branch release/<major>.<minor>";
-  }
+  const wrongBranch = branchProblem(branch);
+  if (wrongBranch) return wrongBranch;
   if (isCorrectionBranch(branch)) {
     if (request !== "patch") {
       return "on a correction branch, only a patch: npm run release -- patch";

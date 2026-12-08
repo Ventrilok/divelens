@@ -4,7 +4,7 @@
 // Part of Dive Lens, GPL-3.0-or-later.
 
 import { describe, expect, it } from "vitest";
-import { isCorrectionBranch, releaseProblem } from "./release-rules.mjs";
+import { branchProblem, isCorrectionBranch, releaseProblem } from "./release-rules.mjs";
 
 const ok = (o) => expect(releaseProblem(o)).toBeNull();
 const refused = (o, part) => expect(releaseProblem(o)).toContain(part);
@@ -46,5 +46,13 @@ describe("isCorrectionBranch", () => {
     expect(isCorrectionBranch("release/2.3")).toBe(true);
     expect(isCorrectionBranch("main")).toBe(false);
     expect(isCorrectionBranch("build/release-2.3.1")).toBe(false);
+  });
+});
+
+describe("branchProblem", () => {
+  it("refuses only branches the command does not run on", () => {
+    expect(branchProblem("main")).toBeNull();
+    expect(branchProblem("release/2.3")).toBeNull();
+    expect(branchProblem("feat/x")).toContain("switch to main");
   });
 });
