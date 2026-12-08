@@ -21,6 +21,7 @@
 //! would load it as a second Dive Lens.
 
 mod install;
+mod releases;
 
 use std::path::Path;
 use std::sync::Mutex;
