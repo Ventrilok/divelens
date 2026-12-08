@@ -76,6 +76,17 @@ fn reads_the_list(current: &semver::Version, beta: bool) -> bool {
     beta || !current.pre.is_empty()
 }
 
+/// How many times a check looks at most while the beta box keeps changing.
+const ROUNDS: u32 = 3;
+
+/// Whether a check looks again after `rounds` looks, the last one made with
+/// the beta box `used`, and the box `now` once it ended: what was found with
+/// a box changed since is not kept, unless it kept changing for `ROUNDS`
+/// looks.
+fn looks_again(used: bool, now: bool, rounds: u32) -> bool {
+    used != now && rounds < ROUNDS
+}
+
 /// What a check takes from the list of releases: the version offered, and
 /// the way back of the version this copy will be once that one is installed
 /// (the app then starts again without checking, and the way back must show
@@ -259,16 +270,17 @@ pub(crate) fn update_status(app: AppHandle) -> Status {
     update_status_of(&app)
 }
 
-/// Looks on GitHub for the update offered to this copy, and the way back
-/// when it is a beta. A stable copy without the beta box asks for the latest
-/// stable version (`latest.json`, or the address in `DIVELENS_UPDATE_URL`),
-/// as offered to this system; otherwise the list of published releases
-/// decides, and the version chosen is read at its own `latest.json`.
+/// Looks on GitHub for the update offered to this copy with the beta box
+/// `beta`, and the way back when it is a beta. A stable copy without the box
+/// asks for the latest stable version (`latest.json`, or the address in
+/// `DIVELENS_UPDATE_URL`), as offered to this system; otherwise the list of
+/// published releases decides, and the version chosen is read at its own
+/// `latest.json`.
 async fn find_update(
     app: &AppHandle,
+    beta: bool,
 ) -> Result<(Option<tauri_plugin_updater::Update>, Option<String>), tauri_plugin_updater::Error> {
     let current = &app.package_info().version;
-    let beta = Settings::load(&config_dir(app)).beta_updates;
     if !reads_the_list(current, beta) {
         let mut builder = app
             .updater_builder()
@@ -362,7 +374,19 @@ pub(crate) async fn check(app: AppHandle, kind: Check) {
         *phase = Phase::Checking;
     }
     let _ = app.emit("update-status", update_status_of(&app));
-    match find_update(&app).await {
+    // The check a change of the beta box starts returns at once while this
+    // one runs: this one looks again when the box changed meanwhile.
+    let mut rounds = 0;
+    let result = loop {
+        let beta = Settings::load(&dir).beta_updates;
+        let result = find_update(&app, beta).await;
+        rounds += 1;
+        if !looks_again(beta, Settings::load(&dir).beta_updates, rounds) {
+            break result;
+        }
+        log::info!("update: the beta box changed during the check, looking again");
+    };
+    match result {
         Ok((found, back)) => {
             let mut state = State::load(&dir);
             state.last_check = Some(now());
@@ -715,6 +739,21 @@ mod tests {
         assert!(!Check::Quiet.runs(false, true, true));
         // "Check now": always.
         assert!(Check::Asked.runs(false, false, false));
+    }
+
+    #[test]
+    fn looks_again_when_the_box_changed_during_the_check() {
+        // Unticked while the list was read: the beta found is not offered.
+        assert!(looks_again(true, false, 1));
+        // Ticked while only stable versions were looked for: betas are.
+        assert!(looks_again(false, true, 1));
+        // Unchanged: what was found is kept.
+        assert!(!looks_again(true, true, 1));
+        assert!(!looks_again(false, false, 1));
+        // A box that keeps changing: a few looks, then the last one is kept.
+        assert!(looks_again(true, false, ROUNDS - 1));
+        assert!(!looks_again(true, false, ROUNDS));
+        assert!(!looks_again(false, true, ROUNDS));
     }
 
     #[test]
