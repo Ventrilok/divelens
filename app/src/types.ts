@@ -449,6 +449,8 @@ export interface UpdateStatus {
   dismissed: string | null;
   /** Notes of the version found. */
   notesUrl: string | null;
+  /** The stable version to go back to, on a beta copy. */
+  back: string | null;
   /** Where to download Dive Lens by hand. */
   releasesUrl: string;
 }

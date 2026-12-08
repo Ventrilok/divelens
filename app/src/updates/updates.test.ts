@@ -10,6 +10,7 @@ const status = (phase: UpdatePhase, more: Partial<UpdateStatus> = {}): UpdateSta
   lastCheck: null,
   dismissed: null,
   notesUrl: null,
+  back: null,
   releasesUrl: "https://github.com/Ventrilok/divelens/releases",
   ...more,
 });
@@ -70,5 +71,29 @@ describe("one thing at a time", () => {
   });
   it("explains each failure", () => {
     expect(u.failureText("signature")).toBe("Le fichier téléchargé n'est pas signé par Dive Lens : il n'a pas été installé.");
+  });
+});
+
+describe("the way back to the stable version", () => {
+  it("gives the stable version, or null", () => {
+    expect(u.backVersion(null)).toBeNull();
+    expect(u.backVersion(status({ state: "idle" }))).toBeNull();
+    expect(u.backVersion(status({ state: "idle" }, { back: "2.2.0" }))).toBe("2.2.0");
+  });
+  it("tells the way back's download, install or failure", () => {
+    const back = { back: "2.2.0" };
+    expect(u.isGoingBack(status({ state: "downloading", version: "2.2.0", percent: 10 }, back))).toBe(true);
+    expect(u.isGoingBack(status({ state: "installing", version: "2.2.0" }, back))).toBe(true);
+    expect(u.isGoingBack(status({ state: "failed", version: "2.2.0", reason: "network" }, back))).toBe(true);
+  });
+  it("is not going back for a beta update, or without a way back", () => {
+    const back = { back: "2.2.0" };
+    expect(u.isGoingBack(null)).toBe(false);
+    expect(u.isGoingBack(status({ state: "available", version: "2.3.0-beta.2" }, back))).toBe(false);
+    expect(u.isGoingBack(status({ state: "downloading", version: "2.3.0-beta.2", percent: 10 }, back))).toBe(false);
+    expect(u.isGoingBack(status({ state: "downloading", version: "2.2.0", percent: 10 }))).toBe(false);
+  });
+  it("announces a newer beta even with a way back", () => {
+    expect(u.noticeVersion(status({ state: "available", version: "2.3.0-beta.2" }, { back: "2.2.0" }))).toBe("2.3.0-beta.2");
   });
 });
