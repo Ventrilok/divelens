@@ -1186,7 +1186,7 @@ This test writes nothing.
 
 This test writes nothing to the catalog. Needs a stable copy installed and a published beta newer than it.
 
-**Before:** a stable copy installed (for example 2.2.0), **Get beta versions** unticked. [Clean start](#clean-start).
+**Before:** a stable version that has **Get beta versions**, installed, with the box unticked. [Clean start](#clean-start).
 
 **Steps**
 
