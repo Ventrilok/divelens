@@ -19,6 +19,7 @@ Réussite :
 - La case est visible par tous, dans Réglages › Mises à jour.
 - Approche A : l'application lit la liste des versions publiées sur GitHub (ci-dessous).
 - Un retour fiable à la version stable est exigé.
+- Une correction urgente de la version stable peut sortir pendant une bêta, par une branche de correction partie de la dernière version stable publiée (partie 2 ci-dessous).
 
 Les textes, l'emplacement exact, le comportement de la case au retour et les règles de publication sont **[Proposé]** dans la spécification : choix du constructeur, à confirmer par le propriétaire.
 
@@ -28,7 +29,7 @@ Les textes, l'emplacement exact, le comportement de la case au retour et les rè
 - Pas de fichier ni d'adresse « dernière bêta » à tenir à jour, pas de nouvelle étape dans la publication.
 - Pas de copie des réglages avant une bêta : la règle de format suffit (plus bas).
 - Le retour ne défait rien dans le catalogue Lightroom. Pas de retour d'une version stable vers une stable plus ancienne, pas de choix de la version de retour : toujours la dernière stable publiée.
-- Pas de branche de maintenance pour corriger la version stable pendant une bêta.
+- Pas de branche bêta permanente : nouveautés, bêtas et versions finales partent de `main`, comme aujourd'hui. Une branche de correction n'existe que le temps d'une urgence.
 - Rien ne change dans la partie Lightroom : `PROTOCOL`, `schemaVersion`, champs et collections inchangés.
 
 ## Approches
@@ -36,6 +37,12 @@ Les textes, l'emplacement exact, le comportement de la case au retour et les rè
 1. **A — Lire la liste des versions publiées sur GitHub (retenue par le propriétaire).** L'interface publique de GitHub donne les versions publiées (jamais les brouillons) ; l'application prend la plus récente, bêta comprise, puis lit son `latest.json`. Rien de plus à publier : publier le brouillon d'une bêta la propose. Contrainte : 60 lectures par heure et par connexion sans compte, très au-delà d'une vérification par jour.
 2. **B — Une adresse fixe « dernière bêta »**, mise à jour par un automatisme à la publication (un brouillon ne doit jamais être proposé). Écartée : une pièce de plus, et une fausse « version » sur la page GitHub.
 3. **C — Héberger la liste des bêtas sur querton.com.** Écartée d'emblée : la spécification place les mises à jour sur GitHub Releases, et ce serait une étape manuelle à chaque bêta.
+
+Corriger la version stable pendant une bêta (`main` contient déjà la bêta et les nouveautés depuis la dernière version publiée) :
+
+1. **Branche de correction à la demande (retenue par le propriétaire).** Partie de l'étiquette de la dernière version stable, seulement en cas d'urgence ; la publication accepte de partir de cette branche. Coût : adapter la publication une fois. Le cas s'est déjà présenté (2.1.1, heure MacDive).
+2. **Rien de plus** : la correction attend la bêta suivante ou la version finale. Écartée : les utilisateurs stables attendraient la correction, ou recevraient des nouveautés pas testées.
+3. **Branche bêta permanente**, `main` toujours égale à la dernière version publiée. Écartée : chaque nouveauté vise une autre branche, chaque bêta se publie d'ailleurs, chaque correction est fusionnée deux fois avec un conflit de numéro de version.
 
 ## Ce qui existe déjà
 
@@ -45,7 +52,7 @@ Les textes, l'emplacement exact, le comportement de la case au retour et les rè
 - Réglages : chaque champ se lit à part (`lenient`), un champ inconnu est ignoré ; mais un fichier entier illisible donne les réglages par défaut (`read_json`), et la version stable le réécrit à la première modification. D'où la règle de format.
 - À son premier enregistrement, la version stable réécrit les fichiers (réglages, décalages, `update.json`) avec ses seuls champs : un réglage apporté par la bêta est perdu. Exemple réel : le choix du plongeur (#83, après la 2.2.0) disparaît au retour vers la 2.2.0 et sera redemandé à la version suivante. Accepté (choix du constructeur, le plus simple) ; le texte du retour et le guide le disent. Garder les champs inconnus dans une version stable ne protégerait que les retours vers des versions stables futures.
 
-## Construction
+## Partie 1 — Case bêta et retour
 
 ### Réglage
 
@@ -99,9 +106,20 @@ Bandeau et ligne « Version … disponible » : inchangés, la version s'affiche
 - Réglages : un fichier sans le champ se lit case décochée ; un fichier écrit avec le champ se lit par la version 4 actuelle.
 - Écran : les états de la section (case, ligne de retour présente ou non, copie non modifiable).
 
+## Partie 2 — Branche de correction
+
+Pour le propriétaire : en cas d'urgence, il crée la branche de correction, y fait fusionner la correction, lance `npm run release -- patch` sur elle et publie le brouillon, comme pour `main`. Rien ne change pour les plongeurs.
+
+- Branche `release/<majeur>.<mineur>` (ex. `release/2.2`), créée depuis l'étiquette de la dernière version stable publiée (`v2.2.0`). Nom : choix du constructeur. Elle reçoit la même protection que `main` (vérifications obligatoires), sans quoi la fusion automatique de la pull request de version n'attendrait pas les vérifications. Les vérifications tournent déjà sur toute pull request, quelle que soit sa branche de destination.
+- Commande de publication : acceptée sur `main` ou sur une branche `release/*`. Sur une branche `release/*`, seulement `patch`, seulement si la version de la branche est la dernière version stable publiée (sinon la version corrective ne serait pas la plus récente) ; la pull request de version vise la branche elle-même. Le reste est inchangé.
+- Fabrication sur GitHub : déclenchée aussi par un changement de version sur `release/**`, traité comme sur `main` (brouillon visant le commit de la branche, refus d'une version déjà publiée). La version corrective devient « Latest » à sa publication, ce qui est juste : c'est la plus récente stable.
+- Report dans `main` : une pull request ordinaire reprend la même correction.
+- Documentation : en-têtes de la commande et de la fabrication, et `CLAUDE.md` (sections Versions et Git & GitHub : branches `release/*`, la procédure). Le fichier est celui du propriétaire : à confirmer.
+- Essai : la pull request qui change la fabrication en fait une fabrication d'essai, sans rien publier ; la commande se relit et se teste à blanc. La première vraie utilisation reste la première urgence.
+
 ## Ordre
 
-Une seule pull request : spécification, conception, plan, code, textes et guide. La case n'existe que dans les versions qui la contiennent : la première bêta arrive après la version stable qui l'apporte, ou s'installe à la main depuis GitHub. Avant la première bêta, l'essai des installateurs vers une version plus ancienne (section 9).
+Deux pull requests indépendantes : partie 1 (case bêta et retour, avec la spécification, la conception, le plan, le code, les textes et le guide), puis partie 2 (branche de correction). Ordre proposé : partie 1 d'abord. La case n'existe que dans les versions qui la contiennent : la première bêta arrive après la version stable qui l'apporte, ou s'installe à la main depuis GitHub. Avant la première bêta, l'essai des installateurs vers une version plus ancienne (section 9).
 
 ## Laissé au constructeur
 
