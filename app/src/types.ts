@@ -382,6 +382,8 @@ export interface Settings {
   legacyImported: boolean;
   /** Look for a new version at launch, at most once a day (spec F13). */
   checkUpdates: boolean;
+  /** Offer beta versions too (spec F13). */
+  betaUpdates: boolean;
 }
 
 /** A settings file's dive log on this computer (spec F11). */

@@ -288,6 +288,9 @@ pub struct Settings {
     /// Look for a new version at launch, at most once a day (spec F13).
     #[serde(deserialize_with = "lenient")]
     pub check_updates: bool,
+    /// Offer beta versions too (spec F13).
+    #[serde(deserialize_with = "lenient")]
+    pub beta_updates: bool,
 }
 
 impl Default for Settings {
@@ -302,6 +305,7 @@ impl Default for Settings {
             dive_sort: None,
             legacy_imported: false,
             check_updates: true,
+            beta_updates: false,
         }
     }
 }
@@ -714,6 +718,32 @@ mod tests {
         s.patch(&serde_json::json!({"source": {"kind": "subsurface",
             "locations": {}, "divers": {"macDive": " Ada "}}}));
         assert_eq!(s.source.diver(&macdive::APP), Some("Ada"));
+    }
+
+    #[test]
+    fn beta_updates_are_off_by_default() {
+        assert!(!Settings::default().beta_updates);
+        let s: Settings = serde_json::from_str(r#"{"version":4,"checkUpdates":false}"#).unwrap();
+        assert!(!s.beta_updates);
+    }
+
+    #[test]
+    fn reads_the_beta_box() {
+        let s: Settings =
+            serde_json::from_str(r#"{"version":4,"betaUpdates":true,"language":"fr"}"#).unwrap();
+        assert!(s.beta_updates);
+        // A value of the wrong type: default, the rest of the file is read.
+        let s: Settings =
+            serde_json::from_str(r#"{"version":4,"betaUpdates":"yes","language":"fr"}"#).unwrap();
+        assert!(!s.beta_updates);
+        assert_eq!(s.language, Language::Fr);
+        // Exported and imported again.
+        let on = Settings {
+            beta_updates: true,
+            ..Settings::default()
+        };
+        assert!(on.to_export().contains("\"betaUpdates\": true"));
+        assert!(Settings::from_export(&on.to_export()).unwrap().beta_updates);
     }
 
     #[test]
