@@ -318,8 +318,9 @@ async fn fetch_version(
         .await
 }
 
-/// Which check: at launch (setting on, installed copy, a day old), right after
-/// the beta box changed (installed copy, failure shows nothing), or "Check now".
+/// Which check: the automatic one, at launch or when automatic checks are
+/// turned on (setting on, installed copy, a day old), right after the beta
+/// box changed (installed copy, failure shows nothing), or "Check now".
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum Check {
     Launch,
@@ -339,7 +340,7 @@ impl Check {
     }
 }
 
-/// Looks for a new version: "Check now", or the check made at launch
+/// Looks for a new version: "Check now", or the automatic check
 /// (`automatic`).
 #[tauri::command]
 pub(crate) async fn check_update(app: AppHandle, automatic: bool) {
@@ -447,7 +448,7 @@ pub(crate) async fn install_update(app: AppHandle) {
 }
 
 /// Goes back from a beta to the stable version shown as its way back: reads
-/// that version's `latest.json` again, then installs it as an update, and
+/// that version's `latest.json`, then installs it as an update, and
 /// unticks the beta box once its download is verified.
 #[tauri::command]
 pub(crate) async fn go_back(app: AppHandle) {
@@ -553,8 +554,8 @@ async fn install_found(app: AppHandle, going_back: bool) {
         },
     );
     if going_back {
-        // A write may have started during the download: refused here, the
-        // box stays ticked.
+        // A write may have started during the download: almost always
+        // refused here, the box stays ticked.
         if app.state::<Writes>().in_progress() {
             return fail(Failure::Writing, "Lightroom is being written to".into());
         }
@@ -728,7 +729,7 @@ mod tests {
 
     #[test]
     fn each_check_runs_when_it_should() {
-        // At launch: installed copy, automatic checks on, a day old.
+        // Automatic: installed copy, automatic checks on, a day old.
         assert!(Check::Launch.runs(true, true, true));
         assert!(!Check::Launch.runs(false, true, true));
         assert!(!Check::Launch.runs(true, false, true));
