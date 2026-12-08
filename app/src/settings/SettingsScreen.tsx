@@ -715,6 +715,18 @@ export function SettingsScreen({
               <option value="de">{t("lang.de")}</option>
             </select>
           </Row>
+          <Row title={t("settings.appearance")} hint={t("settings.appearanceHint")}>
+            <Segmented
+              label={t("settings.appearance")}
+              value={settings.appearance}
+              options={[
+                { value: "system", label: t("settings.appearanceSystem") },
+                { value: "light", label: t("settings.appearanceLight") },
+                { value: "dark", label: t("settings.appearanceDark") },
+              ]}
+              onChange={(appearance) => onChange({ appearance })}
+            />
+          </Row>
           <Row title={t("settings.depth")} hint={t("settings.unitsHint")}>
             <Segmented
               label={t("settings.depth")}

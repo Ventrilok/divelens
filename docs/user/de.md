@@ -389,6 +389,7 @@ Jede Änderung wird sofort gespeichert.
 
 **Anzeige**
 - **Sprache**: standardmäßig die des Systems. Die Menüs und Felder in Lightroom folgen der Sprache von Lightroom.
+- **Erscheinungsbild**: Automatisch folgt dem hellen oder dunklen Modus des Systems; Hell und Dunkel legen ihn fest.
 - **Tiefe** und **Temperatur**: **Wie MacDive** / **Wie Subsurface** (die in dieser Anwendung gewählten Einheiten) oder fest auf Meter / Fuß und °C / °F. Sie gelten in der App und für die auf die Fotos geschriebenen Werte. Die GPS-Höhe ist immer in Metern (Abschnitt 6).
 
 **Sammlungen**
@@ -404,7 +405,7 @@ Jede Änderung wird sofort gespeichert.
 
 **Sicherung der Einstellungen**
 - **Exportieren oder importieren**: um Ihre Einstellungen auf einem anderen Computer oder nach einer Neuinstallation wiederzubekommen.
-- **Exportieren…** speichert sie in einer Datei, „Dive Lens Einstellungen.json“ genannt, sofern Sie keinen anderen Namen wählen. Die Datei enthält: die Tauchanwendung, den Speicherort des Logbuchs und den Namen des gewählten Tauchers jeder Anwendung, Sprache, Einheiten, den Ablageort der Sammlungen, die automatische Suche nach Updates, die Protokollstufe und die Reihenfolge der Tauchgangsliste. Die für jede Kamera gemerkten Zeitversätze sind nicht darin: Sie bleiben auf diesem Computer.
+- **Exportieren…** speichert sie in einer Datei, „Dive Lens Einstellungen.json“ genannt, sofern Sie keinen anderen Namen wählen. Die Datei enthält: die Tauchanwendung, den Speicherort des Logbuchs und den Namen des gewählten Tauchers jeder Anwendung, Sprache, Erscheinungsbild, Einheiten, den Ablageort der Sammlungen, die automatische Suche nach Updates, die Protokollstufe und die Reihenfolge der Tauchgangsliste. Die für jede Kamera gemerkten Zeitversätze sind nicht darin: Sie bleiben auf diesem Computer.
 - **Importieren…** fragt, bevor etwas geändert wird: **Ersetzen** setzt die Einstellungen der Datei an die Stelle aller Einstellungen dieses Bildschirms, **Abbrechen** lässt sie, wie sie sind.
 - Ist das Logbuch der Datei nicht auf diesem Computer, meldet Dive Lens es und behält seinen Speicherort, bis Sie den richtigen wählen (**Wählen…**, oder **Datei wählen…** / **Ordner wählen…** für Subsurface). Ist der in **Ablegen in** gewählte Sammlungssatz nicht in diesem Katalog, meldet Schritt 4 es, solange **Sammlungen erstellen** angekreuzt ist: Wählen Sie in den Einstellungen einen anderen Ort.
 - Eine Datei von einem Mac, der MacDive verwendet, unter Windows importiert: Dive Lens verwendet Subsurface, die dort verfügbare Anwendung, und behält den MacDive-Speicherort: Diese Einstellungen, erneut exportiert und auf einem Mac importiert, verwenden dort weiterhin MacDive.
