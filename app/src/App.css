@@ -55,6 +55,8 @@
   --thumb-b: #22303a;
   --thumb-more: #26282c;
   --switch-knob: #d4d7db;
+  /* A switch that is off: its track. */
+  --switch-off: #3a3d43;
   /* Dive profile: the water above the line, from the surface to the bottom. */
   --water-top: rgba(105, 183, 191, 0.16);
   --water-bottom: rgba(105, 183, 191, 0.16);
@@ -107,11 +109,11 @@
   --accent-text: #135f69;
   --accent-strong: #1d7480;
   --link-hover: #135f69;
-  --accent-focus: #d6ecef;
+  --accent-focus: #ddeff2;
   --choice-on: #eef7f8;
   --warn: #f1752a;
   --warn-strong: #b4501a;
-  --warn-text: #b4501a;
+  --warn-text: #a5461a;
   --warn-line: #f3b48c;
   --warn-soft: #fdebe0;
   --warn-badge: #fde4d4;
@@ -125,6 +127,7 @@
   --thumb-b: #a9c3cc;
   --thumb-more: #e9eff1;
   --switch-knob: #ffffff;
+  --switch-off: #7d8f9c;
   --water-top: rgba(98, 172, 182, 0.28);
   --water-bottom: rgba(48, 88, 132, 0.62);
   --profile-line: #305884;
@@ -520,7 +523,7 @@ button.flow-link:focus-visible { outline: 2px solid var(--accent-strong); outlin
 .seg label:focus-within { outline: 2px solid var(--accent-strong); outline-offset: 1px; }
 .seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .seg .on { background: var(--seg-on); color: var(--text); }
-.sw { appearance: none; -webkit-appearance: none; width: 44px !important; height: 26px !important; border-radius: 13px; background: var(--line-strong); position: relative; cursor: pointer; margin: 0; flex: none; }
+.sw { appearance: none; -webkit-appearance: none; width: 44px !important; height: 26px !important; border-radius: 13px; background: var(--switch-off); position: relative; cursor: pointer; margin: 0; flex: none; }
 .sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--switch-knob); transition: left 0.12s; }
 .sw:checked { background: var(--accent); }
 .sw:checked::after { left: 21px; background: var(--accent-ink); }
