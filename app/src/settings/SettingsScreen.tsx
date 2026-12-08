@@ -45,6 +45,7 @@ import type {
   RememberedOffset,
   Settings,
   SourceInfo,
+  UpdatePhase,
   UpdateStatus,
 } from "../types";
 
@@ -496,6 +497,26 @@ function BackupSection({
   );
 }
 
+/** The download or installation of `version` under way, with its progress. */
+function UpdateProgress({
+  phase,
+  version,
+}: {
+  phase: Extract<UpdatePhase, { state: "downloading" | "installing" }>;
+  version: string;
+}) {
+  const text = phase.state === "downloading" ? t("update.downloading", { version }) : t("update.installing", { version });
+  const percent = phase.state === "downloading" ? (phase.percent ?? 0) : 100;
+  return (
+    <div className="set-explain" role="status">
+      <span>{text}</span>
+      <div className="bar" aria-hidden="true">
+        <div className="bar-fill" style={{ width: `${percent}%` }} />
+      </div>
+    </div>
+  );
+}
+
 function UpdatesSection({
   settings,
   update,
@@ -524,24 +545,11 @@ function UpdatesSection({
   const goingBack = isGoingBack(update);
   const byHand = update !== null && (!update.installable || (phase.state === "failed" && phase.reason === "notInstallable"));
 
-  // The way back's progress or failure shows on its own row, not on the version's.
   let explain: React.ReactNode = null;
   if (goingBack) {
-    explain = null;
+    // The way back's progress or failure shows on its own row, not on the version's.
   } else if (phase.state === "downloading" || phase.state === "installing") {
-    const text =
-      phase.state === "downloading"
-        ? t("update.downloading", { version: phase.version })
-        : t("update.installing", { version: phase.version });
-    const percent = phase.state === "downloading" ? phase.percent : 100;
-    explain = (
-      <div className="set-explain" role="status">
-        <span>{text}</span>
-        <div className="bar" aria-hidden="true">
-          <div className="bar-fill" style={{ width: `${percent ?? 0}%` }} />
-        </div>
-      </div>
-    );
+    explain = <UpdateProgress phase={phase} version={phase.version} />;
   } else if (found || phase.state === "failed") {
     const version = found ?? (phase.state === "failed" ? phase.version : null);
     explain = (
@@ -575,16 +583,7 @@ function UpdatesSection({
 
   let backExplain: React.ReactNode = null;
   if (back !== null && goingBack && (phase.state === "downloading" || phase.state === "installing")) {
-    const text =
-      phase.state === "downloading" ? t("update.downloading", { version: back }) : t("update.installing", { version: back });
-    backExplain = (
-      <div className="set-explain" role="status">
-        <span>{text}</span>
-        <div className="bar" aria-hidden="true">
-          <div className="bar-fill" style={{ width: `${phase.state === "downloading" ? (phase.percent ?? 0) : 100}%` }} />
-        </div>
-      </div>
-    );
+    backExplain = <UpdateProgress phase={phase} version={back} />;
   } else if (back !== null && goingBack && phase.state === "failed" && phase.reason !== "notInstallable") {
     backExplain = (
       <div className="set-explain" role="alert">
@@ -592,7 +591,6 @@ function UpdatesSection({
       </div>
     );
   }
-  const backByHand = update !== null && (!update.installable || (phase.state === "failed" && phase.reason === "notInstallable"));
 
   return (
     <section className="card" aria-labelledby="s-upd">
@@ -631,7 +629,7 @@ function UpdatesSection({
       </Row>
       {back !== null && (
         <Row title={t("update.back")} hint={t("update.backHint", { version: back })} top={backExplain !== null}>
-          {backByHand ? (
+          {byHand ? (
             <button type="button" className="btn btn-s" onClick={() => openUrl(`${releases ?? SOURCE_CODE}/tag/v${back}`)}>
               {t("update.download")}
             </button>
