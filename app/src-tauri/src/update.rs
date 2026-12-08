@@ -40,7 +40,7 @@ use tauri_plugin_updater::UpdaterExt;
 
 use crate::dive_log::Writes;
 use crate::files::config_dir;
-use crate::settings::Settings;
+use crate::settings::{Settings, change_settings};
 
 pub(crate) use install::{AFTER_UPDATE, Copy, clean_up};
 
@@ -90,10 +90,11 @@ fn from_the_list(
     (offered, back)
 }
 
-/// The way back shown: only on a beta, only to an older version.
-pub fn shown_back(current: &semver::Version, back: Option<&str>) -> Option<String> {
+/// The way back shown, and the version "Go back" installs: only on a beta,
+/// only to an older version.
+pub fn shown_back(current: &semver::Version, back: Option<&str>) -> Option<semver::Version> {
     let back = semver::Version::parse(back?).ok()?;
-    (!current.pre.is_empty() && back < *current).then(|| back.to_string())
+    (!current.pre.is_empty() && back < *current).then_some(back)
 }
 
 /// Where the notes of a version are.
@@ -243,7 +244,7 @@ fn update_status_of(app: &AppHandle) -> Status {
             .as_ref()
             .map(|u| notes_url(&u.version)),
         releases_url: RELEASES_URL,
-        back: shown_back(&app.package_info().version, state.back.as_deref()),
+        back: shown_back(&app.package_info().version, state.back.as_deref()).map(|v| v.to_string()),
     }
 }
 
@@ -418,6 +419,42 @@ pub(crate) fn dismiss_update(app: AppHandle, version: String) {
 /// Lightroom is being written to, and no write starts meanwhile.
 #[tauri::command]
 pub(crate) async fn install_update(app: AppHandle) {
+    install_found(app, false).await;
+}
+
+/// Goes back from a beta to the stable version shown as its way back: reads
+/// that version's `latest.json` again, then installs it as an update, and
+/// unticks the beta box once its download is verified.
+#[tauri::command]
+pub(crate) async fn go_back(app: AppHandle) {
+    let state = State::load(&config_dir(&app));
+    let Some(back) = shown_back(&app.package_info().version, state.back.as_deref()) else {
+        return;
+    };
+    log::info!("update: going back to Dive Lens {back}");
+    let not_found = |reason, detail: String| {
+        log::error!("update: Dive Lens {back} not found: {detail}");
+        set_phase(
+            &app,
+            Phase::Failed {
+                reason,
+                version: Some(back.to_string()),
+            },
+        );
+    };
+    let found = match fetch_version(&app, &back).await {
+        Ok(Some(found)) => found,
+        Ok(None) => return not_found(Failure::Network, "not in its latest.json".into()),
+        Err(e) => return not_found(failure_of(&e), e.to_string()),
+    };
+    *app.state::<Updates>().found.lock().expect("update") = Some(found);
+    install_found(app, true).await;
+}
+
+/// Installs the update in `Updates.found`, as [`install_update`] says.
+/// `going_back`: the beta box is unticked right before the folder is
+/// replaced, so it stays ticked when the installation is refused before.
+async fn install_found(app: AppHandle, going_back: bool) {
     let updates = app.state::<Updates>();
     let found = updates.found.lock().expect("update").clone();
     let Some(found) = found else {
@@ -491,6 +528,19 @@ pub(crate) async fn install_update(app: AppHandle) {
             version: version.clone(),
         },
     );
+    if going_back {
+        // A write may have started during the download: refused here, the
+        // box stays ticked.
+        if app.state::<Writes>().in_progress() {
+            return fail(Failure::Writing, "Lightroom is being written to".into());
+        }
+        // Before the swap, never inside `exclusive` below (this change takes
+        // it too). The check this starts finds the phase `Installing` and
+        // returns at once.
+        if let Err(e) = change_settings(&app, |s| s.beta_updates = false) {
+            log::warn!("update: beta box not unticked: {e:?}");
+        }
+    }
     let handle = app.clone();
     let installed = tauri::async_runtime::spawn_blocking(move || {
         let writes = handle.state::<Writes>();
@@ -634,7 +684,7 @@ mod tests {
     #[test]
     fn shows_the_way_back_only_from_a_beta() {
         let beta = v("2.3.0-beta.1");
-        assert_eq!(shown_back(&beta, Some("2.2.0")), Some("2.2.0".into()));
+        assert_eq!(shown_back(&beta, Some("2.2.0")), Some(v("2.2.0")));
         // Back on a stable version (the final one was installed): no way back.
         assert_eq!(shown_back(&v("2.3.0"), Some("2.2.0")), None);
         // Never forward.

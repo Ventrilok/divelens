@@ -68,7 +68,8 @@ pub fn run() {
             update::update_status,
             update::check_update,
             update::dismiss_update,
-            update::install_update
+            update::install_update,
+            update::go_back
         ])
         .setup(|app| {
             let settings = Settings::load(&config_dir(app.handle()));
