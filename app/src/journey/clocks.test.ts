@@ -167,23 +167,17 @@ describe("the photos outside the dives", () => {
 });
 
 describe("the bottom bar", () => {
-  it("catalog path: the total, and each dive without photo", () => {
-    expect(catalogBar([d1, d2, d3], preview)).toEqual({
-      total: "35 photos in 2 dives · 65 outside the dives",
-      emptyDives: ["Dive 706 Coral Steps: no photo — clock changed?"],
-    });
+  it("catalog path: the total only, even with a dive without photo", () => {
+    expect(catalogBar(preview)).toBe("35 photos in 2 dives · 65 outside the dives");
   });
 
   it("catalog path, in French", () => {
     setLanguage("fr");
-    expect(catalogBar([d1, d2, d3], preview)).toEqual({
-      total: "35 photos dans 2 plongées · 65 hors plongée",
-      emptyDives: ["Plongée 706 Coral Steps : aucune photo — horloge changée ?"],
-    });
+    expect(catalogBar(preview)).toBe("35 photos dans 2 plongées · 65 hors plongée");
   });
 
   it("catalog path: nothing before the counts", () => {
-    expect(catalogBar([d1, d2], null)).toEqual({ total: null, emptyDives: [] });
+    expect(catalogBar(null)).toBeNull();
   });
 
   const lr = { connected: true, selected: 5 };

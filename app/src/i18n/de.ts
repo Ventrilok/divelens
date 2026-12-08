@@ -283,7 +283,6 @@ export const de: Record<Key, string> = {
   "journey.clocks.outsideText": "Fotos aus dem Zeitraum, die in keinen Tauchgang fallen, auch nicht mit der Marge: an Land, auf dem Boot… Sie erhalten nichts.",
   "journey.clocks.cameraCount": "{n} {camera}",
   "journey.clocks.outsideHow": "Um einige trotzdem einem Tauchgang zuzuordnen oder ihnen nur einen Ort zu geben: Wählen Sie sie in Lightroom aus und wählen Sie dann im Schritt Umfang „Die ausgewählten Fotos“.",
-  "journey.clocks.emptyDive": "Tauchgang {dive}: kein Foto — Uhr umgestellt?",
   "journey.clocks.selectionHead_one": "Das Foto ist {dive} zugeordnet, unabhängig von seiner Uhrzeit. Die Uhr dient nur dazu, ihm eine Tiefe zu geben: Es erhält nur dann eine, wenn es während des Tauchgangs aufgenommen wurde.",
   "journey.clocks.selectionHead_other": "Die {n} Fotos sind {dive} zugeordnet, unabhängig von ihrer Uhrzeit. Die Uhr dient nur dazu, ihnen eine Tiefe zu geben: Nur die während des Tauchgangs aufgenommenen erhalten eine.",
   "journey.clocks.inDive": "{n} im Tauchgang · {out} außerhalb",

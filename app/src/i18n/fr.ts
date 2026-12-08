@@ -281,7 +281,6 @@ export const fr: Record<Key, string> = {
   "journey.clocks.outsideText": "Photos de la période qui ne tombent dans aucune plongée, même avec la marge : à terre, sur le bateau… Elles ne reçoivent rien.",
   "journey.clocks.cameraCount": "{n} {camera}",
   "journey.clocks.outsideHow": "Pour en rattacher quand même à une plongée, ou leur poser seulement un lieu : sélectionnez-les dans Lightroom, puis choisissez « Les photos sélectionnées » à l'étape Périmètre.",
-  "journey.clocks.emptyDive": "Plongée {dive} : aucune photo — horloge changée ?",
   "journey.clocks.selectionHead_one": "La photo est rattachée à {dive}, quelle que soit son heure. L'horloge sert seulement à lui donner une profondeur : elle n'en reçoit une que si elle est prise pendant la plongée.",
   "journey.clocks.selectionHead_other": "Les {n} photos sont rattachées à {dive}, quelle que soit leur heure. L'horloge sert seulement à leur donner une profondeur : seules celles prises pendant la plongée en reçoivent une.",
   "journey.clocks.inDive": "{n} dans la plongée · {out} hors",
