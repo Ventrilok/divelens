@@ -5,6 +5,11 @@ import { diveApps, getSettings } from "./api";
 import App from "./App";
 import { setLanguage } from "./i18n";
 import { setApps } from "./sourceText";
+import { setAppearance } from "./ui/theme";
+
+// The system's light or dark mode until the settings are read: no dark flash
+// before a light first screen.
+setAppearance("system");
 
 // Settings and dive applications first: the very first screen is already in
 // the chosen language, with the texts of the application in use. Without
@@ -15,6 +20,7 @@ const apps = diveApps().catch((e: unknown) => {
 });
 Promise.all([getSettings(), apps]).then(([settings, list]) => {
   setLanguage(settings.language);
+  setAppearance(settings.appearance);
   setApps(list);
   ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
     <React.StrictMode>

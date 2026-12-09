@@ -389,6 +389,7 @@ Every change is saved at once.
 
 **Display**
 - **Language**: the system's by default. The menus and fields inside Lightroom follow Lightroom's language.
+- **Appearance**: Automatic follows the system's light or dark mode; Light and Dark override it.
 - **Depth** and **Temperature**: **As MacDive** / **As Subsurface** (the units chosen in that application), or forced to metres / feet and °C / °F. They apply in the app and to the values written on photos. The GPS altitude is always in metres (section 6).
 
 **Collections**
@@ -404,7 +405,7 @@ Every change is saved at once.
 
 **Settings backup**
 - **Export or import**: to get your settings back on another computer, or after reinstalling.
-- **Export…** saves them in a file, named "Dive Lens settings.json" unless you choose another name. The file holds: the dive application, the log location and the chosen diver's name for each one, language, units, where the collections go, the automatic check for updates, the log level and the order of the dive list. The clock offsets remembered for each camera are not in it: they stay on this computer.
+- **Export…** saves them in a file, named "Dive Lens settings.json" unless you choose another name. The file holds: the dive application, the log location and the chosen diver's name for each one, language, appearance, units, where the collections go, the automatic check for updates, the log level and the order of the dive list. The clock offsets remembered for each camera are not in it: they stay on this computer.
 - **Import…** asks before changing anything: **Replace** puts the file's settings in place of every setting on this screen, **Cancel** leaves them as they are.
 - If the file's dive log is not on this computer, Dive Lens says so and keeps its location until you choose the right one (**Choose…**, or **Choose a file…** / **Choose a folder…** for Subsurface). If the collection set chosen in **Place in** is not in this catalog, step 4 says so while **Create collections** is ticked: choose another place in Settings.
 - A file from a Mac that uses MacDive, imported on Windows: Dive Lens uses Subsurface, the application available there, and keeps the MacDive location: these settings, exported again and imported on a Mac, still use MacDive there.

@@ -1,5 +1,7 @@
-// Dive profile: depth over time, surface at the top.
+// Dive profile: depth over time, surface at the top. The water above the
+// line is a gradient from the surface down, its colours from the theme.
 
+import { useId } from "react";
 import { depthUnit, depthValue, formatDepth, formatDuration } from "../ui/format";
 import { t } from "../i18n";
 import type { Sample, Units } from "../types";
@@ -28,15 +30,23 @@ export function ProfileChart({ samples, units }: { samples: Sample[]; units: Uni
   const area = `M0,0 ${points} ${PLOT_W},0Z`;
   const grid = [0, scale / 2, scale];
   const label = t("detail.chart", { depth: formatDepth(maxD, units), duration: formatDuration(maxT) });
+  // One gradient per chart; an id fit for url(#…).
+  const water = `water${useId().replace(/[^\w-]/g, "")}`;
 
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="profile-chart" role="img" aria-label={label}>
+      <defs>
+        <linearGradient id={water} x1="0" y1="0" x2="0" y2={PLOT_H} gradientUnits="userSpaceOnUse">
+          <stop offset="0" style={{ stopColor: "var(--water-top)" }} />
+          <stop offset="1" style={{ stopColor: "var(--water-bottom)" }} />
+        </linearGradient>
+      </defs>
       <g transform={`translate(${LEFT},${TOP})`}>
         <path
           d={grid.map((g) => `M0 ${((g / scale) * PLOT_H).toFixed(1)}H${PLOT_W}`).join("")}
           className="profile-grid"
         />
-        <path d={area} className="profile-area" />
+        <path d={area} className="profile-area" fill={`url(#${water})`} />
         <polyline points={points} className="profile-line" />
       </g>
       {grid.map((g, i) => (
