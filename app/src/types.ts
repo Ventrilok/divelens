@@ -367,6 +367,8 @@ export interface CollectionsResult {
 
 // --- Settings (app/src-tauri/src/settings.rs, settings/file.rs) -------------------------------
 
+export type Appearance = Settings["appearance"];
+
 export type Sort = "recent" | "oldest" | "depth";
 
 export interface Settings {
@@ -375,6 +377,8 @@ export interface Settings {
   source: { kind: SourceKind; locations: Record<SourceKind, string>; divers: Record<SourceKind, string> };
   units: { depth: "source" | "m" | "ft"; temp: "source" | "c" | "f" };
   language: "system" | "en" | "fr" | "de";
+  /** Light or dark interface; "system" follows the system's mode (spec F2). */
+  appearance: "system" | "light" | "dark";
   /** Where "Create collections" (step 4 of the journey) puts the collections. */
   collections: { parent: string[]; group: string };
   logLevel: "normal" | "detailed";

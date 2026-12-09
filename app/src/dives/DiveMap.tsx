@@ -8,12 +8,11 @@ import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { t } from "../i18n";
+import { useTheme } from "../ui/theme";
+import { mapLook } from "./mapLook";
 
-const STYLE = "https://tiles.openfreemap.org/styles/fiord";
 // About 20 km across: the island or the coast around the site.
 const ZOOM = 11;
-// The app's accent cyan: the chosen place.
-const MARKER = "#69b7bf";
 
 setWorkerUrl(workerUrl);
 
@@ -23,12 +22,15 @@ export default function DiveMap({ lat, lon }: { lat: number; lon: number }) {
   const marker = useRef<Marker | null>(null);
   const failed = useRef(false);
   const [offline, setOffline] = useState(false);
+  // Tiles and marker of the theme shown; a change of theme redraws them (below).
+  const theme = useTheme();
+  const look = useRef(mapLook(theme));
 
   useEffect(() => {
     const el = box.current!;
     const m = new MapLibre({
       container: el,
-      style: STYLE,
+      style: look.current.style,
       center: [lon, lat],
       zoom: ZOOM,
       // Credits sit on a line under the map instead (below).
@@ -46,7 +48,7 @@ export default function DiveMap({ lat, lon }: { lat: number; lon: number }) {
     });
     m.touchZoomRotate.disableRotation();
     m.addControl(new NavigationControl({ showCompass: false }), "top-right");
-    marker.current = new Marker({ color: MARKER }).setLngLat([lon, lat]).addTo(m);
+    marker.current = new Marker({ color: look.current.marker }).setLngLat([lon, lat]).addTo(m);
     const fail = (value: boolean) => {
       failed.current = value;
       setOffline(value);
@@ -56,7 +58,7 @@ export default function DiveMap({ lat, lon }: { lat: number; lon: number }) {
       if (!m.isStyleLoaded()) fail(true);
     });
     m.on("load", () => fail(false));
-    const retry = () => failed.current && m.setStyle(STYLE);
+    const retry = () => failed.current && m.setStyle(look.current.style);
     window.addEventListener("online", retry);
     map.current = m;
     return () => {
@@ -72,8 +74,19 @@ export default function DiveMap({ lat, lon }: { lat: number; lon: number }) {
     if (!m) return;
     m.jumpTo({ center: [lon, lat], zoom: ZOOM });
     marker.current?.setLngLat([lon, lat]);
-    if (failed.current) m.setStyle(STYLE);
+    if (failed.current) m.setStyle(look.current.style);
   }, [lat, lon]);
+
+  useEffect(() => {
+    const m = map.current;
+    const next = mapLook(theme);
+    if (!m || next.style === look.current.style) return;
+    look.current = next;
+    m.setStyle(next.style);
+    const place = marker.current?.getLngLat() ?? m.getCenter();
+    marker.current?.remove();
+    marker.current = new Marker({ color: next.marker }).setLngLat(place).addTo(m);
+  }, [theme]);
 
   return (
     <div className="map-block">
