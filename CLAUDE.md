@@ -95,6 +95,7 @@ Also never:
 
 - The version of Dive Lens is set only in `app/package.json`, with `npm run set-version <version>`, which copies it to `plugin/DiveLens.lrdevplugin/Info.lua`, `Cargo.toml` and `Cargo.lock`. Never edit a copy by hand: `app/src-tauri/tests/version.rs` fails when one differs. A version change that reaches `main` triggers the release workflow.
 - `npm run release -- <patch|minor|major|prerelease|version>` pushes a branch and opens a pull request set to merge by itself: never run it unless I ask.
+- An urgent fix of the latest stable version, while `main` holds newer work (a beta), goes through a correction branch `release/<major>.<minor>` created from that version's tag (`release/2.3` from `v2.3.0`): the fix reaches it through a pull request, `npm run release -- patch` run on that branch publishes the corrective version (only a patch, only while the branch holds the latest published stable version), and the same fix goes to `main` through an ordinary pull request (spec, section 3).
 - Compatibility numbers, separate from the version, each raised only when its own format changes:
   - `PROTOCOL` in `lightroom.rs` and `Link.lua`, both together, when a message changes in a way the other side would misread;
   - `schemaVersion` in `Metadata.lua`, when a field is added or its definition changes;
@@ -103,7 +104,7 @@ Also never:
 
 ## Git & GitHub
 
-- Never work on `main`. Branches are `<type>/<short-kebab-slug>`, with the issue number when there is one (`fix/12-empty-profile`).
+- Never work on `main` or on a correction branch `release/<major>.<minor>`: both change only through pull requests. Branches are `<type>/<short-kebab-slug>`, with the issue number when there is one (`fix/12-empty-profile`).
 - Commits follow Conventional Commits: `<type>(<scope>): <description>`, imperative, lower-case, no trailing period, at most 72 characters. Types: `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `style`, `revert`. Scopes: `core`, `macdive`, `subsurface`, `app`, `plugin`, `link`, `spec`, `deps`, and one per new dive application.
 - Pull requests are squash-merged: the title follows the commit format. Fill in `.github/pull_request_template.md`, including "Visible choices".
 - Never switch the branch of a working tree: parallel work goes in a separate worktree, on its own branch.
