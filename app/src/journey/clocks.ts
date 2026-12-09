@@ -94,21 +94,18 @@ export function selectionOutside(cameras: Camera[], counts: TagPreview | null): 
   };
 }
 
-/** Catalog path, the bar: "N photos in N dives · N outside the dives", then each dive without photo. */
-export function catalogBar(dives: Dive[], preview: CollectionsPreview | null): { total: string | null; emptyDives: string[] } {
-  if (!preview) return { total: null, emptyDives: [] };
-  const counts = new Map(preview.dives.map((c) => [c.id, c]));
+/**
+ * Catalog path, the bar: "N photos in N dives · N outside the dives"; null before the counts.
+ * The dives without photo are not listed: the preview shows them in orange, on the same screen.
+ */
+export function catalogBar(preview: CollectionsPreview | null): string | null {
+  if (!preview) return null;
   const withPhotos = preview.dives.filter((d) => d.photos > 0).length;
-  return {
-    total: t("coll.total", {
-      photos: tn("coll.photos", preview.total),
-      dives: tn("coll.dives", withPhotos),
-      outside: formatInt(preview.outside),
-    }),
-    emptyDives: dives
-      .filter((d) => counts.get(d.id)?.photos === 0)
-      .map((d) => t("journey.clocks.emptyDive", { dive: diveLabel(d) })),
-  };
+  return t("coll.total", {
+    photos: tn("coll.photos", preview.total),
+    dives: tn("coll.dives", withPhotos),
+    outside: formatInt(preview.outside),
+  });
 }
 
 /** What the selection's reading shows, as the step reads it (useSelectionPhotos). */

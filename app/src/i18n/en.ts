@@ -279,7 +279,6 @@ export const en = {
   "journey.clocks.outsideText": "Photos from the period that fall in no dive, even with the margin: on land, on the boat… They get nothing.",
   "journey.clocks.cameraCount": "{n} {camera}",
   "journey.clocks.outsideHow": "To attach some to a dive anyway, or give them only a location: select them in Lightroom, then choose \"The selected photos\" at the Scope step.",
-  "journey.clocks.emptyDive": "Dive {dive}: no photo — clock changed?",
   "journey.clocks.selectionHead_one": "The photo is attached to {dive}, whatever its time. The clock only gives it a depth: it gets one only if taken during the dive.",
   "journey.clocks.selectionHead_other": "The {n} photos are attached to {dive}, whatever their time. The clock only gives them a depth: only those taken during the dive get one.",
   "journey.clocks.inDive": "{n} in the dive · {out} outside",
