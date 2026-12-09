@@ -7,14 +7,16 @@ name: Release
 # it by itself (packaging/); the zip is for installing by hand. The plug-in
 # finds the app next to its own files (plugin/DiveLens.lrdevplugin/Launch.lua).
 #
-# - A new version reaching main (the pull request `npm run release` opens,
-#   once merged) builds the package and attaches it to a DRAFT GitHub release,
+# - A new version reaching main, or a correction branch release/<major>.<minor>
+#   (the pull request `npm run release` opens, once merged; spec, section 3),
+#   builds the package and attaches it to a DRAFT GitHub release,
 #   "Dive Lens <version>", with notes generated from the merged pull requests.
 #   The owner reviews and publishes it by hand; publishing creates the tag
 #   v<version>. A change to app/package.json that keeps the version builds
 #   nothing.
-# - Run by hand on main ("Run workflow"), it builds the current version again
-#   and replaces the files of its draft (after a failed build, for example).
+# - Run by hand on main or on a correction branch ("Run workflow"), it builds
+#   the current version again and replaces the files of its draft (after a
+#   failed build, for example).
 #   A version already published is never rebuilt: change the version.
 # - A pull request that changes this workflow or the packaging builds the
 #   package as a test: the files are kept as run artifacts, nothing is
@@ -38,7 +40,7 @@ name: Release
 
 on:
   push:
-    branches: [main]
+    branches: [main, "release/**"]
     paths: [app/package.json]
   pull_request:
     paths:
@@ -51,15 +53,17 @@ on:
 permissions:
   contents: read
 
-# A release build on main is never cancelled by a later run.
+# A release build on main or a correction branch is never cancelled by a later
+# run.
 concurrency:
   group: release-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   # What this run does: a test build (pull request, or a manual run on another
-  # branch), a release (new version on main, or a manual run on main), or
-  # nothing (main changed app/package.json but not the version).
+  # branch), a release (new version on main or a correction branch, or a
+  # manual run on one of them), or nothing (app/package.json changed there but
+  # not the version).
   decide:
     name: Decide
     runs-on: ubuntu-latest
@@ -81,7 +85,11 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "Version: $version"
 
-          if [ "$EVENT" = pull_request ] || [ "$GITHUB_REF" != refs/heads/main ]; then
+          case "$GITHUB_REF" in
+            refs/heads/main | refs/heads/release/*) releases=true ;;
+            *) releases=false ;;
+          esac
+          if [ "$EVENT" = pull_request ] || [ "$releases" = false ]; then
             echo "Test build: nothing is published."
             { echo "build=true"; echo "release=false"; } >> "$GITHUB_OUTPUT"
             exit 0
