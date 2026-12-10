@@ -370,6 +370,8 @@ export interface CollectionsResult {
 
 // --- Settings (app/src-tauri/src/settings.rs, settings/file.rs) -------------------------------
 
+export type Appearance = Settings["appearance"];
+
 export type Sort = "recent" | "oldest" | "depth";
 
 export interface Settings {
@@ -378,6 +380,8 @@ export interface Settings {
   source: { kind: SourceKind; locations: Record<SourceKind, string>; divers: Record<SourceKind, string> };
   units: { depth: "source" | "m" | "ft"; temp: "source" | "c" | "f" };
   language: "system" | "en" | "fr" | "de";
+  /** Light or dark interface; "system" follows the system's mode (spec F2). */
+  appearance: "system" | "light" | "dark";
   /** Where "Create collections" (step 4 of the journey) puts the collections. */
   collections: { parent: string[]; group: string };
   logLevel: "normal" | "detailed";
@@ -385,6 +389,8 @@ export interface Settings {
   legacyImported: boolean;
   /** Look for a new version at launch, at most once a day (spec F13). */
   checkUpdates: boolean;
+  /** Offer beta versions too (spec F13). */
+  betaUpdates: boolean;
 }
 
 /** A settings file's dive log on this computer (spec F11). */
@@ -450,6 +456,8 @@ export interface UpdateStatus {
   dismissed: string | null;
   /** Notes of the version found. */
   notesUrl: string | null;
+  /** The stable version to go back to, on a beta copy. */
+  back: string | null;
   /** Where to download Dive Lens by hand. */
   releasesUrl: string;
 }

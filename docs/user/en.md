@@ -389,6 +389,7 @@ Every change is saved at once.
 
 **Display**
 - **Language**: the system's by default. The menus and fields inside Lightroom follow Lightroom's language.
+- **Appearance**: Automatic follows the system's light or dark mode; Light and Dark override it.
 - **Depth** and **Temperature**: **As MacDive** / **As Subsurface** / **As BlueDive** (the units chosen in that application), or forced to metres / feet and °C / °F. They apply in the app and to the values written on photos. The GPS altitude is always in metres (section 6).
 
 **Collections**
@@ -404,7 +405,7 @@ Every change is saved at once.
 
 **Settings backup**
 - **Export or import**: to get your settings back on another computer, or after reinstalling.
-- **Export…** saves them in a file, named "Dive Lens settings.json" unless you choose another name. The file holds: the dive application, the log location and the chosen diver's name for each one, language, units, where the collections go, the automatic check for updates, the log level and the order of the dive list. The clock offsets remembered for each camera are not in it: they stay on this computer.
+- **Export…** saves them in a file, named "Dive Lens settings.json" unless you choose another name. The file holds: the dive application, the log location and the chosen diver's name for each one, language, appearance, units, where the collections go, the automatic check for updates, the log level and the order of the dive list. The clock offsets remembered for each camera are not in it: they stay on this computer.
 - **Import…** asks before changing anything: **Replace** puts the file's settings in place of every setting on this screen, **Cancel** leaves them as they are.
 - If the file's dive log is not on this computer, Dive Lens says so and keeps its location until you choose the right one (**Choose…**, or **Choose a file…** / **Choose a folder…** for Subsurface). If the collection set chosen in **Place in** is not in this catalog, step 4 says so while **Create collections** is ticked: choose another place in Settings.
 - A file from a Mac that uses MacDive or BlueDive, imported on Windows: Dive Lens uses Subsurface, the application available there, and keeps the location of MacDive or BlueDive: these settings, exported again and imported on a Mac, still use the same application there.
@@ -419,6 +420,15 @@ Every change is saved at once.
 - Then **restart Lightroom**: it loads the new Dive Lens part only when it starts. Until then, Dive Lens shows "Restart Lightroom to finish updating Dive Lens.", and the status bar **Restart Lightroom**.
 - On Windows, a copy installed with the zip then appears in **Settings › Apps › Installed apps**, where you had put it.
 - If Dive Lens cannot change its folder, it offers **Download from GitHub**: then install the new version yourself (section 1).
+- **Get beta versions** (off by default), under **Check automatically**: "Trial versions, before their release: they may contain errors. What a beta writes on your photos stays there if you go back to the stable version."
+  - Off, Dive Lens offers only stable versions, as before. On, it offers the most recent published version, beta or stable: a beta is shown with its label ("Version 2.3.0-beta.1 available") and installs like any other version.
+  - A stable version is always offered to those who have its beta (2.3.0 to a copy on 2.3.0-beta.2).
+  - Unticking the box installs nothing: the beta stays until the next stable version, or until you go back.
+- **Go back to the stable version**: on a beta, once a check has found it, this line appears (and again at the next launches) with a button, for example **Go back to 2.2.0**: "Installs Dive Lens 2.2.0 in place of this beta. Your settings are kept, except those 2.2.0 does not have yet."
+  - It installs like an update, then restarts Dive Lens on Settings; **restart Lightroom** afterwards. It also unticks **Get beta versions**, otherwise the next check would offer the beta again.
+  - Kept: your settings and the remembered clock offsets that the stable version knows. A setting added by the beta is forgotten once the stable version saves, and asked again when it comes back.
+  - Not undone: what the beta wrote in the Lightroom catalog (fields, positions, collections). Only Lightroom's **Undo** removes it, right after the write.
+- If a beta no longer starts, install the stable version over it, with the installer downloaded from GitHub (section 1).
 
 **Diagnostics**
 - **Log level**: Normal or Detailed. Raise it only to report a problem.
@@ -470,4 +480,4 @@ BlueDive keeps a dive's time according to the time zone of the Mac or iPhone. Wh
 - Your dive log is only read, never modified. MacDive, Subsurface or BlueDive can stay open meanwhile.
 - Dive Lens sends no dive data anywhere. It goes on the Internet for two things only:
   - the site map: the map service (OpenFreeMap, OpenStreetMap data) receives the area of the map displayed, nothing else. Without Internet, the map is replaced by the message "Map unavailable without Internet.";
-  - updates: GitHub receives the request for the latest version, and the download if you install, nothing else. **Settings › Updates › Check automatically** turns off the check at launch.
+  - updates: GitHub receives the request for the latest version, and the download if you install, nothing else. With **Get beta versions** ticked, or on a beta, GitHub also receives the request for the list of published versions. **Settings › Updates › Check automatically** turns off the check at launch.

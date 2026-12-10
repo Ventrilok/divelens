@@ -10,6 +10,7 @@ import {
   collectionSets,
   exportSettings,
   forgetOffset,
+  goBack,
   importSettings,
   installUpdate,
   rememberedOffsets,
@@ -32,7 +33,7 @@ import {
   withDiver,
   withLocation,
 } from "../sourceText";
-import { failureText, isBusy, stateLine } from "../updates/updates";
+import { backVersion, failureText, isBusy, isGoingBack, stateLine } from "../updates/updates";
 import type {
   AppInfo,
   CollectionSet,
@@ -44,6 +45,7 @@ import type {
   RememberedOffset,
   Settings,
   SourceInfo,
+  UpdatePhase,
   UpdateStatus,
 } from "../types";
 
@@ -495,6 +497,26 @@ function BackupSection({
   );
 }
 
+/** The download or installation of `version` under way, with its progress. */
+function UpdateProgress({
+  phase,
+  version,
+}: {
+  phase: Extract<UpdatePhase, { state: "downloading" | "installing" }>;
+  version: string;
+}) {
+  const text = phase.state === "downloading" ? t("update.downloading", { version }) : t("update.installing", { version });
+  const percent = phase.state === "downloading" ? (phase.percent ?? 0) : 100;
+  return (
+    <div className="set-explain" role="status">
+      <span>{text}</span>
+      <div className="bar" aria-hidden="true">
+        <div className="bar-fill" style={{ width: `${percent}%` }} />
+      </div>
+    </div>
+  );
+}
+
 function UpdatesSection({
   settings,
   update,
@@ -519,23 +541,15 @@ function UpdatesSection({
       : phase.state === "failed" && phase.reason !== "notInstallable"
         ? phase.version
         : null;
+  const back = backVersion(update);
+  const goingBack = isGoingBack(update);
   const byHand = update !== null && (!update.installable || (phase.state === "failed" && phase.reason === "notInstallable"));
 
   let explain: React.ReactNode = null;
-  if (phase.state === "downloading" || phase.state === "installing") {
-    const text =
-      phase.state === "downloading"
-        ? t("update.downloading", { version: phase.version })
-        : t("update.installing", { version: phase.version });
-    const percent = phase.state === "downloading" ? phase.percent : 100;
-    explain = (
-      <div className="set-explain" role="status">
-        <span>{text}</span>
-        <div className="bar" aria-hidden="true">
-          <div className="bar-fill" style={{ width: `${percent ?? 0}%` }} />
-        </div>
-      </div>
-    );
+  if (goingBack) {
+    // The way back's progress or failure shows on its own row, not on the version's.
+  } else if (phase.state === "downloading" || phase.state === "installing") {
+    explain = <UpdateProgress phase={phase} version={phase.version} />;
   } else if (found || phase.state === "failed") {
     const version = found ?? (phase.state === "failed" ? phase.version : null);
     explain = (
@@ -567,6 +581,17 @@ function UpdatesSection({
     );
   }
 
+  let backExplain: React.ReactNode = null;
+  if (back !== null && goingBack && (phase.state === "downloading" || phase.state === "installing")) {
+    backExplain = <UpdateProgress phase={phase} version={back} />;
+  } else if (back !== null && goingBack && phase.state === "failed" && phase.reason !== "notInstallable") {
+    backExplain = (
+      <div className="set-explain" role="alert">
+        <span className="set-warn">{failureText(phase.reason)}</span>
+      </div>
+    );
+  }
+
   return (
     <section className="card" aria-labelledby="s-upd">
       <h2 id="s-upd" className="sec">
@@ -582,6 +607,16 @@ function UpdatesSection({
           onChange={(e) => onChange({ checkUpdates: e.target.checked })}
         />
       </Row>
+      <Row title={t("settings.beta")} hint={t("settings.betaHint")}>
+        <input
+          className="sw"
+          type="checkbox"
+          role="switch"
+          aria-label={t("settings.beta")}
+          checked={settings.betaUpdates}
+          onChange={(e) => onChange({ betaUpdates: e.target.checked })}
+        />
+      </Row>
       <Row
         title={t("settings.appVersion", { version: info?.version ?? "" })}
         hint={update ? stateLine(update) : undefined}
@@ -592,6 +627,20 @@ function UpdatesSection({
         </button>
         {explain}
       </Row>
+      {back !== null && (
+        <Row title={t("update.back")} hint={t("update.backHint", { version: back })} top={backExplain !== null}>
+          {byHand ? (
+            <button type="button" className="btn btn-s" onClick={() => openUrl(`${releases ?? SOURCE_CODE}/tag/v${back}`)}>
+              {t("update.download")}
+            </button>
+          ) : (
+            <button type="button" className="btn btn-s" disabled={isBusy(update) || writing} onClick={() => goBack()}>
+              {t("update.backButton", { version: back })}
+            </button>
+          )}
+          {backExplain}
+        </Row>
+      )}
     </section>
   );
 }
@@ -665,6 +714,18 @@ export function SettingsScreen({
               <option value="en">{t("lang.en")}</option>
               <option value="de">{t("lang.de")}</option>
             </select>
+          </Row>
+          <Row title={t("settings.appearance")} hint={t("settings.appearanceHint")}>
+            <Segmented
+              label={t("settings.appearance")}
+              value={settings.appearance}
+              options={[
+                { value: "system", label: t("settings.appearanceSystem") },
+                { value: "light", label: t("settings.appearanceLight") },
+                { value: "dark", label: t("settings.appearanceDark") },
+              ]}
+              onChange={(appearance) => onChange({ appearance })}
+            />
           </Row>
           <Row title={t("settings.depth")} hint={t("settings.unitsHint")}>
             <Segmented

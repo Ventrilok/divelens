@@ -389,6 +389,7 @@ Jede Änderung wird sofort gespeichert.
 
 **Anzeige**
 - **Sprache**: standardmäßig die des Systems. Die Menüs und Felder in Lightroom folgen der Sprache von Lightroom.
+- **Erscheinungsbild**: Automatisch folgt dem hellen oder dunklen Modus des Systems; Hell und Dunkel legen ihn fest.
 - **Tiefe** und **Temperatur**: **Wie MacDive** / **Wie Subsurface** / **Wie BlueDive** (die in dieser Anwendung gewählten Einheiten) oder fest auf Meter / Fuß und °C / °F. Sie gelten in der App und für die auf die Fotos geschriebenen Werte. Die GPS-Höhe ist immer in Metern (Abschnitt 6).
 
 **Sammlungen**
@@ -404,7 +405,7 @@ Jede Änderung wird sofort gespeichert.
 
 **Sicherung der Einstellungen**
 - **Exportieren oder importieren**: um Ihre Einstellungen auf einem anderen Computer oder nach einer Neuinstallation wiederzubekommen.
-- **Exportieren…** speichert sie in einer Datei, „Dive Lens Einstellungen.json“ genannt, sofern Sie keinen anderen Namen wählen. Die Datei enthält: die Tauchanwendung, den Speicherort des Logbuchs und den Namen des gewählten Tauchers jeder Anwendung, Sprache, Einheiten, den Ablageort der Sammlungen, die automatische Suche nach Updates, die Protokollstufe und die Reihenfolge der Tauchgangsliste. Die für jede Kamera gemerkten Zeitversätze sind nicht darin: Sie bleiben auf diesem Computer.
+- **Exportieren…** speichert sie in einer Datei, „Dive Lens Einstellungen.json“ genannt, sofern Sie keinen anderen Namen wählen. Die Datei enthält: die Tauchanwendung, den Speicherort des Logbuchs und den Namen des gewählten Tauchers jeder Anwendung, Sprache, Erscheinungsbild, Einheiten, den Ablageort der Sammlungen, die automatische Suche nach Updates, die Protokollstufe und die Reihenfolge der Tauchgangsliste. Die für jede Kamera gemerkten Zeitversätze sind nicht darin: Sie bleiben auf diesem Computer.
 - **Importieren…** fragt, bevor etwas geändert wird: **Ersetzen** setzt die Einstellungen der Datei an die Stelle aller Einstellungen dieses Bildschirms, **Abbrechen** lässt sie, wie sie sind.
 - Ist das Logbuch der Datei nicht auf diesem Computer, meldet Dive Lens es und behält seinen Speicherort, bis Sie den richtigen wählen (**Wählen…**, oder **Datei wählen…** / **Ordner wählen…** für Subsurface). Ist der in **Ablegen in** gewählte Sammlungssatz nicht in diesem Katalog, meldet Schritt 4 es, solange **Sammlungen erstellen** angekreuzt ist: Wählen Sie in den Einstellungen einen anderen Ort.
 - Eine Datei von einem Mac, der MacDive oder BlueDive verwendet, unter Windows importiert: Dive Lens verwendet Subsurface, die dort verfügbare Anwendung, und behält den Speicherort von MacDive oder BlueDive: Diese Einstellungen, erneut exportiert und auf einem Mac importiert, verwenden dort weiterhin dieselbe Anwendung.
@@ -419,6 +420,15 @@ Jede Änderung wird sofort gespeichert.
 - Danach **Lightroom neu starten**: Es lädt den neuen Dive Lens-Teil nur beim Start. Bis dahin zeigt Dive Lens „Starten Sie Lightroom neu, um das Update von Dive Lens abzuschließen.“ und die Statusleiste **Lightroom neu starten**.
 - Unter Windows erscheint eine mit der Zip-Datei installierte Kopie danach in **Einstellungen › Apps › Installierte Apps**, dort, wo Sie sie abgelegt hatten.
 - Kann Dive Lens seinen Ordner nicht ändern, bietet es **Von GitHub herunterladen** an: Installieren Sie die neue Version dann selbst (Abschnitt 1).
+- **Beta-Versionen erhalten** (standardmäßig aus), unter **Automatisch suchen**: „Testversionen vor ihrer Veröffentlichung: Sie können Fehler enthalten. Was eine Beta auf Ihre Fotos schreibt, bleibt dort, wenn Sie zur stabilen Version zurückkehren.“
+  - Ist das Kästchen aus, bietet Dive Lens nur stabile Versionen an, wie bisher. Ist es an, bietet es die neueste veröffentlichte Version an, Beta oder stabil: Eine Beta wird mit ihrer Kennzeichnung angezeigt („Version 2.3.0-beta.1 verfügbar“) und wie jede andere Version installiert.
+  - Eine stabile Version wird denen, die ihre Beta haben, immer angeboten (2.3.0 einer Kopie mit 2.3.0-beta.2).
+  - Das Abwählen des Kästchens installiert nichts: Die Beta bleibt bis zur nächsten stabilen Version oder bis zur Rückkehr.
+- **Zur stabilen Version zurückkehren**: Auf einer Beta erscheint diese Zeile, sobald eine Suche sie gefunden hat (und bei den nächsten Starts wieder), mit einer Schaltfläche, zum Beispiel **Zurück zu 2.2.0**: „Installiert Dive Lens 2.2.0 anstelle dieser Beta. Ihre Einstellungen bleiben erhalten, außer denen, die 2.2.0 noch nicht kennt.“
+  - Die Rückkehr wird wie ein Update installiert, dann startet Dive Lens auf den Einstellungen neu; **starten Sie danach Lightroom neu**. Sie entfernt auch das Häkchen bei **Beta-Versionen erhalten**, sonst würde die nächste Suche die Beta wieder anbieten.
+  - Erhalten bleiben: Ihre Einstellungen und die gemerkten Uhrversätze, die die stabile Version kennt. Eine Einstellung, die die Beta hinzugefügt hat, wird vergessen, sobald die stabile Version speichert, und neu abgefragt, wenn sie wiederkommt.
+  - Nicht rückgängig gemacht: was die Beta in den Lightroom-Katalog geschrieben hat (Felder, Positionen, Sammlungen). Nur **Rückgängig** von Lightroom entfernt es, gleich danach.
+- Startet eine Beta nicht mehr, installieren Sie die stabile Version darüber, mit dem von GitHub geladenen Installationsprogramm (Abschnitt 1).
 
 **Diagnose**
 - **Protokollstufe**: Normal oder Ausführlich. Erhöhen Sie sie nur, um ein Problem zu melden.
@@ -470,4 +480,4 @@ BlueDive speichert die Uhrzeit eines Tauchgangs nach der Zeitzone des Mac oder i
 - Ihr Logbuch wird nur gelesen, nie verändert. MacDive, Subsurface oder BlueDive können währenddessen geöffnet bleiben.
 - Dive Lens sendet keine Tauchdaten irgendwohin. Es geht nur für zwei Dinge ins Internet:
   - die Karte des Tauchplatzes: Der Kartendienst (OpenFreeMap, OpenStreetMap-Daten) erhält den Bereich der angezeigten Karte, sonst nichts. Ohne Internet wird die Karte durch die Meldung „Karte ohne Internet nicht verfügbar.“ ersetzt;
-  - Updates: GitHub erhält die Anfrage nach der neuesten Version und, wenn Sie installieren, den Download, sonst nichts. **Einstellungen › Updates › Automatisch suchen** schaltet die Suche beim Start aus.
+  - Updates: GitHub erhält die Anfrage nach der neuesten Version und, wenn Sie installieren, den Download, sonst nichts. Bei gesetztem Häkchen **Beta-Versionen erhalten**, oder auf einer Beta, erhält GitHub auch die Anfrage nach der Liste der veröffentlichten Versionen. **Einstellungen › Updates › Automatisch suchen** schaltet die Suche beim Start aus.

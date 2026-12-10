@@ -6,12 +6,17 @@
 // prerelease raises the label's number (2.1.0-beta.1 -> 2.1.0-beta.2) and is
 // accepted only on a pre-release; <version> is written as given (2.1.0-beta.1).
 //
-// It checks that the clone is on main, up to date and without uncommitted
-// changes, writes the version everywhere (npm run set-version), commits it on
-// a branch build/release-<version>, pushes it and opens the pull request
-// "build: release <version>", set to merge by itself once its checks pass.
-// Once merged, the release workflow builds the version and drafts its GitHub
-// release (.github/workflows/release.yml); the owner reviews and publishes it.
+// It runs on main, or on a correction branch release/<major>.<minor> made
+// from the tag of the latest published stable version, to fix it while main
+// holds newer work (a beta): there, only a patch, and only while the branch
+// holds that latest stable version (release-rules.mjs; spec, section 3).
+// It checks that the branch is up to date and without uncommitted changes,
+// writes the version everywhere (npm run set-version), commits it on a branch
+// build/release-<version>, pushes it and opens the pull request
+// "build: release <version>" into the branch it was run on, set to merge by
+// itself once its checks pass. Once merged, the release workflow builds the
+// version and drafts its GitHub release (.github/workflows/release.yml); the
+// owner reviews and publishes it.
 //
 // Needs git, and the GitHub CLI (gh) signed in.
 //
@@ -21,6 +26,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { branchProblem, isCorrectionBranch, releaseProblem } from "./release-rules.mjs";
 
 const app = join(dirname(fileURLToPath(import.meta.url)), "..");
 const root = join(app, "..");
@@ -55,28 +61,32 @@ if (!request || !(["patch", "minor", "major", "prerelease"].includes(request) ||
   fail("say which version: npm run release -- patch | minor | major | prerelease | 2.1.0");
 }
 
-// The clone: on main, nothing uncommitted, same commit as GitHub's main.
 if (run("gh", ["auth", "status"], { allowFailure: true }) === null) {
   fail("the GitHub CLI is not signed in: run `gh auth login` first");
 }
-if (run("git", ["rev-parse", "--abbrev-ref", "HEAD"]) !== "main") {
-  fail("switch to main first (git switch main)");
-}
+
+// The branch: main or a correction branch, checked before touching anything.
+const base = run("git", ["rev-parse", "--abbrev-ref", "HEAD"]);
+const wrongBranch = branchProblem(base);
+if (wrongBranch) fail(wrongBranch);
+
+// The clone: nothing uncommitted, same commit as GitHub's branch.
 if (run("git", ["status", "--porcelain", "--untracked-files=no"]) !== "") {
-  fail("main has uncommitted changes: commit or set them aside first");
+  fail(`${base} has uncommitted changes: commit or set them aside first`);
 }
-run("git", ["fetch", "--quiet", "origin", "main", "--tags"]);
-if (run("git", ["rev-parse", "HEAD"]) !== run("git", ["rev-parse", "origin/main"])) {
-  fail("main is not the same as GitHub's: run `git pull` (and push nothing to main directly)");
+run("git", ["fetch", "--quiet", "origin", base, "--tags"]);
+if (run("git", ["rev-parse", "HEAD"]) !== run("git", ["rev-parse", `origin/${base}`])) {
+  fail(`${base} is not the same as GitHub's: run \`git pull\` (and push nothing to ${base} directly)`);
 }
 
+// What the branch accepts: on a correction branch, the latest published
+// stable version (GitHub's "Latest", never a pre-release).
 const from = currentVersion();
-if (request === "prerelease" && !from.includes("-")) {
-  fail(`${from} is not a pre-release: give the version, for example 2.1.0-beta.1`);
-}
-if (request === from) {
-  fail(`the version is already ${from}`);
-}
+const latestStable = isCorrectionBranch(base)
+  ? run("gh", ["release", "view", "--json", "tagName", "--jq", ".tagName"]).replace(/^v/, "")
+  : null;
+const problem = releaseProblem({ branch: base, request, from, latestStable });
+if (problem) fail(problem);
 
 // Writes the version in package.json, package-lock.json, the plug-in's
 // Info.lua, Cargo.toml and Cargo.lock.
@@ -110,9 +120,9 @@ const body = [
   "Once merged, the release workflow builds, signs and notarizes this version and drafts its GitHub release:",
   "review it on the Releases page, then publish it.",
 ].join("\n");
-const url = run("gh", ["pr", "create", "--base", "main", "--head", branch, "--title", title, "--body", body]);
+const url = run("gh", ["pr", "create", "--base", base, "--head", branch, "--title", title, "--body", body]);
 run("gh", ["pr", "merge", url, "--auto", "--squash", "--delete-branch"]);
-run("git", ["switch", "--quiet", "main"]);
+run("git", ["switch", "--quiet", base]);
 
 console.log(`
 Version ${version}: ${url}

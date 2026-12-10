@@ -389,6 +389,7 @@ Chaque modification est enregistrée immédiatement.
 
 **Affichage**
 - **Langue** : par défaut, celle du système. Les menus et les champs dans Lightroom suivent la langue de Lightroom.
+- **Apparence** : Automatique suit le mode clair ou sombre du système ; Clair et Sombre s'imposent.
 - **Profondeur** et **Température** : **Comme MacDive** / **Comme Subsurface** / **Comme BlueDive** (les unités choisies dans cette application), ou forcées en mètres / pieds et °C / °F. Elles valent pour l'application et pour les valeurs écrites sur les photos. L'altitude GPS est toujours en mètres (section 6).
 
 **Collections**
@@ -404,7 +405,7 @@ Chaque modification est enregistrée immédiatement.
 
 **Sauvegarde des réglages**
 - **Exporter ou importer** : pour retrouver vos réglages sur un autre ordinateur, ou après une réinstallation.
-- **Exporter…** les enregistre dans un fichier, nommé « Réglages Dive Lens.json » sauf si vous choisissez un autre nom. Le fichier contient : l'application de plongée, l'emplacement du carnet et le nom du plongeur choisi de chacune, la langue, les unités, l'emplacement des collections, la vérification automatique des mises à jour, le niveau du journal et l'ordre de la liste des plongées. Les décalages d'horloge retenus pour chaque appareil n'y figurent pas : ils restent sur cet ordinateur.
+- **Exporter…** les enregistre dans un fichier, nommé « Réglages Dive Lens.json » sauf si vous choisissez un autre nom. Le fichier contient : l'application de plongée, l'emplacement du carnet et le nom du plongeur choisi de chacune, la langue, l'apparence, les unités, l'emplacement des collections, la vérification automatique des mises à jour, le niveau du journal et l'ordre de la liste des plongées. Les décalages d'horloge retenus pour chaque appareil n'y figurent pas : ils restent sur cet ordinateur.
 - **Importer…** demande confirmation avant de rien changer : **Remplacer** met les réglages du fichier à la place de tous ceux de cet écran, **Annuler** les laisse tels quels.
 - Si le carnet du fichier n'est pas sur cet ordinateur, Dive Lens le signale et garde son emplacement jusqu'à ce que vous indiquiez le bon (**Choisir…**, ou **Choisir un fichier…** / **Choisir un dossier…** pour Subsurface). Si l'ensemble de collections choisi dans **Placer dans** n'est pas dans ce catalogue, l'étape 4 le signale tant que **Créer les collections** est cochée : choisissez un autre emplacement dans les réglages.
 - Un fichier venu d'un Mac réglé sur MacDive ou BlueDive, importé sur Windows : Dive Lens utilise Subsurface, l'application disponible sur Windows, et garde l'emplacement de MacDive ou de BlueDive : ces réglages, exportés à nouveau puis importés sur un Mac, y utilisent toujours la même application.
@@ -419,6 +420,15 @@ Chaque modification est enregistrée immédiatement.
 - Ensuite, **redémarrez Lightroom** : il ne charge la nouvelle partie Dive Lens qu'à son démarrage. Jusque-là, Dive Lens affiche « Redémarrez Lightroom pour terminer la mise à jour de Dive Lens. », et la barre d'état **Redémarrez Lightroom**.
 - Sur Windows, une copie installée avec le zip apparaît ensuite dans **Paramètres › Applications › Applications installées**, à l'endroit où vous l'aviez placée.
 - Si Dive Lens ne peut pas modifier son dossier, il propose **Télécharger depuis GitHub** : installez alors la nouvelle version vous-même (section 1).
+- **Recevoir les versions bêta** (décochée par défaut), sous **Vérifier automatiquement** : « Versions d'essai, avant leur sortie : elles peuvent contenir des erreurs. Ce qu'une bêta écrit sur vos photos y reste si vous revenez à la version stable. »
+  - Décochée, Dive Lens ne propose que des versions stables, comme avant. Cochée, il propose la version publiée la plus récente, bêta ou stable : une bêta s'affiche avec son étiquette (« Version 2.3.0-beta.1 disponible ») et s'installe comme une autre version.
+  - Une version stable est toujours proposée à ceux qui ont sa bêta (la 2.3.0 à une copie en 2.3.0-beta.2).
+  - Décocher la case n'installe rien : la bêta reste jusqu'à la version stable suivante, ou jusqu'au retour.
+- **Revenir à la version stable** : sur une bêta, cette ligne apparaît dès qu'une vérification l'a trouvée (et encore aux lancements suivants), avec un bouton, par exemple **Revenir à la 2.2.0** : « Installe Dive Lens 2.2.0 à la place de cette bêta. Vos réglages sont gardés, sauf ceux que la 2.2.0 n'a pas encore. »
+  - Le retour s'installe comme une mise à jour, puis Dive Lens redémarre sur Réglages ; **redémarrez ensuite Lightroom**. Il décoche aussi **Recevoir les versions bêta**, sans quoi la vérification suivante reproposerait la bêta.
+  - Gardés : vos réglages et les décalages d'horloge mémorisés que la version stable connaît. Un réglage apporté par la bêta est oublié dès que la version stable enregistre, et redemandé quand il revient.
+  - Non défait : ce que la bêta a écrit dans le catalogue Lightroom (champs, positions, collections). Seul **Annuler** de Lightroom l'efface, sur le moment.
+- Si une bêta ne démarre plus, installez la version stable par-dessus, avec l'installateur téléchargé sur GitHub (section 1).
 
 **Diagnostic**
 - **Niveau du journal** : Normal ou Détaillé. À augmenter seulement pour signaler un problème.
@@ -470,4 +480,4 @@ BlueDive garde l'heure d'une plongée selon le fuseau du Mac ou de l'iPhone. Qua
 - Votre carnet de plongée est seulement lu, jamais modifié. MacDive, Subsurface ou BlueDive peuvent rester ouverts pendant ce temps.
 - Dive Lens n'envoie aucune donnée de plongée nulle part. Il n'accède à Internet que pour deux choses :
   - la carte du site : le service de carte (OpenFreeMap, données OpenStreetMap) reçoit la zone de carte affichée, rien d'autre. Sans Internet, la carte est remplacée par le message « Carte indisponible sans Internet. » ;
-  - les mises à jour : GitHub reçoit la demande de la dernière version, et le téléchargement si vous installez, rien d'autre. **Réglages › Mises à jour › Vérifier automatiquement** coupe la vérification au lancement.
+  - les mises à jour : GitHub reçoit la demande de la dernière version, et le téléchargement si vous installez, rien d'autre. Avec **Recevoir les versions bêta** cochée, ou sur une bêta, GitHub reçoit aussi la demande de la liste des versions publiées. **Réglages › Mises à jour › Vérifier automatiquement** coupe la vérification au lancement.

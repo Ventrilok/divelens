@@ -5,7 +5,8 @@
 // they never drift apart.
 //
 // Step 2's dive list and detail card fill the height left and scroll on their
-// own; below a usable height (App.css, .dives-body), the whole step scrolls.
+// own, as do step 3's preview by dive rows; below a usable height (App.css,
+// .dives-body, .clocks-preview), the whole step scrolls.
 
 import type { ReactNode } from "react";
 

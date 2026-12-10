@@ -24,6 +24,7 @@ import { isReadyScreen, type Screen } from "./ui/screens";
 import { Header } from "./ui/Header";
 import { StatusBar } from "./ui/AppStatusBar";
 import { lang, setLanguage, t, type Key } from "./i18n";
+import { setAppearance } from "./ui/theme";
 import { Journey } from "./journey/Journey";
 import { SettingsScreen, type LogState } from "./settings/SettingsScreen";
 import { SourceError } from "./settings/SourceError";
@@ -183,6 +184,8 @@ function App({ initialSettings }: { initialSettings: Settings }) {
 
   // The language changes at once: every string and format follows.
   setLanguage(settings.language);
+  // So does the appearance (after the render: the map redraws itself).
+  useEffect(() => setAppearance(settings.appearance), [settings.appearance]);
 
   const change = useCallback((patch: Partial<Settings>) => {
     // Shown at once (a new dive log is read once its location or its diver is

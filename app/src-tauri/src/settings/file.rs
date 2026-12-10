@@ -18,7 +18,8 @@ use serde::{Deserialize, Deserializer, Serialize};
 pub const FILE_NAME: &str = "settings.json";
 /// 4: one location per application, in `source.locations`; the diver chosen
 /// for each, in `source.divers` (added without a new version: a file without
-/// it reads as no choice).
+/// it reads as no choice). The appearance came the same way: a file without it
+/// reads as automatic.
 const CURRENT_VERSION: u32 = 4;
 
 /// Name of the collection set "Create collections" uses by default
@@ -216,6 +217,16 @@ pub enum Language {
     De,
 }
 
+/// Light or dark interface (spec F2); `System` follows the system's mode.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "camelCase")]
+pub enum Appearance {
+    #[default]
+    System,
+    Light,
+    Dark,
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
 #[serde(rename_all = "camelCase")]
 pub enum LogLevel {
@@ -275,6 +286,8 @@ pub struct Settings {
     #[serde(deserialize_with = "lenient")]
     pub language: Language,
     #[serde(deserialize_with = "lenient")]
+    pub appearance: Appearance,
+    #[serde(deserialize_with = "lenient")]
     pub collections: CollectionsPlace,
     #[serde(deserialize_with = "lenient")]
     pub log_level: LogLevel,
@@ -288,6 +301,9 @@ pub struct Settings {
     /// Look for a new version at launch, at most once a day (spec F13).
     #[serde(deserialize_with = "lenient")]
     pub check_updates: bool,
+    /// Offer beta versions too (spec F13).
+    #[serde(deserialize_with = "lenient")]
+    pub beta_updates: bool,
 }
 
 impl Default for Settings {
@@ -297,11 +313,13 @@ impl Default for Settings {
             source: Source::default(),
             units: UnitChoices::default(),
             language: Language::default(),
+            appearance: Appearance::default(),
             collections: CollectionsPlace::default(),
             log_level: LogLevel::default(),
             dive_sort: None,
             legacy_imported: false,
             check_updates: true,
+            beta_updates: false,
         }
     }
 }
@@ -714,6 +732,65 @@ mod tests {
         s.patch(&serde_json::json!({"source": {"kind": "subsurface",
             "locations": {}, "divers": {"macDive": " Ada "}}}));
         assert_eq!(s.source.diver(&macdive::APP), Some("Ada"));
+    }
+
+    #[test]
+    fn beta_updates_are_off_by_default() {
+        assert!(!Settings::default().beta_updates);
+        let s: Settings = serde_json::from_str(r#"{"version":4,"checkUpdates":false}"#).unwrap();
+        assert!(!s.beta_updates);
+    }
+
+    #[test]
+    fn reads_the_beta_box() {
+        let s: Settings =
+            serde_json::from_str(r#"{"version":4,"betaUpdates":true,"language":"fr"}"#).unwrap();
+        assert!(s.beta_updates);
+        // A value of the wrong type: default, the rest of the file is read.
+        let s: Settings =
+            serde_json::from_str(r#"{"version":4,"betaUpdates":"yes","language":"fr"}"#).unwrap();
+        assert!(!s.beta_updates);
+        assert_eq!(s.language, Language::Fr);
+        // Exported and imported again.
+        let on = Settings {
+            beta_updates: true,
+            ..Settings::default()
+        };
+        assert!(on.to_export().contains("\"betaUpdates\": true"));
+        assert!(Settings::from_export(&on.to_export()).unwrap().beta_updates);
+    }
+
+    #[test]
+    fn appearance_is_automatic_by_default() {
+        assert_eq!(Settings::default().appearance, Appearance::System);
+        // A file from an earlier version, without it.
+        let s: Settings = serde_json::from_str(r#"{"version":4,"language":"fr"}"#).unwrap();
+        assert_eq!(s.appearance, Appearance::System);
+    }
+
+    #[test]
+    fn reads_the_appearance() {
+        let s: Settings = serde_json::from_str(r#"{"version":4,"appearance":"light"}"#).unwrap();
+        assert_eq!(s.appearance, Appearance::Light);
+        let s: Settings = serde_json::from_str(r#"{"version":4,"appearance":"dark"}"#).unwrap();
+        assert_eq!(s.appearance, Appearance::Dark);
+        // A value from a newer version: automatic, the rest of the file is read.
+        let s: Settings =
+            serde_json::from_str(r#"{"version":4,"appearance":"sepia","language":"fr"}"#).unwrap();
+        assert_eq!(s.appearance, Appearance::System);
+        assert_eq!(s.language, Language::Fr);
+    }
+
+    #[test]
+    fn appearance_is_patched_and_exported() {
+        let mut s = Settings::default();
+        s.patch(&serde_json::json!({"appearance": "dark"}));
+        assert_eq!(s.appearance, Appearance::Dark);
+        assert!(s.to_export().contains("\"appearance\": \"dark\""));
+        assert_eq!(
+            Settings::from_export(&s.to_export()).unwrap().appearance,
+            Appearance::Dark
+        );
     }
 
     #[test]

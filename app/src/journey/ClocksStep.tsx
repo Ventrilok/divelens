@@ -207,17 +207,16 @@ export function ClocksStep({
 
   // The bar: the total in bold, then what goes with it.
   let main: { text: string; strong: boolean } | null = null;
-  let notes: { text: string; warn: boolean }[] = [];
+  let hint: string | null = null;
   if (onCatalog) {
     // Counts only for photos found: none while Lightroom is away or the photos are looked for again.
-    const bar = catalogBar(dives, catalog.period ? catalog.preview : null);
-    if (bar.total) main = { text: bar.total, strong: true };
-    notes = bar.emptyDives.map((text) => ({ text, warn: true }));
+    const total = catalogBar(catalog.period ? catalog.preview : null);
+    if (total) main = { text: total, strong: true };
   } else if (dive) {
     const bar = selectionBar(dive, selection, lr);
     if (bar.total) main = { text: bar.total, strong: true };
     else if (bar.status) main = { text: bar.status, strong: false };
-    if (bar.hint) notes = [{ text: bar.hint, warn: false }];
+    hint = bar.hint;
   }
 
   return (
@@ -226,11 +225,7 @@ export function ClocksStep({
         <>
           <div className="selection-text">
             {main && <span className={main.strong ? "strong" : "muted"}>{main.text}</span>}
-            {notes.map((n, i) => (
-              <span key={i} className={`small ${n.warn ? "warn" : "muted"}`}>
-                {n.text}
-              </span>
-            ))}
+            {hint && <span className="muted small">{hint}</span>}
             {next.prompt && <span className="muted small">{next.prompt}</span>}
           </div>
           <div className="selection-actions">
