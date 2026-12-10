@@ -9,19 +9,17 @@
 // line "Photos: …", the list and the bottom bar ("Back" returns to step 1).
 
 import { useEffect, useMemo } from "react";
-import { openUrl } from "@tauri-apps/plugin-opener";
 import { DiveDetail } from "../dives/DiveDetail";
 import { DiveList } from "../dives/DiveList";
 import { EmptyList, EmptyMessage } from "../dives/EmptyList";
 import { FilterBar } from "../dives/FilterBar";
-import { guideUrl } from "../dives/shownTime";
 import { useDiveBrowser } from "../dives/useDiveBrowser";
 import type { Sort } from "../dives/filters";
-import { lang, t, tn } from "../i18n";
+import { t, tn } from "../i18n";
 import { sourceName } from "../sourceText";
 import { Icon } from "../ui/Icon";
 import type { DiveLog, LightroomStatus } from "../types";
-import { catalogDivesBar, coversNote, otherTimeNotice, selectionDivesBar, selectionHead } from "./choose";
+import { catalogDivesBar, coversNote, selectionDivesBar, selectionHead } from "./choose";
 import { canGoNext } from "./rules";
 import type { Action, Journey, Path } from "./state";
 import { StepLayout } from "./StepLayout";
@@ -84,7 +82,6 @@ export function DivesStep({
   const catalogBar = multi ? catalogDivesBar(journey, dives, shownIds) : null;
   const selectionBar = multi ? null : selectionDivesBar(journey, dives, lr);
   const prompt = (catalogBar ?? selectionBar)?.prompt ?? null;
-  const otherTime = otherTimeNotice(journey, dives, source);
 
   return (
     <StepLayout
@@ -100,14 +97,6 @@ export function DivesStep({
             {catalogBar?.span && <span className="muted small">{catalogBar.span}</span>}
             {selectionBar?.choice && <span className="strong">{selectionBar.choice}</span>}
             {selectionBar?.sub && <span className="muted small">{selectionBar.sub}</span>}
-            {otherTime && (
-              <span className="muted small">
-                {otherTime}{" "}
-                <button type="button" className="link" onClick={() => openUrl(guideUrl(lang))}>
-                  {t("journey.dives.otherTimeMore")}
-                </button>
-              </span>
-            )}
             {prompt && <span className="muted">{prompt}</span>}
           </div>
           <div className="selection-actions">

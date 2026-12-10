@@ -4,7 +4,6 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { formatDepth, formatDiveSpan, formatDuration, formatGps, formatTemps, siteName } from "../ui/format";
 import { t } from "../i18n";
 import { profiles } from "./profiles";
-import { shownTimeLine } from "./shownTime";
 import { sourceName } from "../sourceText";
 import type { Capabilities, Dive, LogRef, Sample, Units } from "../types";
 import { Icon } from "../ui/Icon";
@@ -126,7 +125,6 @@ export function DiveDetail({
     );
   }
   const gps = formatGps(dive.site.lat, dive.site.lon);
-  const shownTime = shownTimeLine(dive, sourceName(log.kind));
   const label = dive.number !== null ? t("detail.label", { n: dive.number }) : t("detail.labelNoNumber");
   return (
     <aside className="card detail" aria-label={label}>
@@ -142,7 +140,6 @@ export function DiveDetail({
         <h2>{siteName(dive.site)}</h2>
         {siteSubtitle(dive) && <span className="detail-place">{siteSubtitle(dive)}</span>}
         <span className="muted small">{formatDiveSpan(dive.start, dive.end)}</span>
-        {shownTime && <span className="muted small">{shownTime}</span>}
       </div>
       {capabilities.profile && <Profile log={log} dive={dive} units={units} />}
       <dl className="facts">

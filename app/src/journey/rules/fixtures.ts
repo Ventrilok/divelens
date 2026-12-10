@@ -21,7 +21,6 @@ export const dive = (id: string, number: number, site: Site, start: string, end:
   id,
   number,
   start,
-  shownStart: null,
   end,
   durationS: 3000,
   maxDepthM: 18,

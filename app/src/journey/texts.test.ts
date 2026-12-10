@@ -15,7 +15,6 @@ const dive = (id: string, number: number | null, site: string | null, start = "2
   id,
   number,
   start,
-  shownStart: null,
   end: `${start.slice(0, 10)}T09:50:00`,
   durationS: 3000,
   maxDepthM: 18,

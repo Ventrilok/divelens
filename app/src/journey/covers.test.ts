@@ -6,7 +6,6 @@ const dive = (id: string, start: string, end: string, durationS = 3000): Dive =>
   id,
   number: null,
   start,
-  shownStart: null,
   end,
   durationS,
   maxDepthM: null,

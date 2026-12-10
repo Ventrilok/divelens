@@ -3,17 +3,8 @@
 // (vitest.config.ts): every date below is a wall-clock date.
 import { beforeEach, describe, expect, it } from "vitest";
 import { setLanguage } from "../i18n";
-import {
-  catalogCard,
-  catalogDivesBar,
-  coversNote,
-  otherTimeNotice,
-  photosBar,
-  selectionCard,
-  selectionDivesBar,
-  selectionHead,
-} from "./choose";
-import { reduce, start, type Journey } from "./state";
+import { catalogCard, catalogDivesBar, coversNote, photosBar, selectionCard, selectionDivesBar, selectionHead } from "./choose";
+import { reduce, start } from "./state";
 import type { Camera, Dive, LightroomStatus, SelectionPhotos } from "../types";
 
 beforeEach(() => setLanguage("en"));
@@ -22,7 +13,6 @@ const dive = (id: string, number: number | null, site: string | null, start: str
   id,
   number,
   start,
-  shownStart: null,
   end,
   durationS: 3000,
   maxDepthM: 18,
@@ -227,30 +217,6 @@ describe("selectionDivesBar", () => {
   it("with nothing selected any more, says nothing about attaching", () => {
     const j = reduce(at2, { type: "pickDive", pick: { kind: "dive", id: "d1" } });
     expect(selectionDivesBar(j, dives, none).sub).toBeNull();
-  });
-});
-
-describe("otherTimeNotice", () => {
-  const o1 = { ...d1, shownStart: "2026-03-06T10:00:00" };
-  const o2 = { ...d2, shownStart: "2026-03-08T11:00:00" };
-  const log = [o1, o2, d3];
-  const one = "1 dive has a different time in BlueDive. Dive Lens uses the dive computer's.";
-  const two = "2 dives have a different time in BlueDive. Dive Lens uses the dive computer's.";
-
-  it("catalog path: counts the dives ticked only", () => {
-    const ticked = (...ids: string[]) => otherTimeNotice(reduce(catalog, { type: "setDives", ids }), log, "BlueDive");
-    expect(ticked()).toBeNull();
-    expect(ticked("d3")).toBeNull();
-    expect(ticked("d1", "d3")).toBe(one);
-    expect(ticked("d1", "d2", "d3")).toBe(two);
-  });
-
-  it("selection path: the dive chosen only, nothing without a dive", () => {
-    const picked = (pick: Journey["dive"]) => otherTimeNotice(reduce(selection, { type: "pickDive", pick }), log, "BlueDive");
-    expect(otherTimeNotice(selection, log, "BlueDive")).toBeNull();
-    expect(picked({ kind: "noDive" })).toBeNull();
-    expect(picked({ kind: "dive", id: "d3" })).toBeNull();
-    expect(picked({ kind: "dive", id: "d1" })).toBe(one);
   });
 });
 

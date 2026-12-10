@@ -469,10 +469,6 @@ Die Dive Lens-Felder bleiben im Lightroom-Katalog: Sie werden nicht in die Fotod
 
 **Ein Problem melden.** Stellen Sie **Einstellungen › Diagnose › Protokollstufe** auf **Ausführlich**, lösen Sie das Problem erneut aus, dann **Protokoll anzeigen**: Der Ordner enthält die beiden Protokolldateien. [Eröffnen Sie dann ein Issue](https://github.com/Ventrilok/divelens/issues/new/choose), das das Problem beschreibt, ohne die Protokolldateien anzuhängen: Das GitHub-Repository ist öffentlich, und die Protokolle enthalten Ihre Tauchplätze und Dateipfade. Werden sie gebraucht, werden Sie darum gebeten: Senden Sie sie nur per E-Mail an [divelens@querton.com](mailto:divelens@querton.com), mit der Issue-Nummer.
 
-### Eine andere Uhrzeit in BlueDive
-
-BlueDive speichert die Uhrzeit eines Tauchgangs nach der Zeitzone des Mac oder iPhone. Geben die Daten des Tauchcomputers eine Uhrzeit an, verwendet Dive Lens diese. Andernfalls verwendet Dive Lens die Uhrzeit, die BlueDive zeigt; sie ändert sich mit der Zeitzone des Mac.
-
 ---
 
 ## 12. Datenschutz

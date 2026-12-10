@@ -4,7 +4,6 @@
 // selection". Pure, so that every text is tested in both languages.
 
 import { offsetField } from "../apply/cameras";
-import { shownTimeNotice } from "../dives/shownTime";
 import { formatInt, t, tn } from "../i18n";
 import { formatDay } from "../ui/format";
 import type { Dive, LightroomStatus, SelectionPhotos } from "../types";
@@ -99,13 +98,6 @@ export function selectionDivesBar(
   const dive = chosenDive(j, dives);
   if (!dive) return { choice: null, sub: null, prompt: canGoNext(j, lr).prompt };
   return { choice: diveLabel(dive), sub: lr.selected > 0 ? tn("journey.dives.willAttach", lr.selected) : null, prompt: null };
-}
-
-/** The bar of step 2, either path: the dives ticked, or the dive chosen, with a different time in `app`. */
-export function otherTimeNotice(j: Journey, dives: Dive[], app: string): string | null {
-  if (j.path === "catalog") return shownTimeNotice(tickedDives(j, dives), app);
-  const dive = chosenDive(j, dives);
-  return dive && shownTimeNotice([dive], app);
 }
 
 /**

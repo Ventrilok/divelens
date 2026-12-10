@@ -469,10 +469,6 @@ The Dive Lens fields stay in the Lightroom catalog: they are not written into th
 
 **Reporting a problem.** Set **Settings › Diagnostics › Log level** to **Detailed**, reproduce the problem, then **Show log**: the folder holds the two log files. Then [open an issue](https://github.com/Ventrilok/divelens/issues/new/choose) describing the problem, without attaching the log files: the GitHub repository is public, and the logs contain your dive sites and file paths. If they are needed, you will be asked for them: send them only by e-mail to [divelens@querton.com](mailto:divelens@querton.com), with the issue number.
 
-### A different time in BlueDive
-
-BlueDive keeps a dive's time according to the time zone of the Mac or iPhone. When the dive computer's data gives a time, Dive Lens uses it. Otherwise it uses the time BlueDive shows, which changes with the Mac's time zone.
-
 ---
 
 ## 12. Privacy

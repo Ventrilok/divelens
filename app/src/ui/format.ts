@@ -124,13 +124,10 @@ export function monthKey(start: string): string {
 /** Detail: "Mer. 31 déc. 2025 · 07:14 → 07:49". */
 export function formatDiveSpan(start: string, end: string): string {
   const s = parseWallClock(start);
-  return `${cap(fFullDate.format(s))} · ${fTime.format(s)} → ${formatOtherTime(end, start)}`;
-}
-
-/** Another time of the dive starting at `start`: "07:49", or "1 janv. 2026, 00:20" on another day. */
-export function formatOtherTime(time: string, start: string): string {
-  const text = fTime.format(parseWallClock(time));
-  return time.slice(0, 10) === start.slice(0, 10) ? text : `${formatDay(time)}, ${text}`;
+  const e = parseWallClock(end);
+  const sameDay = start.slice(0, 10) === end.slice(0, 10);
+  const endText = sameDay ? fTime.format(e) : `${fDate.format(e)}, ${fTime.format(e)}`;
+  return `${cap(fFullDate.format(s))} · ${fTime.format(s)} → ${endText}`;
 }
 
 /** A day: "30 déc. 2025" ("YYYY-MM-DD" or a wall-clock date-time). */

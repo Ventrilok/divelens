@@ -469,10 +469,6 @@ Les champs Dive Lens restent dans le catalogue Lightroom : ils ne sont pas écri
 
 **Signaler un problème.** Passez **Réglages › Diagnostic › Niveau du journal** sur **Détaillé**, reproduisez le problème, puis **Afficher le journal** : le dossier contient les deux journaux. [Ouvrez ensuite un ticket](https://github.com/Ventrilok/divelens/issues/new/choose) qui décrit le problème, sans y joindre les journaux : le dépôt GitHub est public, et les journaux contiennent vos sites de plongée et des chemins de fichiers. S'ils sont nécessaires, ils vous seront demandés : envoyez-les uniquement par e-mail à [divelens@querton.com](mailto:divelens@querton.com), avec le numéro du ticket.
 
-### Une autre heure dans BlueDive
-
-BlueDive garde l'heure d'une plongée selon le fuseau du Mac ou de l'iPhone. Quand les données de l'ordinateur de plongée donnent une heure, Dive Lens prend celle-là. Sinon, il prend celle que BlueDive affiche, qui change avec le fuseau du Mac.
-
 ---
 
 ## 12. Confidentialité

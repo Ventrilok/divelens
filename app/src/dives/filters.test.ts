@@ -8,7 +8,6 @@ function dive(p: Partial<Dive> & { id: string }): Dive {
   return {
     number: null,
     start: "2025-01-01T10:00:00",
-    shownStart: null,
     end: "2025-01-01T10:40:00",
     durationS: 2400,
     maxDepthM: null,
