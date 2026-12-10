@@ -227,7 +227,6 @@ Critères d'acceptation :
   - **Coordonnées GPS** comme dans Lightroom : degrés, minutes, secondes au dixième (environ 3 m) et hémisphère, ex. `20°15'11.2" S 57°30'45.0" E`. Même présentation dans le parcours (F5). La saisie d'un autre site (F5, étape 4) reste en degrés décimaux. **[Décidé, 2026-11-13]**
   - Une **carte du site** sous les coordonnées GPS, quand la plongée en a. C'est une carte en ligne, avec les données OpenStreetMap servies gratuitement par OpenFreeMap, sans compte ni clé. Sans Internet, le message « Carte indisponible sans Internet » la remplace. L'application n'envoie à l'hébergeur que la zone de carte affichée, aucune donnée de plongée. Les crédits de la carte sont écrits en petit sur une ligne sous la carte, toujours visibles : les règles d'OpenStreetMap interdisent de les masquer dès l'ouverture. Ils disparaissent avec la carte quand Internet manque. **[Décidé, 2026-11-13]**
   - Détails de la carte **[Décidé, 2026-11-15]** : style sombre bleuté (« Fiord »), clair (« Positron », même fournisseur) avec le thème clair **[Proposé, 2026-12-08]** ; environ 20 km de large à l'ouverture ; repère cyan, bleu-vert foncé avec le thème clair ; on la déplace à la souris et on zoome avec les boutons + / −, car la molette fait défiler la fiche ; pas de rotation.
-  - Quand l'application de plongée affiche une autre heure que celle utilisée (BlueDive, section 8), une ligne sous les heures, au ton neutre : « heure de l'ordinateur de plongée · BlueDive affiche 15:00 » (EN « dive computer's time · BlueDive shows 15:00 », DE « Uhrzeit des Tauchcomputers · BlueDive zeigt 15:00 ») ; avec la date quand le jour change aussi. **[Décidé, 2026-11-30]**
   - Les **notes** saisies par le plongeur dans son carnet, sous la carte, retours à la ligne conservés. Elles ne sont pas écrites dans Lightroom.
 
 Critères d'acceptation :
@@ -299,8 +298,6 @@ Chemin « sélection » : **choix unique**, comme Tagger la sélection avant le 
   - Explication sous la ligne, par exemple « Couvre la sélection : 4 des 5 photos tombent dans cette plongée, avec le décalage mémorisé de l'Olympus TG-6 (+4:00). » (EN « Covers the selection: 4 of the 5 photos fall in this dive, with the remembered offset of the Olympus TG-6 (+4:00). » **[Proposé, 2026-11-24]**).
   - Tant qu'aucune plongée n'est choisie, la fiche suit le repère. Une fois une plongée choisie, le repère peut se déplacer (décalages changés à l'étape 3), mais la fiche affichée ne saute pas sur la plongée qu'il désigne **[Décidé, 2026-11-15]**.
 - Barre du bas : la plongée choisie (ex. « 707 Maaya Thila ») et « Les N photos sélectionnées y seront rattachées » (EN « The N selected photos will be attached to it » **[Proposé, 2026-11-24]**) ; « ← Précédent », « Suivant → ». Tant que ni une plongée ni « Aucune plongée » n'est choisie, « Suivant » est grisé avec l'invite « Choisissez une plongée » (EN « Choose a dive ») **[Proposé, 2026-11-24]**.
-
-**Heure différente dans l'application de plongée [Décidé, 2026-11-30]** (BlueDive, section 8), dans les deux chemins : quand des plongées cochées, ou la plongée choisie, sont concernées, une ligne de plus dans la barre du bas, au ton neutre : « N plongées ont une autre heure dans BlueDive. Dive Lens utilise celle de l'ordinateur de plongée. », « 1 plongée a une autre heure… » au singulier (EN « N dives have a different time in BlueDive. Dive Lens uses the dive computer's. », « 1 dive has… » ; DE « N Tauchgänge haben in BlueDive eine andere Uhrzeit. Dive Lens verwendet die des Tauchcomputers. », « 1 Tauchgang hat… »). « En savoir plus » (EN « Learn more », DE « Mehr erfahren ») ouvre le guide sur GitHub, dans la langue de Dive Lens, au paragraphe de dépannage correspondant.
 
 #### Étape 3 — Horloges
 
@@ -680,7 +677,6 @@ Contenu du format commun pour une plongée :
 - un identifiant stable dans la source ;
 - numéro, début, fin, durée, profondeur max, températures max et min, note ;
 - le plongeur, si l'application de plongée en a (MacDive, BlueDive) **[Décidé, 2026-11-30]** ;
-- l'heure de début que l'application de plongée affiche, si ce n'est pas celle utilisée (BlueDive) **[Décidé, 2026-11-30]** ;
 - site, lieu, pays, latitude et longitude ;
 - la courbe de plongée : temps, profondeur, température, si disponible.
 
@@ -747,16 +743,16 @@ Mac seulement, base SQLite lue sur place, en lecture seule. Dernière de la list
 - **GPS d'une plongée** : le point d'entrée, sinon le point de sortie. 0/0 = pas de GPS. Une position seule, sans nom de site, est gardée.
 - **GPS dans « Autre site »** : celui de la plongée la plus récente de ce site qui a un GPS ; modifiable avant d'appliquer (F5).
 
-**Heure de début [Décidé, 2026-11-30]**
+**Heure de début [Décidé, 2026-12-10]**
 
-- Quand les données brutes de l'ordinateur de plongée donnent une heure, Dive Lens la prend, même si BlueDive affiche une autre heure. C'est une exception au principe « chaque valeur est reprise telle que l'application de plongée l'affiche » : l'heure de BlueDive change avec le fuseau du Mac.
-- Sinon (pas de données brutes, ou décodeur sans heure fiable pour ce modèle), Dive Lens prend l'heure que BlueDive affiche, dans le fuseau du Mac. Modèles sans heure fiable : ceux dont le décodeur complète l'heure avec le fuseau ou l'horloge du Mac (Cochran, Reefnet, Uwatec Aladin et Memomouse ; Uwatec Smart Pro, Com, Tec et Z ; Halcyon Symbios et Ratio / DiveSystem, qui en dépendent selon la version de leur logiciel) **[Proposé, 2026-11-30]**.
-- Quand les deux heures diffèrent d'une minute ou plus (secondes ignorées), la fiche de la plongée (F4) et l'étape Plongées (F5) le disent. Pas d'indication par ligne, et la cause (fuseau ou correction) n'est pas nommée.
+- L'heure que BlueDive affiche, lue avec le décalage horaire que BlueDive garde pour chaque plongée (`importUTCOffsetSeconds`, ajouté par la version de BlueDive qui garde le fuseau de l'import) : début = instant enregistré plus ce décalage, lu en UTC. Elle ne change pas avec le fuseau du Mac, et une heure corrigée dans BlueDive est reprise.
+- **Plongée sans décalage** (importée avant cette version de BlueDive, ou base d'une version plus ancienne) : écartée de Dive Lens, comme BlueDive l'annonce. Elle n'apparaît nulle part (liste, recherche, collections). Dans Réglages, sous l'état du carnet, une ligne : « N plongées sans fuseau horaire ne sont pas affichées. Dans BlueDive : Réglages › Gestion des données › Vérifier l'heure des anciennes plongées. », « 1 plongée sans fuseau horaire n'est pas affichée. … » au singulier (EN « N dives without a time zone are not shown. In BlueDive: Settings › Data Management › Review Older Dive Times. », « 1 dive without a time zone is not shown. … » ; DE « N Tauchgänge ohne Zeitzone werden nicht angezeigt. In BlueDive: Einstellungen › Datenverwaltung › Uhrzeit älterer Tauchgänge prüfen. », « 1 Tauchgang ohne Zeitzone wird nicht angezeigt. … »). Le compte porte sur tout le carnet, tous plongeurs confondus. Les noms de la page sont ceux de BlueDive dans chaque langue. **[Proposé, 2026-12-10]**
+- Les données brutes de l'ordinateur de plongée ne sont pas lues.
 
 **Durée et courbe [Décidé, 2026-11-30]**
 
 - **Durée** : les secondes enregistrées par BlueDive quand elles existent et s'accordent avec ses minutes (BlueDive ne les utilise qu'à cette condition) **[Proposé, 2026-11-30]**, sinon les minutes arrondies. La fin est le début plus la durée.
-- **Courbe** : celle que BlueDive enregistre, convertie en mètres et °C. Les données brutes ne servent qu'à l'heure de début.
+- **Courbe** : celle que BlueDive enregistre, convertie en mètres et °C.
 
 **Autres valeurs [Proposé, 2026-11-30]** : numéro, profondeur max (0 = aucune), température min et max, note (0 = sans note) et notes telles que BlueDive les enregistre.
 
