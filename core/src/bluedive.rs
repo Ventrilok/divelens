@@ -1,10 +1,10 @@
 //! BlueDive reader (SwiftData, an SQLite database, macOS).
 //!
-//! - Start: the dive computer's wall clock, decoded with libdivecomputer from
-//!   the raw download BlueDive keeps (`ZRAWDIVECOMPUTERDATA`). BlueDive itself
-//!   stores an instant (`ZTIMESTAMP`, seconds since 2001-01-01 00:00 UTC) and
-//!   shows it in the Mac's time zone: that time is used only when the raw
-//!   download gives none.
+//! - Start: the time BlueDive shows, an instant (`ZTIMESTAMP`, seconds since
+//!   2001-01-01 00:00 UTC) plus the time zone offset BlueDive keeps for each
+//!   dive (`ZIMPORTUTCOFFSETSECONDS`), read in UTC. Dives without an offset
+//!   (imported before BlueDive kept it, or a database older than that) are
+//!   left out, as BlueDive announced: their time follows the Mac's time zone.
 //! - Profile: the one BlueDive stores (`ZPROFILEDATA`, JSON).
 //! - Units: each dive names those its values and its profile are stored in.
 //! - Sites: BlueDive keeps no list of them (see `sites`).
@@ -15,11 +15,10 @@
 
 use std::path::Path;
 
-use chrono::{DateTime, Local, NaiveDateTime, TimeZone, Timelike};
+use chrono::{DateTime, NaiveDateTime};
 use rusqlite::{Connection, OptionalExtension, Row};
 use serde::Deserialize;
 
-use crate::divecomputer::Catalog;
 use crate::model::{Capabilities, Dive, DiveSource, Site, clean_notes, non_empty};
 use crate::profile::Sample;
 use crate::sqlite::{self, CORE_DATA_EPOCH};
@@ -32,7 +31,9 @@ pub use app::APP;
 
 pub struct BlueDive {
     conn: Connection,
-    computers: Catalog,
+    /// The dive's time zone offset in SQL: the column, or `NULL` in a
+    /// database from a BlueDive that did not keep it.
+    offset: &'static str,
 }
 
 impl BlueDive {
@@ -41,21 +42,29 @@ impl BlueDive {
     /// SQLite updates its `-shm` index, as for any reader.
     pub fn open(path: &Path) -> Result<Self> {
         let conn = sqlite::open_read_only(path, &["ZDIVE"])?;
-        Ok(Self {
-            conn,
-            computers: Catalog::new()?,
-        })
+        let kept: bool = conn.query_row(
+            "SELECT count(*) > 0 FROM pragma_table_info('ZDIVE')
+             WHERE name = 'ZIMPORTUTCOFFSETSECONDS'",
+            [],
+            |r| r.get(0),
+        )?;
+        let offset = if kept {
+            "ZIMPORTUTCOFFSETSECONDS"
+        } else {
+            "NULL"
+        };
+        Ok(Self { conn, offset })
     }
 }
 
-/// The wall clock BlueDive shows for an instant (`ZTIMESTAMP`), in `zone`.
-/// Never rounded up, so that the minute is the one shown.
-fn shown_by_bluedive<Tz: TimeZone>(core_data_s: f64, zone: &Tz) -> NaiveDateTime {
-    let secs = core_data_s.floor() as i64 + CORE_DATA_EPOCH;
+/// The wall clock BlueDive shows for an instant (`ZTIMESTAMP`) with the
+/// dive's offset from UTC. Never rounded up, so that the minute is the one
+/// shown.
+fn shown_by_bluedive(core_data_s: f64, offset_s: i64) -> NaiveDateTime {
+    let secs = core_data_s.floor() as i64 + CORE_DATA_EPOCH + offset_s;
     DateTime::from_timestamp(secs, 0)
         .unwrap_or_default()
-        .with_timezone(zone)
-        .naive_local()
+        .naive_utc()
 }
 
 /// A stored item: the byte `01`, then the data. Anything else is none.
@@ -130,15 +139,8 @@ fn samples(r: &Row, units: &Units) -> rusqlite::Result<Vec<Sample>> {
     Ok(samples)
 }
 
-fn dive_from_row(r: &Row, computers: &Catalog) -> rusqlite::Result<Dive> {
-    let shown = shown_by_bluedive(r.get("ZTIMESTAMP")?, &Local);
-    let computer: Option<String> = r.get("ZCOMPUTERNAME")?;
-    let start = computer
-        .and_then(|c| computers.find(&c))
-        .zip(stored(r, "ZRAWDIVECOMPUTERDATA")?)
-        .and_then(|(model, raw)| computers.start_time(model, raw))
-        .unwrap_or(shown);
-    let minute = |t: NaiveDateTime| (t.date(), t.hour(), t.minute());
+fn dive_from_row(r: &Row) -> rusqlite::Result<Dive> {
+    let start = shown_by_bluedive(r.get("ZTIMESTAMP")?, r.get("offset")?);
     let duration_s = duration_s(
         r.get::<_, Option<i64>>("ZDURATION")?.unwrap_or(0),
         r.get("ZDURATIONSECONDS")?,
@@ -154,7 +156,6 @@ fn dive_from_row(r: &Row, computers: &Catalog) -> rusqlite::Result<Dive> {
             .get::<_, Option<i64>>("ZDIVENUMBER")?
             .and_then(|n| u32::try_from(n).ok()),
         start,
-        shown_start: (minute(shown) != minute(start)).then_some(shown),
         end: start + chrono::Duration::seconds(i64::from(duration_s)),
         duration_s,
         max_depth_m: r
@@ -192,19 +193,25 @@ impl DiveSource for BlueDive {
     }
 
     fn dives(&self) -> Result<Vec<Dive>> {
-        let mut stmt = self.conn.prepare(
-            "SELECT hex(ZID) AS id, ZDIVENUMBER, ZTIMESTAMP, ZDURATION, ZDURATIONSECONDS,
-                    ZMAXDEPTH, ZMINTEMPERATURE, ZMAXTEMPERATURE, ZIMPORTDISTANCEUNIT,
-                    ZIMPORTTEMPERATUREUNIT, ZRATING, ZNOTES, ZDIVERNAME,
-                    ZSITENAME, ZLOCATION, ZSITECOUNTRY, ZSITELATITUDE, ZSITELONGITUDE,
-                    ZEXITLATITUDE, ZEXITLONGITUDE, ZCOMPUTERNAME, ZRAWDIVECOMPUTERDATA,
-                    ZPROFILEDATA
-             FROM ZDIVE",
-        )?;
+        let mut stmt = self.conn.prepare(&format!(
+            "SELECT hex(ZID) AS id, ZDIVENUMBER, ZTIMESTAMP, {0} AS offset, ZDURATION,
+                    ZDURATIONSECONDS, ZMAXDEPTH, ZMINTEMPERATURE, ZMAXTEMPERATURE,
+                    ZIMPORTDISTANCEUNIT, ZIMPORTTEMPERATUREUNIT, ZRATING, ZNOTES,
+                    ZDIVERNAME, ZSITENAME, ZLOCATION, ZSITECOUNTRY, ZSITELATITUDE,
+                    ZSITELONGITUDE, ZEXITLATITUDE, ZEXITLONGITUDE, ZPROFILEDATA
+             FROM ZDIVE WHERE {0} IS NOT NULL",
+            self.offset
+        ))?;
         let dives = stmt
-            .query_map([], |r| dive_from_row(r, &self.computers))?
+            .query_map([], dive_from_row)?
             .collect::<rusqlite::Result<Vec<_>>>()?;
         Ok(dives)
+    }
+
+    fn left_out(&self) -> Result<usize> {
+        let sql = format!("SELECT count(*) FROM ZDIVE WHERE {} IS NULL", self.offset);
+        let count: i64 = self.conn.query_row(&sql, [], |r| r.get(0))?;
+        Ok(usize::try_from(count).unwrap_or(0))
     }
 
     fn profile(&self, dive_id: &str) -> Result<Vec<Sample>> {

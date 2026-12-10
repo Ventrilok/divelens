@@ -216,6 +216,8 @@ pub(crate) struct DiveLog {
     choose_diver: bool,
     /// Every dive of the log, whoever dived it.
     total_dives: usize,
+    /// Dives of the log its reader leaves out (BlueDive: no time zone).
+    left_out: usize,
     /// Every named site of the log (the journey's other site).
     sites: Vec<Site>,
     /// Units of the dive application's preferences (the settings may force
@@ -286,7 +288,13 @@ pub(crate) async fn load_dives(app: AppHandle) -> Result<DiveLog, LoadError> {
         let result = open(&app, &source).and_then(|o| {
             let log = &o.log;
             let shown = divers::show(log.dives()?, source.diver.as_deref());
-            Ok((o.format, log.capabilities(), shown, log.sites()?))
+            Ok((
+                o.format,
+                log.capabilities(),
+                shown,
+                log.sites()?,
+                log.left_out()?,
+            ))
         });
         if matches!(result, Err(Error::AccessDenied(_))) {
             // The preferences are another place the system may refuse, and
@@ -296,8 +304,8 @@ pub(crate) async fn load_dives(app: AppHandle) -> Result<DiveLog, LoadError> {
             let _ = source_units(&app, &source);
         }
         match &result {
-            Ok((_, _, shown, sites)) => log::info!(
-                "dive log {}: {} dives, {} sites",
+            Ok((_, _, shown, sites, left_out)) => log::info!(
+                "dive log {}: {} dives, {} sites, {left_out} left out",
                 source.path.display(),
                 shown.dives.len(),
                 sites.len()
@@ -305,7 +313,7 @@ pub(crate) async fn load_dives(app: AppHandle) -> Result<DiveLog, LoadError> {
             Err(e) => log::warn!("dive log {} not read: {e:?}", source.path.display()),
         }
         match result {
-            Ok((format, capabilities, shown, sites)) => Ok(DiveLog {
+            Ok((format, capabilities, shown, sites, left_out)) => Ok(DiveLog {
                 source_units: source_units(&app, &source).into(),
                 source,
                 format,
@@ -315,6 +323,7 @@ pub(crate) async fn load_dives(app: AppHandle) -> Result<DiveLog, LoadError> {
                 diver: shown.diver,
                 choose_diver: shown.choose,
                 total_dives: shown.total,
+                left_out,
                 sites,
             }),
             Err(error) => Err(LoadError { source, error }),

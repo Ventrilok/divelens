@@ -365,6 +365,8 @@ export const fr: Record<Key, string> = {
   "settings.title": "Réglages",
   "settings.saveError": "Réglage non enregistré : {detail}",
   "settings.logLocked": "Écriture dans Lightroom en cours : le carnet de plongée pourra être changé une fois celle-ci terminée.",
+  "settings.leftOut_one": "{n} plongée sans fuseau horaire n'est pas affichée. Dans BlueDive : Réglages › Gestion des données › Vérifier l'heure des anciennes plongées.",
+  "settings.leftOut_other": "{n} plongées sans fuseau horaire ne sont pas affichées. Dans BlueDive : Réglages › Gestion des données › Vérifier l'heure des anciennes plongées.",
   "settings.source": "Carnet de plongée",
   "settings.app": "Application",
   "settings.appHint": "Source des plongées et des sites.",

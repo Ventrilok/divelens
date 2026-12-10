@@ -35,9 +35,6 @@ pub struct Dive {
     /// Dive number from the log. This is what the `DiveId` field holds.
     pub number: Option<u32>,
     pub start: NaiveDateTime,
-    /// The start the dive application shows, only when its minute differs from
-    /// the one used.
-    pub shown_start: Option<NaiveDateTime>,
     pub end: NaiveDateTime,
     pub duration_s: u32,
     pub max_depth_m: Option<f64>,
@@ -96,6 +93,10 @@ pub trait DiveSource {
     fn capabilities(&self) -> Capabilities;
     /// All dives, in no particular order.
     fn dives(&self) -> Result<Vec<Dive>>;
+    /// Dives of the log left out of `dives` (BlueDive: no time zone).
+    fn left_out(&self) -> Result<usize> {
+        Ok(0)
+    }
     /// Profile of one dive, sorted by time; empty when the dive has none.
     fn profile(&self, dive_id: &str) -> Result<Vec<Sample>>;
     /// Every named site of the log, including sites with no dive yet when the

@@ -415,7 +415,6 @@ mod tests {
             id: "UUID-A".into(),
             number: Some(700),
             start,
-            shown_start: None,
             end: start + chrono::Duration::seconds(6132),
             duration_s: 6132,
             max_depth_m: Some(31.25),

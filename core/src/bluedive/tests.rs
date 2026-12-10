@@ -9,14 +9,22 @@ use tempfile::TempDir;
 
 use super::*;
 use crate::conformance::reference;
-use crate::divecomputer::tests::sp2;
 
 const SCHEMA: &str = "
 CREATE TABLE ZDIVE ( Z_PK INTEGER PRIMARY KEY, Z_ENT INTEGER, Z_OPT INTEGER, ZDIVENUMBER INTEGER, ZDURATION INTEGER, ZISDECOMPRESSIONDIVE INTEGER, ZISREPETITIVEDIVE INTEGER, ZRATING INTEGER, ZAIRTEMPERATURE FLOAT, ZAVERAGEDEPTH FLOAT, ZCNSPERCENTAGE FLOAT, ZEXITLATITUDE FLOAT, ZEXITLONGITUDE FLOAT, ZMAXDEPTH FLOAT, ZMAXTEMPERATURE FLOAT, ZMINTEMPERATURE FLOAT, ZSITEALTITUDE FLOAT, ZSITELATITUDE FLOAT, ZSITELONGITUDE FLOAT, ZTIMESTAMP TIMESTAMP, ZWATERTEMPERATURE FLOAT, ZWEIGHTS FLOAT, ZBOAT VARCHAR, ZBUDDIES VARCHAR, ZCOMPUTERNAME VARCHAR, ZCOMPUTERSERIALNUMBER VARCHAR, ZCURRENT VARCHAR, ZDECOMPRESSIONALGORITHM VARCHAR, ZDIVEMASTER VARCHAR, ZDIVEOPERATOR VARCHAR, ZDIVETYPES VARCHAR, ZDIVERNAME VARCHAR, ZENTRYTYPE VARCHAR, ZIDENTIFIER VARCHAR, ZIMPORTDISTANCEUNIT VARCHAR, ZIMPORTPRESSUREUNIT VARCHAR, ZIMPORTTEMPERATUREUNIT VARCHAR, ZIMPORTVOLUMEUNIT VARCHAR, ZIMPORTWEIGHTUNIT VARCHAR, ZLOCATION VARCHAR, ZNOTES VARCHAR, ZSITEBODYOFWATER VARCHAR, ZSITECOUNTRY VARCHAR, ZSITEDIFFICULTY VARCHAR, ZSITENAME VARCHAR, ZSITEWATERTYPE VARCHAR, ZSKIPPER VARCHAR, ZSOURCEIMPORT VARCHAR, ZSURFACECONDITIONS VARCHAR, ZSURFACEINTERVAL VARCHAR, ZTAGS VARCHAR, ZVISIBILITY VARCHAR, ZWEATHER VARCHAR, ZWIND VARCHAR, ZWINDDIRECTION VARCHAR, ZID BLOB, ZPHOTOSDATA BLOB, ZDECOSTOPSDATA BLOB, ZFINGERPRINTDATA BLOB, ZPROFILEDATA BLOB, ZRAWDIVECOMPUTERDATA BLOB, ZTANKSDATA BLOB , ZSURFACEPRESSURE FLOAT, ZDURATIONSECONDS INTEGER);
 ";
 
+/// The columns BlueDive added when it began keeping each dive's time zone.
+const TIME_ZONE: &str = "
+ALTER TABLE ZDIVE ADD COLUMN ZTIDEHEIGHT FLOAT;
+ALTER TABLE ZDIVE ADD COLUMN ZTIDESTATE VARCHAR;
+ALTER TABLE ZDIVE ADD COLUMN ZIMPORTUTCOFFSETSECONDS INTEGER;
+ALTER TABLE ZDIVE ADD COLUMN ZIMPORTTIMEZONEIDENTIFIER VARCHAR;
+";
+
 // The reference log (`crate::conformance::reference`) as BlueDive stores it.
-// Starts and profiles are added by `reference_log`.
+// Starts and profiles are added by `reference_log`. Each dive has its own
+// time zone offset.
 const REFERENCE: &str = r#"
 INSERT INTO ZDIVE (Z_PK, ZID, ZDIVENUMBER, ZDURATION, ZDURATIONSECONDS, ZMAXDEPTH, ZIMPORTDISTANCEUNIT, ZMINTEMPERATURE, ZMAXTEMPERATURE, ZIMPORTTEMPERATUREUNIT, ZRATING, ZSITENAME, ZLOCATION, ZSITECOUNTRY, ZSITELATITUDE, ZSITELONGITUDE, ZDIVERNAME, ZNOTES) VALUES
   -- No profile, no raw download, no seconds.
@@ -53,20 +61,25 @@ UPDATE ZDIVE SET ZEXITLATITUDE = 25.0, ZEXITLONGITUDE = -77.5 WHERE ZDIVENUMBER 
 "#;
 
 /// A database holding `sql`, in WAL mode like every SwiftData store, closed.
+/// Dives `sql` gives no time zone offset get UTC's.
 fn database(dir: &Path, sql: &str) -> PathBuf {
     let path = dir.join("default.store");
     let conn = Connection::open(&path).unwrap();
     conn.execute_batch("PRAGMA journal_mode = WAL;").unwrap();
     conn.execute_batch(SCHEMA).unwrap();
+    conn.execute_batch(TIME_ZONE).unwrap();
     conn.execute_batch(sql).unwrap();
+    conn.execute_batch(
+        "UPDATE ZDIVE SET ZIMPORTUTCOFFSETSECONDS = 0 WHERE ZIMPORTUTCOFFSETSECONDS IS NULL",
+    )
+    .unwrap();
     path
 }
 
-/// A start as BlueDive stores it: the instant `wall_clock` is in the
-/// computer's time zone.
-fn timestamp(wall_clock: NaiveDateTime) -> i64 {
-    let local = Local.from_local_datetime(&wall_clock).earliest().unwrap();
-    local.timestamp() - CORE_DATA_EPOCH
+/// A start as BlueDive stores it: the instant `wall_clock` is at `offset_s`
+/// seconds from UTC.
+fn timestamp(wall_clock: NaiveDateTime, offset_s: i64) -> i64 {
+    wall_clock.and_utc().timestamp() - offset_s - CORE_DATA_EPOCH
 }
 
 /// A stored item: the byte `01`, then `data`.
@@ -78,12 +91,15 @@ fn stored_item(data: &[u8]) -> Vec<u8> {
 fn reference_log(dir: &Path) -> PathBuf {
     let path = database(dir, REFERENCE);
     let conn = Connection::open(&path).unwrap();
-    for d in &reference::DIVES {
+    for (i, d) in reference::DIVES.iter().enumerate() {
         let start: NaiveDateTime = d.start.parse().unwrap();
+        // From 4 hours behind UTC to 5 ahead.
+        let offset_s = (i as i64 - 4) * 3600;
         let changed = conn
             .execute(
-                "UPDATE ZDIVE SET ZTIMESTAMP = ?1 WHERE ZDIVENUMBER IS ?2",
-                (timestamp(start), d.number),
+                "UPDATE ZDIVE SET ZTIMESTAMP = ?1, ZIMPORTUTCOFFSETSECONDS = ?2
+                 WHERE ZDIVENUMBER IS ?3",
+                (timestamp(start, offset_s), offset_s, d.number),
             )
             .unwrap();
         assert_eq!(changed, 1, "dive {:?}", d.number);
@@ -109,20 +125,11 @@ fn reference_log(dir: &Path) -> PathBuf {
             })
             .collect();
         conn.execute(
-            "UPDATE ZDIVE SET ZCOMPUTERNAME = 'Sporasub SP2', ZRAWDIVECOMPUTERDATA = ?1,
-                    ZPROFILEDATA = ?2
-             WHERE ZDIVENUMBER IS ?3",
-            (
-                stored_item(&sp2(start)),
-                stored_item(&serde_json::to_vec(&curve).unwrap()),
-                d.number,
-            ),
+            "UPDATE ZDIVE SET ZPROFILEDATA = ?1 WHERE ZDIVENUMBER IS ?2",
+            (stored_item(&serde_json::to_vec(&curve).unwrap()), d.number),
         )
         .unwrap();
     }
-    // The dive computer's time wins over the one BlueDive shows.
-    conn.execute_batch("UPDATE ZDIVE SET ZTIMESTAMP = ZTIMESTAMP + 3600 WHERE ZDIVENUMBER = 101;")
-        .unwrap();
     path
 }
 
@@ -186,97 +193,62 @@ fn reads_a_full_dive() {
     let dives = log.dives().unwrap();
     let d = dives.iter().find(|d| d.number == Some(101)).unwrap();
     assert_eq!(d.id, "00000000000000000000000000000101");
-    assert_eq!(d.start, at(2025, 6, 14, 9, 30, 0), "dive computer");
-    assert_eq!(d.shown_start, Some(at(2025, 6, 14, 10, 30, 0)), "BlueDive");
+    assert_eq!(d.start, at(2025, 6, 14, 9, 30, 0));
     assert_eq!(d.end, at(2025, 6, 14, 10, 12, 30));
-    let json = serde_json::to_value(d).unwrap();
-    assert_eq!(json["shownStart"], "2025-06-14T10:30:00");
     let d = dives.iter().find(|d| d.number == Some(109)).unwrap();
-    assert_eq!((d.start, d.shown_start), (at(2025, 6, 18, 15, 30, 0), None));
+    assert_eq!(d.start, at(2025, 6, 18, 15, 30, 0));
     assert_eq!(d.site.id.as_deref(), Some("[25.0,-77.5]"));
+    assert_eq!(log.left_out().unwrap(), 0);
 }
 
 #[test]
-fn shown_start_only_when_the_minute_differs() {
-    let raw = blob(&stored_item(&sp2(at(2025, 6, 14, 9, 30, 0))));
-    let shown_start = |shown: NaiveDateTime| {
-        let dives = dives(&format!(
-            "INSERT INTO ZDIVE (ZTIMESTAMP, ZCOMPUTERNAME, ZRAWDIVECOMPUTERDATA)
-             VALUES ({}, 'Sporasub SP2', {raw})",
-            timestamp(shown)
-        ));
-        assert_eq!(dives[0].start, at(2025, 6, 14, 9, 30, 0));
-        dives[0].shown_start
-    };
-    let same_minute = at(2025, 6, 14, 9, 30, 20);
-    assert_eq!(shown_start(same_minute), None);
-    let minute_before = at(2025, 6, 14, 9, 29, 40);
-    assert_eq!(shown_start(minute_before), Some(minute_before));
-    let hour_later = at(2025, 6, 14, 10, 30, 0);
-    assert_eq!(shown_start(hour_later), Some(hour_later));
-    let day_later = at(2025, 6, 15, 9, 30, 0);
-    assert_eq!(shown_start(day_later), Some(day_later));
-}
-
-#[test]
-fn shown_in_summer_and_winter_time() {
-    let shown = |utc: NaiveDateTime| {
-        let core_data_s = (utc.and_utc().timestamp() - CORE_DATA_EPOCH) as f64;
-        shown_by_bluedive(core_data_s, &chrono_tz::Europe::Zurich)
-    };
-    assert_eq!(
-        shown(at(2025, 1, 15, 8, 0, 0)),
-        at(2025, 1, 15, 9, 0, 0),
-        "winter time"
-    );
-    assert_eq!(
-        shown(at(2025, 7, 15, 8, 0, 0)),
-        at(2025, 7, 15, 10, 0, 0),
-        "summer time"
-    );
-}
-
-#[test]
-fn raw_data_that_does_not_decode_falls_back() {
-    let shown = at(2025, 6, 14, 10, 30, 0);
-    let good = sp2(at(2025, 6, 14, 9, 30, 0));
-    let mut month_13 = good;
-    month_13[3] = 13;
-    let item = |data: &[u8]| blob(&stored_item(data));
-    let cases = [
-        ("truncated", "'Sporasub SP2'", item(&good[..20])),
-        ("empty", "'Sporasub SP2'", item(&[])),
-        ("impossible date", "'Sporasub SP2'", item(&month_13)),
-        ("unknown computer", "'Acme Wonder 3000'", item(&good)),
-        ("no computer", "NULL", item(&good)),
-        ("unreliable clock", "'Uwatec Smart Pro'", item(&[0; 2048])),
-        ("no leading byte", "'Sporasub SP2'", blob(&good)),
-        (
-            "another leading byte",
-            "'Sporasub SP2'",
-            blob(&[&[2], &good[..]].concat()),
-        ),
-        ("no data", "'Sporasub SP2'", "NULL".into()),
-        // Last: the other dives are not touched.
-        ("readable", "'Sporasub SP2'", item(&good)),
-    ];
-    let rows: Vec<_> = cases
+fn start_is_read_with_the_dive_offset() {
+    let start = at(2025, 3, 7, 23, 30, 0);
+    let rows: Vec<_> = [-14400, 0, 7200, 20700]
         .iter()
         .enumerate()
-        .map(|(i, (_, computer, raw))| format!("({i}, {}, {computer}, {raw})", timestamp(shown)))
+        .map(|(n, offset)| format!("({n}, {}, {offset})", timestamp(start, *offset)))
         .collect();
     let dives = dives(&format!(
-        "INSERT INTO ZDIVE (ZDIVENUMBER, ZTIMESTAMP, ZCOMPUTERNAME, ZRAWDIVECOMPUTERDATA)
-         VALUES {}",
+        "INSERT INTO ZDIVE (ZDIVENUMBER, ZTIMESTAMP, ZIMPORTUTCOFFSETSECONDS) VALUES {}",
         rows.join(", ")
     ));
-    assert_eq!(dives.len(), cases.len());
-    let (readable, others) = dives.split_last().unwrap();
-    for (d, (case, ..)) in others.iter().zip(&cases) {
-        assert_eq!((d.start, d.shown_start), (shown, None), "{case}");
-    }
-    assert_eq!(readable.start, at(2025, 6, 14, 9, 30, 0));
-    assert_eq!(readable.shown_start, Some(shown));
+    assert_eq!(dives.len(), 4);
+    assert!(dives.iter().all(|d| d.start == start));
+}
+
+#[test]
+fn dives_without_a_time_zone_are_left_out() {
+    let dir = TempDir::new().unwrap();
+    let path = database(
+        dir.path(),
+        "INSERT INTO ZDIVE (ZDIVENUMBER, ZTIMESTAMP, ZSITENAME) VALUES
+           (1, 0, 'Coral Garden'), (2, 0, 'Glacier Wall'), (3, 0, 'Pearl Bank');",
+    );
+    Connection::open(&path)
+        .unwrap()
+        .execute_batch("UPDATE ZDIVE SET ZIMPORTUTCOFFSETSECONDS = NULL WHERE ZDIVENUMBER > 1")
+        .unwrap();
+    let log = BlueDive::open(&path).unwrap();
+    let numbers: Vec<_> = log.dives().unwrap().iter().map(|d| d.number).collect();
+    assert_eq!(numbers, [Some(1)]);
+    assert_eq!(log.left_out().unwrap(), 2);
+    let sites: Vec<_> = log.sites().unwrap().into_iter().map(|s| s.name).collect();
+    assert_eq!(sites, [Some("Coral Garden".to_string())]);
+}
+
+#[test]
+fn a_database_from_before_time_zones_leaves_every_dive_out() {
+    let dir = TempDir::new().unwrap();
+    let path = dir.path().join("default.store");
+    let conn = Connection::open(&path).unwrap();
+    conn.execute_batch(SCHEMA).unwrap();
+    conn.execute_batch("INSERT INTO ZDIVE (ZDIVENUMBER, ZTIMESTAMP) VALUES (1, 0), (2, 0);")
+        .unwrap();
+    drop(conn);
+    let log = BlueDive::open(&path).unwrap();
+    assert!(log.dives().unwrap().is_empty());
+    assert_eq!(log.left_out().unwrap(), 2);
 }
 
 #[test]
@@ -535,7 +507,8 @@ fn reads_dives_still_in_the_wal() {
     bluedive
         .execute_batch(
             "PRAGMA wal_autocheckpoint = 0;
-             INSERT INTO ZDIVE (ZDIVENUMBER, ZTIMESTAMP) VALUES (2, 0);",
+             INSERT INTO ZDIVE (ZDIVENUMBER, ZTIMESTAMP, ZIMPORTUTCOFFSETSECONDS)
+             VALUES (2, 0, 0);",
         )
         .unwrap();
     let log = BlueDive::open(&path).unwrap();

@@ -247,7 +247,6 @@ fn dive(id: String, d: RawDive, site: Site) -> (Dive, Vec<Sample>) {
         id,
         number: d.number.filter(|n| *n > 0),
         start: d.start,
-        shown_start: None,
         end: d.start + chrono::Duration::seconds(i64::from(duration_s)),
         duration_s,
         max_depth_m,

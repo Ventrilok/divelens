@@ -118,7 +118,6 @@ fn dive_from_row(r: &Row, computers: &Catalog) -> rusqlite::Result<Dive> {
             .get::<_, Option<i64>>("number")?
             .and_then(|n| u32::try_from(n).ok()),
         start,
-        shown_start: None,
         end: start + chrono::Duration::seconds(i64::from(duration_s)),
         duration_s,
         max_depth_m: r.get::<_, Option<f64>>("max_depth")?.filter(|d| *d > 0.0),

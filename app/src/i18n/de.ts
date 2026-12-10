@@ -367,6 +367,8 @@ export const de: Record<Key, string> = {
   "settings.title": "Einstellungen",
   "settings.saveError": "Einstellung nicht gespeichert: {detail}",
   "settings.logLocked": "Es wird in Lightroom geschrieben: Das Logbuch kann geändert werden, sobald das Schreiben beendet ist.",
+  "settings.leftOut_one": "{n} Tauchgang ohne Zeitzone wird nicht angezeigt. In BlueDive: Einstellungen › Datenverwaltung › Uhrzeit älterer Tauchgänge prüfen.",
+  "settings.leftOut_other": "{n} Tauchgänge ohne Zeitzone werden nicht angezeigt. In BlueDive: Einstellungen › Datenverwaltung › Uhrzeit älterer Tauchgänge prüfen.",
   "settings.source": "Logbuch",
   "settings.app": "Anwendung",
   "settings.appHint": "Woher Tauchgänge und Tauchplätze stammen.",

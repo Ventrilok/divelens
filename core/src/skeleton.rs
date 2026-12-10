@@ -127,7 +127,6 @@ fn dive_from_row(r: &Row) -> rusqlite::Result<Dive> {
             .get::<_, Option<i64>>("number")?
             .and_then(|n| u32::try_from(n).ok()),
         start,
-        shown_start: None,
         end: start + chrono::Duration::seconds(i64::from(duration_s)),
         duration_s,
         // ADAPT: metres and °C, converted here if the application stores

@@ -345,6 +345,9 @@ impl<T: DiveSource + ?Sized> DiveSource for Arc<T> {
     fn dives(&self) -> Result<Vec<Dive>> {
         (**self).dives()
     }
+    fn left_out(&self) -> Result<usize> {
+        (**self).left_out()
+    }
     fn profile(&self, dive_id: &str) -> Result<Vec<Sample>> {
         (**self).profile(dive_id)
     }

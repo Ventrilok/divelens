@@ -32,8 +32,7 @@ The common tests read each copy and check that the reader:
   the app receives are the literal times below, with no time zone, and the
   end is the start plus the duration. Nothing depends on the computer's time
   zone (on macOS and Linux the tests run a second time, 14 hours ahead of
-  UTC), except the start of the BlueDive dives whose raw download, if any,
-  gives no time (below);
+  UTC);
 - gives **stable identifiers**: the same id for each dive and each site when
   the log is read again or opened again; no two dives share an id (even when
   they start at the same second); dives at the same site share its id;
@@ -60,11 +59,6 @@ The common tests read each copy and check that the reader:
 Values are always what the dive application itself shows. When an
 application stores something differently (in feet, or splitting names
 another way), the reader translates it so that the result matches.
-
-One exception: a BlueDive dive starts at the dive computer's time, when its
-raw download gives one. If BlueDive shows another time, seconds ignored, the
-reader gives it too (`shown_start`), and the app tells the diver. The common
-tests do not check `shown_start`: BlueDive's own do.
 
 ## The dives
 
@@ -219,17 +213,11 @@ with nothing but a date, and a raw download libdivecomputer cannot decode
 
 **BlueDive** (SQLite database):
 
-- a dive's start is an instant, seconds since 2001-01-01 00:00 UTC, which
-  BlueDive shows in the computer's time zone. The copy stores each start in
-  the time zone of the computer running the tests, so that the same times are
-  expected 14 hours ahead of UTC;
-- the dives with a profile have a raw download too, from which libdivecomputer
-  reads the start: a Sporasub SP2 header, with the start and nothing else.
-  101 is an hour later in BlueDive: the dive computer's time must win. 100,
-  103 and 104 have no raw download: BlueDive's time is used;
+- a dive's start is an instant, seconds since 2001-01-01 00:00 UTC, with the
+  dive's offset from UTC beside it; the dives are stored with offsets from 4
+  hours behind UTC to 5 ahead, so that only the offset gives the times back;
 - the profile is BlueDive's own, as JSON: times in minutes, depths and
-  temperatures in the dive's units. It is stored, as the raw download is,
-  after one byte, `01`;
+  temperatures in the dive's units. It is stored after one byte, `01`;
 - each dive names the units its values and its profile are stored in: 102 is
   in feet and °F, the others in metres and °C;
 - the duration is in minutes, with its seconds beside it when BlueDive has
@@ -251,9 +239,9 @@ with nothing but a date, and a raw download libdivecomputer cannot decode
   `-wal` and `-shm` files behind;
 - BlueDive has no "invalid" dives.
 
-BlueDive's own tests add cases the reference log leaves out: raw downloads
-that give no start (unreadable, unknown computer, unreliable clock), summer
-and winter time, kelvins and unknown units, a profile out of order or
+BlueDive's own tests add cases the reference log leaves out: dives without
+a time zone, and a database from before BlueDive kept it (both left out and
+counted), kelvins and unknown units, a profile out of order or
 unreadable, the texts for no site and no place in BlueDive's six languages,
 and a site with several positions (the list gives that of the most recent
 dive with one).
