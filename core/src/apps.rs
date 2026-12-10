@@ -25,7 +25,11 @@ use crate::{Capabilities, Dive, Result, Site};
 
 /// Every application Dive Lens reads, in the order Settings lists them. On
 /// each system, the first one available is the one used by default.
-pub static ALL: &[&DiveApp] = &[&crate::macdive::APP, &crate::subsurface::APP];
+pub static ALL: &[&DiveApp] = &[
+    &crate::macdive::APP,
+    &crate::subsurface::APP,
+    &crate::bluedive::APP,
+];
 
 /// A dive application, as Dive Lens knows it besides its reader.
 pub struct DiveApp {
@@ -121,13 +125,39 @@ pub struct Preferences {
     pub windows_key: Option<&'static str>,
     /// The units the application shows, from its preference values:
     /// `value("Group/key")` (Qt's notation; `value("key")` without a group)
-    /// gives a number when it is set. Used once the preferences are found;
+    /// gives a number or a text when it is set. Used once the preferences are found;
     /// without them, Dive Lens uses metres and °C.
     pub units: fn(&PreferenceValue<'_>) -> Units,
 }
 
 /// A preference value by key, as [`Preferences::units`] reads them.
-pub type PreferenceValue<'a> = dyn Fn(&str) -> Option<i64> + 'a;
+pub type PreferenceValue<'a> = dyn Fn(&str) -> Option<Preference> + 'a;
+
+/// A preference value: a number or a text.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Preference {
+    Number(i64),
+    Text(String),
+}
+
+impl Preference {
+    /// The value as a number; a text holding one counts (Qt writes numbers
+    /// both ways).
+    pub fn number(&self) -> Option<i64> {
+        match self {
+            Self::Number(n) => Some(*n),
+            Self::Text(s) => s.trim().parse().ok(),
+        }
+    }
+
+    /// The value as a text, when it is one.
+    pub fn text(&self) -> Option<&str> {
+        match self {
+            Self::Text(s) => Some(s),
+            Self::Number(_) => None,
+        }
+    }
+}
 
 /// Something said in each language of the app.
 #[derive(Debug, Clone, Copy, Serialize)]
@@ -167,7 +197,8 @@ pub struct Texts {
     pub locate: Option<&'static str>,
     /// What the screens say of a reader error, by its kind as the reader
     /// reports it: `notFound`, `notADiveLog` and `database` at least; any
-    /// other kind reads as `database`.
+    /// other kind reads as `database`; `accessDenied` (the system refusing
+    /// to let the application read the log) may be explained too.
     #[serde(serialize_with = "as_map")]
     pub problems: &'static [(&'static str, Problem)],
 }
@@ -314,6 +345,9 @@ impl<T: DiveSource + ?Sized> DiveSource for Arc<T> {
     fn dives(&self) -> Result<Vec<Dive>> {
         (**self).dives()
     }
+    fn left_out(&self) -> Result<usize> {
+        (**self).left_out()
+    }
     fn profile(&self, dive_id: &str) -> Result<Vec<Sample>> {
         (**self).profile(dive_id)
     }
@@ -335,6 +369,7 @@ mod tests {
         [
             Error::NotFound(p.clone()),
             Error::NotADiveLog(p.clone()),
+            Error::AccessDenied(p.clone()),
             Error::OldFormat(p.clone()),
             Error::SeveralLogs(p),
             Error::Database(String::new()),
@@ -620,7 +655,7 @@ mod tests {
             assert_eq!(available(os).collect::<Vec<_>>(), here, "{os:?}");
             assert_eq!(in_use("", os), here[0], "default on {os:?}");
             // Settings from a newer version.
-            assert_eq!(in_use("blueDive", os), here[0], "unknown on {os:?}");
+            assert_eq!(in_use("noSuchApp", os), here[0], "unknown on {os:?}");
             for app in ALL {
                 // Settings from another system: the default there.
                 let expected = if app.runs_on(os) { *app } else { here[0] };
@@ -633,6 +668,11 @@ mod tests {
         assert!(!crate::macdive::APP.runs_on(Os::Windows));
         assert_eq!(in_use("", Os::Windows).id, "subsurface");
         assert!(crate::subsurface::APP.runs_on(Os::MacOs));
+        // BlueDive is offered on macOS only, after the others.
+        assert!(crate::bluedive::APP.runs_on(Os::MacOs));
+        assert!(!crate::bluedive::APP.runs_on(Os::Windows));
+        assert_eq!(available(Os::MacOs).last().unwrap().id, "blueDive");
+        assert_eq!(available(Os::Windows).count(), 1, "the list on Windows");
     }
 
     /// Settings files, photos and remembered offsets already hold these.
@@ -641,6 +681,7 @@ mod tests {
         for (id, name, offsets) in [
             ("macDive", "MacDive", "clock-offsets.json"),
             ("subsurface", "Subsurface", "clock-offsets-subsurface.json"),
+            ("blueDive", "BlueDive", "clock-offsets-bluedive.json"),
         ] {
             let app = by_id(id).unwrap_or_else(|| panic!("{id} is no longer registered"));
             assert_eq!((app.name, app.offsets_file), (name, offsets), "{id}");
@@ -685,6 +726,12 @@ mod tests {
                     .join("Subsurface")
                     .join("diver.xml")
             )
+        );
+        assert_eq!(
+            (crate::bluedive::APP.standard_location)(&mac),
+            Some(PathBuf::from(
+                "/Users/diver/Library/Group Containers/group.app.bluedive.universal/Library/Application Support/default.store"
+            ))
         );
         let nowhere = Places {
             home: None,

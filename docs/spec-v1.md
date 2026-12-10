@@ -22,7 +22,7 @@ La V1 apporte en plus une fonctionnalité nouvelle : la **profondeur, la tempér
 
 | Inclus | Exclu (plus tard) |
 |---|---|
-| Sources : **MacDive et Subsurface** **[Décidé]** | BlueDive, Submersion |
+| Sources : **MacDive, Subsurface et BlueDive (Mac)** **[Décidé]** | Submersion |
 | **macOS (Intel et Apple Silicon) et Windows** **[Décidé]** ; MacDive sur Mac seulement, Subsurface sur les deux | Signature Windows (après la première version publique, section 9) |
 | Les trois usages actuels du plugin, repensés | Notion de « voyage » |
 | Données par photo (profondeur, température, temps écoulé) | Ajustement visuel sur la courbe de plongée |
@@ -151,7 +151,7 @@ Au premier lancement, l'application reprend automatiquement les réglages exista
 
 **Écran Réglages [Décidé, 2026-11-12]** — sections, dans l'ordre : Carnet de plongée, Affichage, Collections, Décalages d'horloge mémorisés (depuis le 2026-11-25, plus bas ; sa place **[Proposé, 2026-11-25]**), Sauvegarde des réglages (F11, depuis le 2026-11-13), Mises à jour (F13, depuis le 2026-11-15), Diagnostic, À propos. Chaque modification est enregistrée immédiatement, sans bouton « Enregistrer ». La ligne « Profondeur copiée dans l'altitude » quitte l'écran (plus bas) ; la section « Écriture sur les photos », qui ne contenait qu'elle, disparaît **[Proposé, 2026-11-24]**. Avant le 2026-11-24 : « Écriture sur les photos » entre Affichage et Collections.
 
-- **Source de plongée** : MacDive (Mac) ou Subsurface (Mac et Windows). Emplacement pré-rempli avec l'emplacement standard de l'application choisie, modifiable via un sélecteur. Pas de recherche automatique ailleurs sur le disque. **[Décidé]**
+- **Source de plongée** : MacDive (Mac), Subsurface (Mac et Windows) ou BlueDive (Mac). Emplacement pré-rempli avec l'emplacement standard de l'application choisie, modifiable via un sélecteur. Pas de recherche automatique ailleurs sur le disque. **[Décidé]**
   - Sur Windows, seul Subsurface est proposé : MacDive n'apparaît pas dans la liste. **[Décidé, 2026-11-12]**
   - Sous l'emplacement : état de la base (« Base valide · N plongées · N sites », ou le problème rencontré), « Choisir… » et, si l'emplacement n'est pas le standard, « Emplacement standard ». **[Décidé, 2026-11-12]**
   - **Subsurface [Décidé, 2026-11-12]** : un carnet Subsurface est soit un fichier (`.xml` ou `.ssrf`), soit un dossier (stockage git). Deux boutons, « Choisir un fichier… » et « Choisir un dossier… » ; l'état indique le format reconnu (« Fichier XML · N plongées · N sites » ou « Stockage git · N plongées · N sites »). Emplacement pré-rempli : le fichier standard de Subsurface, `<utilisateur>.xml` dans son dossier (`~/Library/Application Support/Subsurface/` sur Mac, `%APPDATA%\Subsurface\` sur Windows). Le « fichier par défaut » réglé dans Subsurface n'est pas lu.
@@ -227,7 +227,6 @@ Critères d'acceptation :
   - **Coordonnées GPS** comme dans Lightroom : degrés, minutes, secondes au dixième (environ 3 m) et hémisphère, ex. `20°15'11.2" S 57°30'45.0" E`. Même présentation dans le parcours (F5). La saisie d'un autre site (F5, étape 4) reste en degrés décimaux. **[Décidé, 2026-11-13]**
   - Une **carte du site** sous les coordonnées GPS, quand la plongée en a. C'est une carte en ligne, avec les données OpenStreetMap servies gratuitement par OpenFreeMap, sans compte ni clé. Sans Internet, le message « Carte indisponible sans Internet » la remplace. L'application n'envoie à l'hébergeur que la zone de carte affichée, aucune donnée de plongée. Les crédits de la carte sont écrits en petit sur une ligne sous la carte, toujours visibles : les règles d'OpenStreetMap interdisent de les masquer dès l'ouverture. Ils disparaissent avec la carte quand Internet manque. **[Décidé, 2026-11-13]**
   - Détails de la carte **[Décidé, 2026-11-15]** : style sombre bleuté (« Fiord »), clair (« Positron », même fournisseur) avec le thème clair **[Proposé, 2026-12-08]** ; environ 20 km de large à l'ouverture ; repère cyan, bleu-vert foncé avec le thème clair ; on la déplace à la souris et on zoome avec les boutons + / −, car la molette fait défiler la fiche ; pas de rotation.
-  - Quand l'application de plongée affiche une autre heure que celle utilisée (BlueDive, section 8), une ligne sous les heures, au ton neutre : « heure de l'ordinateur de plongée · BlueDive affiche 15:00 » (EN « dive computer's time · BlueDive shows 15:00 », DE « Uhrzeit des Tauchcomputers · BlueDive zeigt 15:00 ») ; avec la date quand le jour change aussi. **[Décidé, 2026-11-30]**
   - Les **notes** saisies par le plongeur dans son carnet, sous la carte, retours à la ligne conservés. Elles ne sont pas écrites dans Lightroom.
 
 Critères d'acceptation :
@@ -299,8 +298,6 @@ Chemin « sélection » : **choix unique**, comme Tagger la sélection avant le 
   - Explication sous la ligne, par exemple « Couvre la sélection : 4 des 5 photos tombent dans cette plongée, avec le décalage mémorisé de l'Olympus TG-6 (+4:00). » (EN « Covers the selection: 4 of the 5 photos fall in this dive, with the remembered offset of the Olympus TG-6 (+4:00). » **[Proposé, 2026-11-24]**).
   - Tant qu'aucune plongée n'est choisie, la fiche suit le repère. Une fois une plongée choisie, le repère peut se déplacer (décalages changés à l'étape 3), mais la fiche affichée ne saute pas sur la plongée qu'il désigne **[Décidé, 2026-11-15]**.
 - Barre du bas : la plongée choisie (ex. « 707 Maaya Thila ») et « Les N photos sélectionnées y seront rattachées » (EN « The N selected photos will be attached to it » **[Proposé, 2026-11-24]**) ; « ← Précédent », « Suivant → ». Tant que ni une plongée ni « Aucune plongée » n'est choisie, « Suivant » est grisé avec l'invite « Choisissez une plongée » (EN « Choose a dive ») **[Proposé, 2026-11-24]**.
-
-**Heure différente dans l'application de plongée [Décidé, 2026-11-30]** (BlueDive, section 8), dans les deux chemins : quand des plongées cochées, ou la plongée choisie, sont concernées, une ligne de plus dans la barre du bas, au ton neutre : « N plongées ont une autre heure dans BlueDive. Dive Lens utilise celle de l'ordinateur de plongée. », « 1 plongée a une autre heure… » au singulier (EN « N dives have a different time in BlueDive. Dive Lens uses the dive computer's. », « 1 dive has… » ; DE « N Tauchgänge haben in BlueDive eine andere Uhrzeit. Dive Lens verwendet die des Tauchcomputers. », « 1 Tauchgang hat… »). « En savoir plus » (EN « Learn more », DE « Mehr erfahren ») ouvre le guide sur GitHub, dans la langue de Dive Lens, au paragraphe de dépannage correspondant.
 
 #### Étape 3 — Horloges
 
@@ -429,7 +426,7 @@ Chemin « catalogue » (repris de Créer les collections d'avant le 2026-11-24) 
 - Une photo seulement dans la marge reçoit les infos de plongée et le lieu, mais **pas** les données par photo. **[Décidé]**
 - Une photo qui tomberait dans deux plongées (marges qui se chevauchent) va à la plongée dont elle est le plus proche. **[Décidé, 2026-11-12]**
 - Une plongée sans photo ne crée pas de collection : elle est seulement signalée. **[Décidé]**
-- **Plongées lues une seule fois [Décidé, 2026-11-14]** : les plongées choisies, leurs courbes et l'application dont elles viennent sont lues au passage de l'étape 2 à l'étape 3, avec la recherche des photos. « Appliquer » écrit celles-là, sans relire le carnet : jamais de mélange entre deux carnets, et le champ Source (« MacDive » / « Subsurface », section 7) est toujours celui du carnet lu. Si le carnet réglé a changé entre-temps, « Appliquer » est refusé et il faut recommencer (F2). Revenir à l'étape 2 puis repasser à l'étape 3 lance une nouvelle recherche ; seule la dernière lancée compte : une recherche plus lente lancée avant (plus de plongées) ne la remplace jamais, ni pour les compteurs, ni pour « Suggérer », ni pour « Appliquer ». (Avant le 2026-11-24 : au passage de l'étape 1 à l'étape 2 de Créer les collections.)
+- **Plongées lues une seule fois [Décidé, 2026-11-14]** : les plongées choisies, leurs courbes et l'application dont elles viennent sont lues au passage de l'étape 2 à l'étape 3, avec la recherche des photos. « Appliquer » écrit celles-là, sans relire le carnet : jamais de mélange entre deux carnets, et le champ Source (« MacDive » / « Subsurface » / « BlueDive », section 7) est toujours celui du carnet lu. Si le carnet réglé a changé entre-temps, « Appliquer » est refusé et il faut recommencer (F2). Revenir à l'étape 2 puis repasser à l'étape 3 lance une nouvelle recherche ; seule la dernière lancée compte : une recherche plus lente lancée avant (plus de plongées) ne la remplace jamais, ni pour les compteurs, ni pour « Suggérer », ni pour « Appliquer ». (Avant le 2026-11-24 : au passage de l'étape 1 à l'étape 2 de Créer les collections.)
 - **Relancer** un groupe ne fait qu'ajouter : les photos mal classées lors d'un passage précédent restent où elles sont, et l'utilisateur les corrige lui-même. Les photos reprises voient leurs valeurs réécrites. **[Décidé]** L'altitude que Dive Lens y avait écrite suit la règle du repère d'altitude (F7) : effacée si la photo n'a plus de profondeur (passée dans la marge, plongée sans courbe) **[Décidé, 2026-11-15]**, et aussi si elle passe dans une autre plongée sans nouvelle altitude (option altitude décochée), comme dans le chemin « sélection » **[Proposé, 2026-11-15]**.
 - Si l'utilisateur change l'horloge de l'appareil ou de l'ordinateur de plongée en cours de voyage, il traite deux groupes séparés. **[Décidé]**
 
@@ -680,7 +677,6 @@ Contenu du format commun pour une plongée :
 - un identifiant stable dans la source ;
 - numéro, début, fin, durée, profondeur max, températures max et min, note ;
 - le plongeur, si l'application de plongée en a (MacDive, BlueDive) **[Décidé, 2026-11-30]** ;
-- l'heure de début que l'application de plongée affiche, si ce n'est pas celle utilisée (BlueDive) **[Décidé, 2026-11-30]** ;
 - site, lieu, pays, latitude et longitude ;
 - la courbe de plongée : temps, profondeur, température, si disponible.
 
@@ -729,11 +725,7 @@ Contenu du format commun pour une plongée :
 - les photos déjà taguées gardent leurs valeurs jusqu'à une nouvelle application, qui écrit alors les heures et la durée de Subsurface ;
 - la documentation (F12) le dit en une phrase.
 
-### Sources suivantes **[Décidé]**
-
-BlueDive (ci-dessous), puis Submersion, après examen de son stockage.
-
-#### BlueDive **[Décidé, 2026-11-30]**
+### BlueDive (Mac) **[Décidé, 2026-11-30]**
 
 Mac seulement, base SQLite lue sur place, en lecture seule. Dernière de la liste des applications dans Réglages : MacDive reste celle par défaut sur Mac. Seules les plongées sont lues (ni certifications, ni assurances, ni matériel, ni photos).
 
@@ -751,16 +743,16 @@ Mac seulement, base SQLite lue sur place, en lecture seule. Dernière de la list
 - **GPS d'une plongée** : le point d'entrée, sinon le point de sortie. 0/0 = pas de GPS. Une position seule, sans nom de site, est gardée.
 - **GPS dans « Autre site »** : celui de la plongée la plus récente de ce site qui a un GPS ; modifiable avant d'appliquer (F5).
 
-**Heure de début [Décidé, 2026-11-30]**
+**Heure de début [Décidé, 2026-12-10]**
 
-- Quand les données brutes de l'ordinateur de plongée donnent une heure, Dive Lens la prend, même si BlueDive affiche une autre heure. C'est une exception au principe « chaque valeur est reprise telle que l'application de plongée l'affiche » : l'heure de BlueDive change avec le fuseau du Mac.
-- Sinon (pas de données brutes, ou décodeur sans heure fiable pour ce modèle), Dive Lens prend l'heure que BlueDive affiche, dans le fuseau du Mac. Modèles sans heure fiable : ceux dont le décodeur complète l'heure avec le fuseau ou l'horloge du Mac (Cochran, Reefnet, Uwatec Aladin et Memomouse ; Uwatec Smart Pro, Com, Tec et Z ; Halcyon Symbios et Ratio / DiveSystem, qui en dépendent selon la version de leur logiciel) **[Proposé, 2026-11-30]**.
-- Quand les deux heures diffèrent d'une minute ou plus (secondes ignorées), la fiche de la plongée (F4) et l'étape Plongées (F5) le disent. Pas d'indication par ligne, et la cause (fuseau ou correction) n'est pas nommée.
+- L'heure que BlueDive affiche, lue avec le décalage horaire que BlueDive garde pour chaque plongée (`importUTCOffsetSeconds`, ajouté par la version de BlueDive qui garde le fuseau de l'import) : début = instant enregistré plus ce décalage, lu en UTC. Elle ne change pas avec le fuseau du Mac, et une heure corrigée dans BlueDive est reprise.
+- **Plongée sans décalage** (importée avant cette version de BlueDive, ou base d'une version plus ancienne) : écartée de Dive Lens, comme BlueDive l'annonce. Elle n'apparaît nulle part (liste, recherche, collections). Dans Réglages, sous l'état du carnet, une ligne : « N plongées sans fuseau horaire ne sont pas affichées. Dans BlueDive : Réglages › Gestion des données › Vérifier l'heure des anciennes plongées. », « 1 plongée sans fuseau horaire n'est pas affichée. … » au singulier (EN « N dives without a time zone are not shown. In BlueDive: Settings › Data Management › Review Older Dive Times. », « 1 dive without a time zone is not shown. … » ; DE « N Tauchgänge ohne Zeitzone werden nicht angezeigt. In BlueDive: Einstellungen › Datenverwaltung › Uhrzeit älterer Tauchgänge prüfen. », « 1 Tauchgang ohne Zeitzone wird nicht angezeigt. … »). Le compte porte sur tout le carnet, tous plongeurs confondus. Les noms de la page sont ceux de BlueDive dans chaque langue. **[Proposé, 2026-12-10]**
+- Les données brutes de l'ordinateur de plongée ne sont pas lues.
 
 **Durée et courbe [Décidé, 2026-11-30]**
 
 - **Durée** : les secondes enregistrées par BlueDive quand elles existent et s'accordent avec ses minutes (BlueDive ne les utilise qu'à cette condition) **[Proposé, 2026-11-30]**, sinon les minutes arrondies. La fin est le début plus la durée.
-- **Courbe** : celle que BlueDive enregistre, convertie en mètres et °C. Les données brutes ne servent qu'à l'heure de début.
+- **Courbe** : celle que BlueDive enregistre, convertie en mètres et °C.
 
 **Autres valeurs [Proposé, 2026-11-30]** : numéro, profondeur max (0 = aucune), température min et max, note (0 = sans note) et notes telles que BlueDive les enregistre.
 
@@ -772,13 +764,17 @@ Mac seulement, base SQLite lue sur place, en lecture seule. Dernière de la list
 
 - La lecture est refusée au départ, sans aucune demande. Le plongeur l'autorise dans Réglages Système › Confidentialité et sécurité › Fichiers et dossiers, où macOS ajoute de lui-même les lignes de BlueDive sous Dive Lens au premier refus. L'accord tient après fermeture de Dive Lens.
 - Deux lignes distinctes (d'après l'ordre du test) : la base (en anglais « Data shared by BlueDive and affiliated apps ») et les réglages de BlueDive (« BlueDive »), d'où vient le choix « Comme BlueDive » des unités. Dive Lens tente les deux lectures dès le premier essai, pour que les deux lignes apparaissent ensemble.
-- **Base refusée** : écran d'erreur du carnet, « macOS n'autorise pas l'accès à BlueDive » ; « Dans Réglages Système › Confidentialité et sécurité › Fichiers et dossiers, activez les deux lignes BlueDive sous Dive Lens, puis rouvrez Dive Lens. » ; « Localiser la base… », « Réessayer ». (EN « macOS does not allow access to BlueDive » ; « In System Settings › Privacy & Security › Files & Folders, turn on both BlueDive lines under Dive Lens, then reopen Dive Lens. » DE « macOS erlaubt den Zugriff auf BlueDive nicht » ; « Aktivieren Sie in Systemeinstellungen › Datenschutz & Sicherheit › Dateien & Ordner beide BlueDive-Zeilen unter Dive Lens und öffnen Sie Dive Lens erneut. »)
+- **Base refusée** : écran d'erreur du carnet, « macOS n'autorise pas l'accès à BlueDive » ; « Dans Réglages Système › Confidentialité et sécurité › Fichiers et dossiers, activez les deux lignes BlueDive sous Dive Lens, puis rouvrez Dive Lens. » ; boutons, dans cet ordre **[Décidé, 2026-12-01]** : « Ouvrir Réglages Système » (ouvre la page Fichiers et dossiers), « Réessayer », « Localiser la base… ». (EN « macOS does not allow access to BlueDive » ; « In System Settings › Privacy & Security › Files & Folders, turn on both BlueDive lines under Dive Lens, then reopen Dive Lens. » bouton « Open System Settings ». DE « macOS erlaubt den Zugriff auf BlueDive nicht » ; « Aktivieren Sie in Systemeinstellungen › Datenschutz & Sicherheit › Dateien & Ordner beide BlueDive-Zeilen unter Dive Lens und öffnen Sie Dive Lens erneut. » ; Schaltfläche « Systemeinstellungen öffnen »)
 - **Réglages refusés, base autorisée** : les plongées s'affichent, en m et °C, sans message. Le guide le dit.
 - macOS 14 à 26 : non constaté ; d'après Apple, une fenêtre y demande l'accord.
 
 **Textes de Réglages et de l'écran d'erreur** : ceux de MacDive, adaptés ; « Base BlueDive introuvable. Aucune base à l'emplacement indiqué. BlueDive la crée à sa première ouverture sur ce Mac. » ; « Ce fichier n'est pas une base BlueDive. Choisissez le fichier default.store. » ; « Impossible de lire la base BlueDive. Réessayez dans un instant. » (EN « BlueDive database not found. There is no database at this location. BlueDive creates it the first time it opens on this Mac. » ; « This is not a BlueDive database. Choose the default.store file. » ; « The BlueDive database could not be read. Try again in a moment. » DE « BlueDive-Datenbank nicht gefunden. An diesem Ort gibt es keine Datenbank. BlueDive legt sie beim ersten Öffnen auf diesem Mac an. » ; « Das ist keine BlueDive-Datenbank. Wählen Sie die Datei default.store. » ; « Die BlueDive-Datenbank konnte nicht gelesen werden. Versuchen Sie es gleich noch einmal. »)
 
 **Hors périmètre [Décidé, 2026-11-30]** : les signets et les photos rattachées dans BlueDive.
+
+### Sources suivantes **[Décidé]**
+
+Submersion, après examen de son stockage.
 
 ## 9. Points techniques à vérifier avant développement
 

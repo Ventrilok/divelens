@@ -173,6 +173,7 @@ pub(crate) fn conformance() -> Vec<crate::conformance::Run> {
             diver: true,
         },
         marks_invalid: false,
+        unused_sites: true,
     }]
 }
 

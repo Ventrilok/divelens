@@ -104,6 +104,7 @@ export const en = {
   "sel.none": "Check one or more dives",
 
   "err.retry": "Try again",
+  "err.openSettings": "Open System Settings",
   "settings.chooseFile": "Choose a file…",
   "settings.chooseFolder": "Choose a folder…",
   "diver.title": "Which diver?",
@@ -362,6 +363,8 @@ export const en = {
   "settings.title": "Settings",
   "settings.saveError": "Setting not saved: {detail}",
   "settings.logLocked": "Writing to Lightroom: the dive log can be changed once the write is done.",
+  "settings.leftOut_one": "{n} dive without a time zone is not shown. In BlueDive: Settings › Data Management › Review Older Dive Times.",
+  "settings.leftOut_other": "{n} dives without a time zone are not shown. In BlueDive: Settings › Data Management › Review Older Dive Times.",
   "settings.source": "Dive log",
   "settings.app": "Application",
   "settings.appHint": "Where dives and sites come from.",

@@ -614,7 +614,7 @@ mod tests {
         );
         // A kind this version does not know keeps the locations.
         let s: Settings =
-            serde_json::from_str(r#"{"source":{"kind":"blueDive","macDivePath":"/A.sqlite"}}"#)
+            serde_json::from_str(r#"{"source":{"kind":"noSuchApp","macDivePath":"/A.sqlite"}}"#)
                 .unwrap();
         assert_eq!(s.source.app(Os::MacOs), md);
         assert_eq!(s.source.app(Os::Windows), ss);
@@ -626,18 +626,18 @@ mod tests {
         // Standard (null), a newer version's application, a value that is
         // not a path: the other locations stay.
         let s: Settings = serde_json::from_str(
-            r#"{"version":5,"source":{"kind":"blueDive","locations":{"macDive":null,
-                "subsurface":"/Logs/diver.xml","blueDive":"/Logs/blue.db","oops":3}}}"#,
+            r#"{"version":5,"source":{"kind":"noSuchApp","locations":{"macDive":null,
+                "subsurface":"/Logs/diver.xml","noSuchApp":"/Logs/blue.db","oops":3}}}"#,
         )
         .unwrap();
         assert_eq!(
             s.source.locations,
             locations(&[
-                ("blueDive", "/Logs/blue.db"),
+                ("noSuchApp", "/Logs/blue.db"),
                 ("subsurface", "/Logs/diver.xml")
             ])
         );
-        assert_eq!(s.source.kind, "blueDive", "kept for the newer version");
+        assert_eq!(s.source.kind, "noSuchApp", "kept for the newer version");
         // Kept through a save.
         let dir = dir("each-location");
         Settings::update(&dir, |t| *t = s.clone()).unwrap();
@@ -678,7 +678,7 @@ mod tests {
         assert_eq!(s.source.diver(&subsurface::APP), Some("Ada"), "trimmed");
         assert_eq!(s.source.diver(&macdive::APP), Some("Max"));
         // A newer version's application keeps its diver.
-        s.source.divers.insert("blueDive".into(), "Zoe".into());
+        s.source.divers.insert("noSuchApp".into(), "Zoe".into());
         let read = Settings::from_export(&s.to_export()).unwrap();
         assert_eq!(read.source.divers, s.source.divers);
         let dir = dir("divers");
@@ -690,7 +690,7 @@ mod tests {
         s.source.set_diver(&macdive::APP, Some("  ".into()));
         assert_eq!(s.source.diver(&subsurface::APP), None);
         assert_eq!(s.source.diver(&macdive::APP), None);
-        assert_eq!(s.source.divers.len(), 1, "only blueDive's is left");
+        assert_eq!(s.source.divers.len(), 1, "only noSuchApp's is left");
         // Hand-edited blank: no choice.
         s.source.divers.insert("subsurface".into(), "   ".into());
         assert_eq!(s.source.diver(&subsurface::APP), None);

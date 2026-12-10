@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { setLanguage } from "./i18n";
-import { appOf, chooseButtons, errorKind, errorText, readText, setApps, withDiver, withLocation } from "./sourceText";
+import { appOf, chooseButtons, errorKind, errorText, opensSystemSettings, readText, setApps, withDiver, withLocation } from "./sourceText";
 import type { AppTexts, DiveApp, ReaderError } from "./types";
 
 // Fictional applications, described as the back end describes them
@@ -55,6 +55,8 @@ describe("errorKind", () => {
     expect(errorKind(fileApp, { kind: "notFound", detail: "" })).toBe("notFound");
     expect(errorKind(eitherApp, { kind: "notADiveLog", detail: "" })).toBe("notADiveLog");
     expect(errorKind(eitherApp, { kind: "badProfile", detail: "" })).toBe("database");
+    // An application without a text for a refused access says it could not read the log.
+    expect(errorKind(fileApp, { kind: "accessDenied", detail: "" })).toBe("database");
     // Only the application's own texts, never an object's built-in keys.
     expect(errorKind(fileApp, { kind: "constructor", detail: "" } as unknown as ReaderError)).toBe("database");
   });
@@ -72,7 +74,7 @@ describe("the dive applications", () => {
     expect(appOf("eitherLog")).toBe(eitherApp);
     expect(appOf("fileLog")).toBe(fileApp);
     // Settings from another system or a newer version.
-    expect(appOf("blueDive")).toBe(fileApp);
+    expect(appOf("noSuchApp")).toBe(fileApp);
     setApps([eitherApp]);
     expect(appOf("fileLog")).toBe(eitherApp);
   });
@@ -141,5 +143,14 @@ describe("the dive applications", () => {
       divers: { fileLog: "Ada Coral", eitherLog: "Max Lagoon" },
     });
     expect(source.divers.eitherLog, "unchanged").toBe("Ada Coral");
+  });
+});
+
+describe("opensSystemSettings", () => {
+  it("is true only for a refused access the application explains", () => {
+    expect(opensSystemSettings("accessDenied")).toBe(true);
+    // accessDenied of an application without a text is shown as "database".
+    expect(opensSystemSettings("database")).toBe(false);
+    expect(opensSystemSettings("notFound")).toBe(false);
   });
 });

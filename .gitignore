@@ -15,6 +15,7 @@ secrets/
 !**/tests/fixtures/**/*.sqlite
 *.ssrf
 !**/tests/fixtures/**/*.ssrf
+*.store
 
 # Build output
 target/

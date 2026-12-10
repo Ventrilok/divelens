@@ -179,6 +179,9 @@ function SourceSection({
               </button>
             )}
           </div>
+          {logState.status === "ok" && logState.log.leftOut > 0 && (
+            <span className="set-note">{tn("settings.leftOut", logState.log.leftOut)}</span>
+          )}
           {writing && <span className="set-note">{t("settings.logLocked")}</span>}
         </div>
       </Row>

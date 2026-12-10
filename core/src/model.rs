@@ -57,6 +57,11 @@ pub struct Dive {
     pub diver: Option<String>,
 }
 
+/// Text without the spaces around it; blank text is a missing value.
+pub(crate) fn non_empty(s: Option<String>) -> Option<String> {
+    s.map(|s| s.trim().to_string()).filter(|s| !s.is_empty())
+}
+
 /// Notes as shown: line breaks as `\n`, blank notes as `None`.
 pub(crate) fn clean_notes(notes: Option<String>) -> Option<String> {
     let notes = notes?.replace("\r\n", "\n").replace('\r', "\n");
@@ -88,9 +93,13 @@ pub trait DiveSource {
     fn capabilities(&self) -> Capabilities;
     /// All dives, in no particular order.
     fn dives(&self) -> Result<Vec<Dive>>;
+    /// Dives of the log left out of `dives` (BlueDive: no time zone).
+    fn left_out(&self) -> Result<usize> {
+        Ok(0)
+    }
     /// Profile of one dive, sorted by time; empty when the dive has none.
     fn profile(&self, dive_id: &str) -> Result<Vec<Sample>>;
-    /// Every named site of the log, including sites with no dive yet, in no
-    /// particular order.
+    /// Every named site of the log, including sites with no dive yet when the
+    /// application keeps a list of sites, in no particular order.
     fn sites(&self) -> Result<Vec<Site>>;
 }

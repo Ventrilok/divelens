@@ -20,18 +20,15 @@ use chrono::{DateTime, NaiveDateTime};
 use rusqlite::{Connection, OptionalExtension, Row};
 
 use crate::divecomputer::Catalog;
-use crate::model::{Capabilities, Dive, DiveSource, Site, clean_notes};
+use crate::model::{Capabilities, Dive, DiveSource, Site, clean_notes, non_empty};
 use crate::profile::Sample;
-use crate::sqlite;
+use crate::sqlite::{self, CORE_DATA_EPOCH};
 use crate::{Error, Result};
 
 mod app;
 mod zone;
 
 pub use app::APP;
-
-/// Seconds between 1970-01-01 and 2001-01-01 (Core Data reference date).
-const CORE_DATA_EPOCH: i64 = 978_307_200;
 
 /// Standard location of the MacDive database, relative to the home folder.
 pub const DEFAULT_RELATIVE_PATH: &str = "Library/Application Support/MacDive/MacDive.sqlite";
@@ -64,10 +61,6 @@ impl MacDive {
 fn wall_clock(core_data_s: f64, zone: Option<&[u8]>) -> NaiveDateTime {
     let secs = core_data_s.round() as i64 + CORE_DATA_EPOCH;
     zone::wall_clock(DateTime::from_timestamp(secs, 0).unwrap_or_default(), zone)
-}
-
-fn non_empty(s: Option<String>) -> Option<String> {
-    s.map(|s| s.trim().to_string()).filter(|s| !s.is_empty())
 }
 
 /// The diver's name: first and last name, each trimmed, the non-blank ones
