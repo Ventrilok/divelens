@@ -116,7 +116,7 @@ pub static APP: DiveApp = DiveApp {
                     "database",
                     Problem {
                         title: "Die MacDive-Datenbank konnte nicht gelesen werden",
-                        text: "Wenn sie in iCloud liegt, prüfen Sie, ob sie auf diesen Mac geladen ist.",
+                        text: "Wenn sie in iCloud liegt, prüfen Sie, ob sie auf diesen Mac heruntergeladen ist.",
                     },
                 ),
             ],

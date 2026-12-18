@@ -1,6 +1,6 @@
 # Dive Lens — Benutzerhandbuch
 
-Dive Lens verknüpft Ihre Unterwasserfotos in Adobe Lightroom Classic mit Ihrem Logbuch. Es liest Ihr Logbuch aus **MacDive** (Mac), **Subsurface** (Mac und Windows) oder **BlueDive** (Mac). In einem Ablauf mit fünf Schritten wählen Sie die Fotos und die Tauchgänge, stellen die Kamerauhren ein, prüfen, was geschrieben wird, und wenden dann an: Dive Lens legt die Fotos in eine Sammlung pro Tauchgang und schreibt die Tauchgangsdaten darauf: Tauchgangsnummer, Zeiten, Tiefe, Temperaturen, Bewertung und Tauchplatz. Hat der Tauchgang ein Profil, erhält jedes Foto außerdem die **Tiefe, die Wassertemperatur und die Tauchzeit im Moment der Aufnahme**.
+Dive Lens verknüpft Ihre Unterwasserfotos in Adobe Lightroom Classic mit Ihrem Logbuch. Es liest Ihr Logbuch aus **MacDive** (Mac), **Subsurface** (Mac und Windows) oder **BlueDive** (Mac). In einem Ablauf mit fünf Schritten wählen Sie die Fotos und die Tauchgänge, stellen die Kamerazeit ein, prüfen, was geschrieben wird, und wenden dann an: Dive Lens legt die Fotos in eine Sammlung pro Tauchgang und schreibt die Tauchgangsdaten darauf: Tauchgangsnummer, Zeiten, Tiefe, Temperaturen, Bewertung und Tauchplatz. Hat der Tauchgang ein Profil, erhält jedes Foto außerdem die **Tiefe, die Wassertemperatur und die Tauchzeit im Moment der Aufnahme**.
 
 Dive Lens ist kostenlos und Open Source (GPL v3).
 
@@ -94,7 +94,7 @@ Den Taucher können Sie später in den **Einstellungen** (Abschnitt 9) ändern, 
 
 ## 3. Der Ablauf
 
-Fünf Schritte, oben angezeigt: **Umfang › Tauchgänge › Uhren › Prüfen und anwenden › Zusammenfassung**. **Weiter** geht vor und **Zurück** geht zurück; ein Klick auf einen bereits erledigten Schritt führt ebenfalls dorthin zurück, außer von der Zusammenfassung aus. Unter den Schritten erinnert eine Zeile, die mit **Fotos:** beginnt, an Ihre Wahl. In Lightroom wird nichts geschrieben, bevor Sie in Schritt 4 auf **Auf N Fotos anwenden** klicken.
+Fünf Schritte, oben angezeigt: **Umfang › Tauchgänge › Kamerazeit › Prüfen und anwenden › Zusammenfassung**. **Weiter** geht vor und **Zurück** geht zurück; ein Klick auf einen bereits erledigten Schritt führt ebenfalls dorthin zurück, außer von der Zusammenfassung aus. Unter den Schritten erinnert eine Zeile, die mit **Fotos:** beginnt, an Ihre Wahl. In Lightroom wird nichts geschrieben, bevor Sie in Schritt 4 auf **Auf N Fotos anwenden** klicken.
 
 Die Leiste mit **Zurück** und **Weiter** (oder **Auf N Fotos anwenden**) bleibt unten im Fenster, direkt über der Statusleiste, und die Schritte bleiben oben: Ist das Fenster klein, scrollt nur der Inhalt dazwischen. Unter der Leiste ist nie etwas verborgen.
 
@@ -105,7 +105,7 @@ Schritt 1 stellt die eine echte Frage: welche Fotos?
 - **Gesamter Katalog**: Sie kreuzen einen oder mehrere Tauchgänge an, und Dive Lens sucht im ganzen Katalog die Fotos, die während jedes Tauchgangs aufgenommen wurden. Jedes Foto kommt zu dem Tauchgang, der zu seiner Uhrzeit passt. Für eine ganze Reise oder eine Reihe von Tauchgängen. Die in Lightroom ausgewählten Fotos werden ignoriert.
 - **Lightroom-Auswahl**: die Fotos, die Sie in Lightroom ausgewählt haben. Sie wählen einen Tauchgang, und alle werden ihm zugeordnet, unabhängig von ihrer Uhrzeit. Für Fotos ohne verlässliche Uhrzeit, um Fotos von Hand einem Tauchgang zuzuordnen oder um ihnen nur einen Ort zu geben (Abschnitt 7).
 
-Wählen Sie in Schritt 1 den anderen Weg, beginnen die folgenden Schritte von vorn: Tauchgänge, Uhren und Optionen.
+Wählen Sie in Schritt 1 den anderen Weg, beginnen die folgenden Schritte von vorn: Tauchgänge, Kamerazeit und Optionen.
 
 ### Schritt 1 — Umfang
 
@@ -113,9 +113,9 @@ Wählen Sie in Schritt 1 den anderen Weg, beginnen die folgenden Schritte von vo
 
 ### Schritt 2 — Tauchgänge
 
-Die Liste zeigt jeden Tauchgang Ihres Logbuchs (die des gewählten Tauchers und die ohne Taucher, wenn Ihr Logbuch mehrere Taucher enthält), nach Monat gruppiert. Suchen Sie nach Nummer, Tauchplatz, Ort oder Land und grenzen Sie mit den Filtern ein (**Zeitraum**, **Land**, **Tiefe**, **Bewertung**, **Mit Profil**, **Mit GPS**, **Mit Notizen**). **Sortieren** ordnet die Liste (**Neueste zuerst**, **Älteste zuerst**, **Max. Tiefe**); Dive Lens merkt sich Ihre Wahl. Klicken Sie auf einen Tauchgang, um rechts seine Details zu sehen: Profil, Dauer, max. Tiefe, Temperaturen, Bewertung, GPS des Tauchplatzes mit Karte und Ihre Notizen.
+Die Liste zeigt jeden Tauchgang Ihres Logbuchs (die des gewählten Tauchers und die ohne Taucher, wenn Ihr Logbuch mehrere Taucher enthält), nach Monat gruppiert. Suchen Sie nach Nummer, Tauchplatz, Ort oder Land und grenzen Sie mit den Filtern ein (**Zeitraum**, **Land**, **Tiefe**, **Bewertung**, **Mit Tauchprofil**, **Mit GPS**, **Mit Notizen**). **Sortieren** ordnet die Liste (**Neueste zuerst**, **Älteste zuerst**, **Max. Tiefe**); Dive Lens merkt sich Ihre Wahl. Klicken Sie auf einen Tauchgang, um rechts seine Details zu sehen: Profil, Dauer, max. Tiefe, Temperaturen, Bewertung, GPS des Tauchplatzes mit Karte und Ihre Notizen.
 
-Jede Zeile hat am Ende drei Markierungen, die nur erscheinen, wenn der Tauchgang sie hat: **Profil**, **GPS** (sein Tauchplatz hat eine GPS-Position) und **Notizen**. Sonst bleibt die Zelle leer. Fahren Sie mit der Maus über eine Markierung, um sie zu lesen, zum Beispiel „GPS des Tauchplatzes vorhanden“. Die Spalte **GPS** und der Filter **Mit GPS** erscheinen nur, wenn die Tauchanwendung Positionen der Tauchplätze liefert, wie MacDive, Subsurface und BlueDive es tun.
+Jede Zeile hat am Ende drei Markierungen, die nur erscheinen, wenn der Tauchgang sie hat: **Profil**, **GPS** (sein Tauchplatz hat eine GPS-Position) und **Notizen**. Sonst bleibt die Zelle leer. Fahren Sie mit der Maus über eine Markierung, um sie zu lesen, zum Beispiel „GPS-Koordinaten des Tauchplatzes vorhanden“. Die Spalte **GPS** und der Filter **Mit GPS** erscheinen nur, wenn die Tauchanwendung Positionen der Tauchplätze liefert, wie MacDive, Subsurface und BlueDive es tun.
 
 - **Gesamter Katalog**: Kreuzen Sie einen oder mehrere Tauchgänge an, dann **Weiter**. Die Leiste zeigt, wie viele angekreuzt sind, und ihre Tage; **Auswahl aufheben** entfernt die Kreuze.
 - **Lightroom-Auswahl**: Klicken Sie auf einen Tauchgang, dann **Weiter**.
@@ -124,40 +124,40 @@ Jede Zeile hat am Ende drei Markierungen, die nur erscheinen, wenn der Tauchgang
 
 Ein Tauchgang **ohne Profil** (von Hand eingetragen oder von einem älteren Tauchcomputer, dessen Download MacDive nicht aufbewahrt hat) funktioniert trotzdem: Seine Fotos erhalten die Tauchgangsdaten und den Tauchplatz, aber keine Tiefe, Temperatur oder Zeit.
 
-### Schritt 3 — Uhren
+### Schritt 3 — Kamerazeit
 
-**Kamerauhren.** Die Uhr einer Kamera geht selten genau wie die des Tauchcomputers und steht oft noch auf der Zeit von zu Hause. Jede Kamera hat eine Karte (zwei Gehäuse desselben Modells werden an der Seriennummer unterschieden). Stellen Sie die Abweichung zwischen ihrer Uhr und der des Logbuchs ein:
+**Kamerazeit.** Die Uhr einer Kamera geht selten genau wie die des Tauchcomputers und steht oft noch auf der Zeit von zu Hause. Jede Kamera hat eine Karte (zwei Gehäuse desselben Modells werden an der Seriennummer unterschieden). Stellen Sie die Abweichung zwischen ihrer Uhr und der des Logbuchs ein:
 
 - **Vorschlagen** schlägt den Zeitversatz vor, der die meisten Fotos in die Tauchgänge bringt. Es probiert jede Viertelstunde zwischen −14 h und +14 h und findet so auch eine vergessene Zeitzone.
 - **Für alle vorschlagen** tut dies für alle Kameras auf einmal, ohne Kameras anzutasten, die Sie von Hand eingestellt haben oder ignorieren.
 - Sie können den Zeitversatz auch eintippen (Stunden:Minuten) oder selbst anpassen.
 - Jede Karte beginnt mit dem zuletzt auf diese Kamera angewendeten Zeitversatz, auf beiden Wegen (**gemerkter Zeitversatz**); gibt es keinen, beginnt sie bei 0:00. Zeitversätze werden für jede Tauchanwendung getrennt gemerkt. **Einstellungen › Gemerkte Zeitversätze** listet sie auf und vergisst den einer Kamera (Abschnitt 9).
 
-**Vorschau pro Tauchgang.** Die Zahlen folgen Ihren Einstellungen: Fotos pro Tauchgang, Kameras und die Daten pro Foto, die jeder Tauchgang liefert (**Tiefe · Temp. · Zeit**, **Kein Profil: nur Tauchgangsdaten**, **Nur Oberflächenfotos**). Bei einem Tauchgang ohne Foto stehen seine Zahl, 0, und **Kein Foto — Uhr umgestellt?** in Orange: Oft wurde während der Reise eine Kamerauhr umgestellt (Abschnitt 11).
+**Vorschau pro Tauchgang.** Die Zahlen folgen Ihren Einstellungen: Fotos pro Tauchgang, Kameras und die Daten pro Foto, die jeder Tauchgang liefert (**Tiefe · Temp. · Zeit**, **Kein Profil: nur Tauchgangsdaten**, **Nur Oberflächenfotos**). Bei einem Tauchgang ohne Foto stehen seine Zahl, 0, und **Kein Foto — Zeit umgestellt?** in Orange: Oft wurde während der Reise eine Kamerauhr umgestellt (Abschnitt 11).
 
 Auf dem Weg **Gesamter Katalog**:
 
 - Dive Lens sucht im ganzen Katalog die Fotos, die im Zeitraum der angekreuzten Tauchgänge aufgenommen wurden.
 - **Ignorieren** lässt eine Kamera aus, zum Beispiel ein Telefon, das auf dem Boot geblieben ist: Ihre Fotos werden weder gezählt noch getaggt.
-- **An der Oberfläche aufgenommene Fotos einbeziehen**: bis zu N Minuten vor und nach jedem Tauchgang, für Fotos, die auf dem Boot kurz vor dem Einstieg oder kurz nach dem Ausstieg aufgenommen wurden. Standardmäßig 0 Minuten, und bei jedem Durchlauf wieder 0 (**Tauchgang N getrennt behandeln** und **Diese Tauchgänge getrennt behandeln** behalten den Wert). Diese Fotos erhalten die Tauchgangsdaten, ohne Tiefe.
-- **Außerhalb der Tauchgänge**: die Fotos aus dem Zeitraum, die in keinen Tauchgang fallen, auch nicht mit der Marge (an Land, auf dem Boot…). Sie erhalten nichts (Abschnitt 7).
+- **An der Oberfläche aufgenommene Fotos einbeziehen**: bis zu N Minuten vor und nach jedem Tauchgang, für Fotos, die auf dem Boot kurz vor dem Abtauchen oder kurz nach dem Auftauchen aufgenommen wurden. Standardmäßig 0 Minuten, und bei jedem Durchlauf wieder 0 (**Tauchgang N getrennt behandeln** und **Diese Tauchgänge getrennt behandeln** behalten den Wert). Diese Fotos erhalten die Tauchgangsdaten, ohne Tiefe.
+- **Außerhalb der Tauchgänge**: die Fotos aus dem Zeitraum, die in keinen Tauchgang fallen, auch nicht mit der Marge (an Land, auf dem Boot…). Sie erhalten keine Daten (Abschnitt 7).
 
 Auf dem Weg **Lightroom-Auswahl**:
 
 - Die Fotos werden dem gewählten Tauchgang zugeordnet, unabhängig von ihrer Uhrzeit. Die Uhr dient nur dazu, ihnen eine Tiefe zu geben: Nur die während des Tauchgangs aufgenommenen erhalten eine.
 - Eine Karte pro Kamera der Auswahl. Es gibt kein **Ignorieren** (entfernen Sie stattdessen ein Foto in Lightroom aus der Auswahl) und keine Oberflächenmarge.
-- **Außerhalb der Tauchgangszeit** listet die Fotos auf, die vor oder nach dem Tauchgang aufgenommen wurden, zum Beispiel „Aufgenommen um 15:45, 7 Minuten nach dem Ausstieg aus dem Wasser. Trotzdem dem Tauchgang zugeordnet: Es erhält seine Daten und seinen Ort, ohne Tiefe.“
-- Ein Tauchgang ohne Profil zeigt statt der Kamerauhren „Kein Profil: keine Daten pro Foto“, und ein Tauchgang, dessen Profil nicht gelesen werden kann, „Profil nicht lesbar: keine Daten pro Foto“: Die Tauchgangsdaten werden dann ohne Daten pro Foto geschrieben.
-- Mit **Kein Tauchgang — nur Ort** wird dieser Schritt übersprungen: **Uhren** ist in den Schritten ausgegraut.
+- **Außerhalb der Tauchgangszeit** listet die Fotos auf, die vor oder nach dem Tauchgang aufgenommen wurden, zum Beispiel „Aufgenommen um 15:45, 7 Minuten nach dem Auftauchen. Trotzdem dem Tauchgang zugeordnet: Es erhält seine Daten und seinen Ort, ohne Tiefe.“
+- Ein Tauchgang ohne Profil zeigt statt der Kamerazeit „Kein Tauchprofil: keine Daten pro Foto“, und ein Tauchgang, dessen Profil nicht gelesen werden kann, „Tauchprofil nicht lesbar: keine Daten pro Foto“: Die Tauchgangsdaten werden dann ohne Daten pro Foto geschrieben.
+- Mit **Kein Tauchgang — nur Ort** wird dieser Schritt übersprungen: **Kamerazeit** ist in den Schritten ausgegraut.
 
 ### Schritt 4 — Prüfen und anwenden
 
-„Was Dive Lens in Lightroom schreibt.“ Dieselben Optionen auf beiden Wegen. Sie sind bei jedem Durchlauf alle angekreuzt, außer **Tiefe in die GPS-Höhe kopieren**, das bei jedem Durchlauf nicht angekreuzt ist: Von einem Durchlauf zum nächsten wird nichts gemerkt. Rechts neben jeder Option steht ihre Wirkung in diesem Durchlauf, zum Beispiel „12 Fotos · 9 mit Tiefe“. [Abschnitt 4](#4-welche-optionen-für-welchen-bedarf) zeigt, was jede Kombination von Optionen auf die Fotos schreibt und welche Optionen für welchen Bedarf zu wählen sind.
+„Was Dive Lens in Lightroom schreibt.“ Dieselben Optionen auf beiden Wegen. Sie sind bei jedem Durchlauf alle angekreuzt, außer **Tiefe in das Feld „GPS-Höhe“ kopieren**, das bei jedem Durchlauf nicht angekreuzt ist: Von einem Durchlauf zum nächsten wird nichts gemerkt. Rechts neben jeder Option steht ihre Wirkung in diesem Durchlauf, zum Beispiel „12 Fotos · 9 mit Tiefe“. [Abschnitt 4](#4-welche-optionen-für-welchen-bedarf) zeigt, was jede Kombination von Optionen auf die Fotos schreibt und welche Optionen für welchen Bedarf zu wählen sind.
 
 **Metadaten**
 
 - **Tauchgangsdetails**: Tauchgangsnummer, Beginn, Ende, Dauer, max. Tiefe, Temperaturen, Bewertung und Quelle (die Tauchanwendung). Auf den während des Tauchgangs aufgenommenen Fotos auch die Tiefe, die Temperatur und die Tauchzeit sowie der Zeitversatz.
-  - **Tiefe in die GPS-Höhe kopieren**, darunter, ausgegraut, wenn **Tauchgangsdetails** nicht angekreuzt ist: schreibt die Tiefe zusätzlich in die GPS-Höhe, als negativen Wert, in Metern, auf den Fotos, die eine Tiefe haben (Abschnitt 6).
+  - **Tiefe in das Feld „GPS-Höhe“ kopieren**, darunter, ausgegraut, wenn **Tauchgangsdetails** nicht angekreuzt ist: schreibt die Tiefe zusätzlich in die GPS-Höhe, als negativen Wert, in Metern, auf den Fotos, die eine Tiefe haben (Abschnitt 6).
 - **Tauchplatzdetails**: der Ort und das GPS des Tauchplatzes des Tauchgangs oder eines anderen Tauchplatzes aus Ihrem Logbuch.
   - **Gesamter Katalog**: **Tauchplatz jedes Tauchgangs** oder **Anderer Tauchplatz, derselbe für alle Fotos…**.
   - **Lightroom-Auswahl**: **Tauchplatz des Tauchgangs: <Name>** oder **Anderer Tauchplatz…**.
@@ -174,10 +174,10 @@ Die Leiste unten fasst zusammen, was geschrieben wird („N Fotos · N Sammlunge
 
 **Anwenden** bleibt ausgegraut, mit dem Grund in der Leiste, bis etwas geschrieben werden kann, zum Beispiel:
 
-- „Kreuzen Sie mindestens eine Option an“;
+- „Wählen Sie mindestens eine Option aus“;
 - „Wählen Sie einen Tauchplatz“, solange unter **Anderer Tauchplatz** kein Tauchplatz gewählt ist;
 - „Wählen Sie Fotos in Lightroom aus“, wenn die Auswahl leer ist;
-- „Mit diesen Optionen ist nichts zu schreiben.“;
+- „Mit diesen Optionen gibt es nichts zu schreiben.“;
 - der in den Einstellungen gewählte Sammlungssatz ist nicht mehr im Katalog (nur wenn **Sammlungen erstellen** angekreuzt ist): Mit **Einstellungen öffnen** wählen Sie einen anderen Ort;
 - Lightroom ist nicht verbunden.
 
@@ -197,9 +197,9 @@ Die Optionen von Schritt 4 entscheiden, was Dive Lens auf jedes Foto schreibt. D
 ### Wie die Optionen zusammenwirken
 
 - **Tauchgangsdetails**, **Tauchplatzdetails** und **Sammlungen erstellen** sind unabhängig: Was eine davon schreibt, hängt nie von den anderen ab, die Zeilen der Tabellen unten lassen sich also kombinieren (eine Ausnahme auf dem Weg **Gesamter Katalog**: Ein Tauchgang, dessen Profil nicht gelesen werden kann, hält **Anwenden** auf, was auch immer angekreuzt ist, Anmerkung 1). Zum Beispiel schreiben **Tauchgangsdetails** und **Sammlungen erstellen**, angekreuzt ohne **Tauchplatzdetails**, die Tauchgangsdaten und die Sammlungen und lassen Ort und GPS, wie sie sind.
-- **Tiefe in die GPS-Höhe kopieren** wirkt nur mit **Tauchgangsdetails**: Ist **Tauchgangsdetails** nicht angekreuzt, ist es ausgegraut.
+- **Tiefe in das Feld „GPS-Höhe“ kopieren** wirkt nur mit **Tauchgangsdetails**: Ist **Tauchgangsdetails** nicht angekreuzt, ist es ausgegraut.
 - Unter **Tauchplatzdetails** sind **Ort** und **GPS** ebenfalls unabhängig; beide nicht anzukreuzen ist dasselbe, wie **Tauchplatzdetails** nicht anzukreuzen. Beide stammen vom eigenen Tauchplatz des Tauchgangs oder von **Anderer Tauchplatz**.
-- **Anderer Tauchplatz** ändert nur den Ort und das GPS, die auf die Fotos geschrieben werden: Jede Sammlung behält den Namen des eigenen Tauchplatzes ihres Tauchgangs.
+- **Anderer Tauchplatz** ändert nur den Ort und das GPS, die in die Fotos geschrieben werden: Jede Sammlung behält den Namen des eigenen Tauchplatzes ihres Tauchgangs.
 - Auch wenn **Tauchgangsdetails** nicht angekreuzt ist, werden die Fotos weiterhin anhand ihrer Uhrzeit ihrem Tauchgang zugeordnet (**Gesamter Katalog**), für den Tauchplatz und die Sammlungen.
 - **Kein Tauchgang — nur Ort** (Weg **Lightroom-Auswahl**) lässt nur **Tauchplatzdetails** übrig: **Tauchgangsdetails** und **Sammlungen erstellen** sind ausgegraut, und der Tauchplatz ist immer **Anderer Tauchplatz…**.
 
@@ -217,9 +217,9 @@ In den Tabellen bedeutet „Bleibt“, dass Dive Lens das Feld nicht antastet: D
 | In Schritt 4 angekreuzt | Tauchgangsfelder | Tiefe, Temperatur, Zeit | Zeitversatz | GPS-Höhe | Land, Stadt, Ortsdetail | GPS | Sammlung |
 |---|---|---|---|---|---|---|---|
 | Alles (der Standard) | Geschrieben | Während des Tauchgangs¹ | Geschrieben | Bleibt² | Tauchplatz jedes Tauchgangs | Tauchplatz jedes Tauchgangs | Die seines Tauchgangs |
-| Alles, und **Tiefe in die GPS-Höhe kopieren** | Geschrieben | Während des Tauchgangs¹ | Geschrieben | Die Tiefe³ | Tauchplatz jedes Tauchgangs | Tauchplatz jedes Tauchgangs | Die seines Tauchgangs |
+| Alles, und **Tiefe in das Feld „GPS-Höhe“ kopieren** | Geschrieben | Während des Tauchgangs¹ | Geschrieben | Die Tiefe³ | Tauchplatz jedes Tauchgangs | Tauchplatz jedes Tauchgangs | Die seines Tauchgangs |
 | Nur **Tauchgangsdetails** | Geschrieben | Während des Tauchgangs¹ | Geschrieben | Bleibt² | Bleibt | Bleibt | Keine |
-| Nur **Tauchgangsdetails** und **Tiefe in die GPS-Höhe kopieren** | Geschrieben | Während des Tauchgangs¹ | Geschrieben | Die Tiefe³ | Bleibt | Bleibt | Keine |
+| Nur **Tauchgangsdetails** und **Tiefe in das Feld „GPS-Höhe“ kopieren** | Geschrieben | Während des Tauchgangs¹ | Geschrieben | Die Tiefe³ | Bleibt | Bleibt | Keine |
 | Nur **Tauchplatzdetails** (**Ort** und **GPS**) | Bleibt | Bleibt | Bleibt | Bleibt | Tauchplatz jedes Tauchgangs | Tauchplatz jedes Tauchgangs | Keine |
 | Nur **Ort** | Bleibt | Bleibt | Bleibt | Bleibt | Tauchplatz jedes Tauchgangs | Bleibt | Keine |
 | Nur **GPS** | Bleibt | Bleibt | Bleibt | Bleibt | Bleibt | Tauchplatz jedes Tauchgangs | Keine |
@@ -231,9 +231,9 @@ In den Tabellen bedeutet „Bleibt“, dass Dive Lens das Feld nicht antastet: D
 | In Schritt 4 angekreuzt | Tauchgangsfelder | Tiefe, Temperatur, Zeit | Zeitversatz | GPS-Höhe | Land, Stadt, Ortsdetail | GPS | Sammlung |
 |---|---|---|---|---|---|---|---|
 | Alles (der Standard) | Geschrieben | Während des Tauchgangs¹ | Während des Tauchgangs¹ | Bleibt² | Tauchplatz des Tauchgangs | Tauchplatz des Tauchgangs | Die des Tauchgangs |
-| Alles, und **Tiefe in die GPS-Höhe kopieren** | Geschrieben | Während des Tauchgangs¹ | Während des Tauchgangs¹ | Die Tiefe³ | Tauchplatz des Tauchgangs | Tauchplatz des Tauchgangs | Die des Tauchgangs |
+| Alles, und **Tiefe in das Feld „GPS-Höhe“ kopieren** | Geschrieben | Während des Tauchgangs¹ | Während des Tauchgangs¹ | Die Tiefe³ | Tauchplatz des Tauchgangs | Tauchplatz des Tauchgangs | Die des Tauchgangs |
 | Nur **Tauchgangsdetails** | Geschrieben | Während des Tauchgangs¹ | Während des Tauchgangs¹ | Bleibt² | Bleibt | Bleibt | Keine |
-| Nur **Tauchgangsdetails** und **Tiefe in die GPS-Höhe kopieren** | Geschrieben | Während des Tauchgangs¹ | Während des Tauchgangs¹ | Die Tiefe³ | Bleibt | Bleibt | Keine |
+| Nur **Tauchgangsdetails** und **Tiefe in das Feld „GPS-Höhe“ kopieren** | Geschrieben | Während des Tauchgangs¹ | Während des Tauchgangs¹ | Die Tiefe³ | Bleibt | Bleibt | Keine |
 | Nur **Tauchplatzdetails** (**Ort** und **GPS**) | Bleibt | Bleibt | Bleibt | Bleibt | Tauchplatz des Tauchgangs | Tauchplatz des Tauchgangs | Keine |
 | Nur **Ort** | Bleibt | Bleibt | Bleibt | Bleibt | Tauchplatz des Tauchgangs | Bleibt | Keine |
 | Nur **GPS** | Bleibt | Bleibt | Bleibt | Bleibt | Bleibt | Tauchplatz des Tauchgangs | Keine |
@@ -256,12 +256,12 @@ In den Tabellen bedeutet „Bleibt“, dass Dive Lens das Feld nicht antastet: D
 
 | Situation | Was die Leiste meldet |
 |---|---|
-| Lightroom nicht verbunden | **Gesamter Katalog**: „Lightroom nicht verbunden: Fotos können weder gesucht noch beschrieben werden.“; **Lightroom-Auswahl**: „Lightroom nicht verbunden: Es kann nichts geschrieben werden“ |
-| **Tauchgangsdetails**, **Tauchplatzdetails** und **Sammlungen erstellen** alle nicht angekreuzt; mit **Kein Tauchgang — nur Ort**, **Ort** und **GPS** beide nicht angekreuzt | „Kreuzen Sie mindestens eine Option an“ |
+| Lightroom nicht verbunden | **Gesamter Katalog**: „Lightroom nicht verbunden: Fotos können nicht gesucht, Daten nicht geschrieben werden.“; **Lightroom-Auswahl**: „Lightroom nicht verbunden: Es kann nichts geschrieben werden“ |
+| **Tauchgangsdetails**, **Tauchplatzdetails** und **Sammlungen erstellen** alle nicht angekreuzt; mit **Kein Tauchgang — nur Ort**, **Ort** und **GPS** beide nicht angekreuzt | „Wählen Sie mindestens eine Option aus“ |
 | **Anderer Tauchplatz** gewählt oder vorgegeben (**Kein Tauchgang — nur Ort** oder ein gewählter Tauchgang ohne Tauchplatz) und noch kein Tauchplatz gewählt, während **Ort** oder **GPS** angekreuzt ist | „Wählen Sie einen Tauchplatz“ |
 | Die unter **Anderer Tauchplatz** eingetippte Position ist ungültig, während **GPS** angekreuzt ist | „Breitengrad zwischen -90 und 90, Längengrad zwischen -180 und 180, oder beide leer.“ |
-| Die angekreuzten Optionen lassen auf keinem Foto etwas zu schreiben: zum Beispiel **GPS** allein bei einem Tauchplatz ohne GPS oder **Ort** allein bei einem Tauchplatz ohne Namen, Land oder Stadt | „Mit diesen Optionen ist nichts zu schreiben.“ |
-| **Gesamter Katalog**: Kein Foto fällt in die angekreuzten Tauchgänge | „Kein Foto fällt in die Tauchgänge: Passen Sie die Zeitversätze an.“ |
+| Die angekreuzten Optionen lassen auf keinem Foto etwas zu schreiben: zum Beispiel **GPS** allein bei einem Tauchplatz ohne GPS oder **Ort** allein bei einem Tauchplatz ohne Namen, Land oder Stadt | „Mit diesen Optionen gibt es nichts zu schreiben.“ |
+| **Gesamter Katalog**: Kein Foto fällt in die angekreuzten Tauchgänge | „Kein Foto fällt in die Zeiten der Tauchgänge: Passen Sie die Zeitversätze an.“ |
 | **Lightroom-Auswahl**: kein Foto ausgewählt | „Wählen Sie Fotos in Lightroom aus“ |
 | **Sammlungen erstellen** angekreuzt, und der in den Einstellungen gewählte Sammlungssatz ist nicht mehr im Katalog | „Der in den Einstellungen gewählte Sammlungssatz (<Ort>) ist nicht mehr im Katalog. Wählen Sie in den Einstellungen einen anderen Ort.“, mit **Einstellungen öffnen** |
 
@@ -271,17 +271,17 @@ Auf dem Weg **Gesamter Katalog** wird **GPS** allein (oder **Ort** allein) nicht
 
 **Eine ganze Reise taggen, zum ersten Mal.** **Gesamter Katalog**; kreuzen Sie die Tauchgänge der Reise an; in Schritt 3 **Für alle vorschlagen**, dann die Karte jeder Kamera und die Vorschau pro Tauchgang prüfen; die Optionen lassen, wie sie sind; **Anwenden**. Jedes während eines Tauchgangs aufgenommene Foto erhält die Tauchgangsdaten, Ort und GPS seines Tauchplatzes, den Zeitversatz und, wenn der Tauchgang ein Profil hat, seine Tiefe, Temperatur und Tauchzeit. Jeder Tauchgang mit Fotos erhält seine Sammlung, in der Regel „<Nummer> - <Tauchplatz>“ genannt (Abschnitt 5). Die Fotos außerhalb der Tauchgänge erhalten nichts: siehe Boot und Strand weiter unten.
 
-**Die Sammlungen später hinzufügen, ohne die Daten der Fotos anzutasten.** **Gesamter Katalog**, dieselben Tauchgänge; in Schritt 3 beginnt jede Karte mit dem zuletzt auf diese Kamera angewendeten Zeitversatz, den eine spätere Reise geändert haben kann: Stellen Sie die Zeitversätze dieser Reise wieder ein (das Feld Zeitversatz eines Fotos zeigt den, den es erhalten hat) und dieselbe Marge **An der Oberfläche aufgenommene Fotos einbeziehen** wie beim ersten Mal; in Schritt 4 entfernen Sie die Kreuze bei **Tauchgangsdetails** und **Tauchplatzdetails** und behalten **Sammlungen erstellen**. Die Leiste zeigt „N Sammlungen · auf die Fotos wird nichts geschrieben“. Die Fotos jedes Tauchgangs kommen in seine Sammlung; ein Foto, das schon darin ist, wird nicht doppelt hinzugefügt. Umgekehrt geht es auch: Entfernen Sie nur das Kreuz bei **Sammlungen erstellen**, um die Daten ohne Sammlung zu schreiben.
+**Die Sammlungen später hinzufügen, ohne die Daten der Fotos anzutasten.** **Gesamter Katalog**, dieselben Tauchgänge; in Schritt 3 beginnt jede Karte mit dem zuletzt auf diese Kamera angewendeten Zeitversatz, den eine spätere Reise geändert haben kann: Stellen Sie die Zeitversätze dieser Reise wieder ein (das Feld Zeitversatz eines Fotos zeigt den, den es erhalten hat) und dieselbe Marge **An der Oberfläche aufgenommene Fotos einbeziehen** wie beim ersten Mal; in Schritt 4 entfernen Sie die Kreuze bei **Tauchgangsdetails** und **Tauchplatzdetails** und behalten **Sammlungen erstellen**. Die Leiste zeigt „N Sammlungen · in die Fotos wird nichts geschrieben“. Die Fotos jedes Tauchgangs kommen in seine Sammlung; ein Foto, das schon darin ist, wird nicht doppelt hinzugefügt. Umgekehrt geht es auch: Entfernen Sie nur das Kreuz bei **Sammlungen erstellen**, um die Daten ohne Sammlung zu schreiben.
 
-**Fotos, die zwischen den Tauchgängen auf dem Boot oder am Strand aufgenommen wurden.** Auf dem Weg **Gesamter Katalog** fallen sie außerhalb der Tauchgänge und erhalten nichts. Wählen Sie sie in Lightroom aus, dann **Lightroom-Auswahl** und **Kein Tauchgang — nur Ort**; in Schritt 4 wählen Sie den Tauchplatz über Land › Ort › Tauchplatz und tippen, wenn der Strand nicht dort liegt, wo der Tauchplatz ist, seine Position darunter ein; **Anwenden**. Sie erhalten nur Land, Stadt, Ortsdetail und GPS: kein Tauchgangsfeld und keine Sammlung, und die Tauchgangsdaten, die einige davon vielleicht schon tragen, bleiben, wie sie sind. Um ihnen stattdessen die Daten eines Tauchgangs zu geben, wählen Sie diesen Tauchgang: Sie erhalten seine Daten, seinen Tauchplatz und seine Sammlung, ohne Tiefe ([Abschnitt 7](#7-nur-ort-und-fotos-außerhalb-der-tauchgänge)).
+**Fotos, die zwischen den Tauchgängen auf dem Boot oder am Strand aufgenommen wurden.** Auf dem Weg **Gesamter Katalog** fallen sie außerhalb der Tauchgänge und erhalten keine Daten. Wählen Sie sie in Lightroom aus, dann **Lightroom-Auswahl** und **Kein Tauchgang — nur Ort**; in Schritt 4 wählen Sie den Tauchplatz über Land › Ort › Tauchplatz und tippen, wenn der Strand nicht dort liegt, wo der Tauchplatz ist, seine Position darunter ein; **Anwenden**. Sie erhalten nur Land, Stadt, Ortsdetail und GPS: kein Tauchgangsfeld und keine Sammlung, und die Tauchgangsdaten, die einige davon vielleicht schon tragen, bleiben, wie sie sind. Um ihnen stattdessen die Daten eines Tauchgangs zu geben, wählen Sie diesen Tauchgang: Sie erhalten seine Daten, seinen Tauchplatz und seine Sammlung, ohne Tiefe ([Abschnitt 7](#7-nur-ort-und-fotos-außerhalb-der-tauchgänge)).
 
-**Ein Tauchgang ohne Profil.** Ein von Hand eingetragener Tauchgang, oder einer, dessen Computer-Download die Tauchanwendung nicht aufbewahrt hat, braucht nichts Besonderes. Seine Fotos erhalten die Tauchgangsdaten, den Tauchplatz und die Sammlung, ohne Tiefe, Temperatur oder Zeit, **Tiefe in die GPS-Höhe kopieren** hat für sie also nichts zu kopieren. Auf dem Weg **Gesamter Katalog** entscheidet der Zeitversatz weiterhin, welche Fotos zum Tauchgang gehören, und wird auf sie geschrieben; die Vorschau pro Tauchgang zeigt „Kein Profil: nur Tauchgangsdaten“. Auf dem Weg **Lightroom-Auswahl** zeigt Schritt 3 „Kein Profil: keine Daten pro Foto“, und es wird kein Zeitversatz geschrieben.
+**Ein Tauchgang ohne Profil.** Ein von Hand eingetragener Tauchgang, oder einer, dessen Computer-Download die Tauchanwendung nicht aufbewahrt hat, braucht nichts Besonderes. Seine Fotos erhalten die Tauchgangsdaten, den Tauchplatz und die Sammlung, ohne Tiefe, Temperatur oder Zeit, **Tiefe in das Feld „GPS-Höhe“ kopieren** hat für sie also nichts zu kopieren. Auf dem Weg **Gesamter Katalog** entscheidet der Zeitversatz weiterhin, welche Fotos zum Tauchgang gehören, und wird auf sie geschrieben; die Vorschau pro Tauchgang zeigt „Kein Profil: nur Tauchgangsdaten“. Auf dem Weg **Lightroom-Auswahl** zeigt Schritt 3 „Kein Tauchprofil: keine Daten pro Foto“, und es wird kein Zeitversatz geschrieben.
 
 **Den Tauchplatz bereits getaggter Fotos korrigieren.** Wählen Sie die Fotos in Lightroom aus, wählen Sie **Lightroom-Auswahl** und ihren Tauchgang; in Schritt 4 entfernen Sie die Kreuze bei **Tauchgangsdetails** und **Sammlungen erstellen**, wählen **Anderer Tauchplatz…** und den richtigen Tauchplatz; **Anwenden**. Nur Land, Stadt, Ortsdetail und GPS ändern sich: Die Tauchgangsdaten und die Sammlungen bleiben. Ein Wert, den der neue Tauchplatz nicht hat, wird nicht gelöscht: Hatte der alte Tauchplatz eine Stadt und der neue keine, bleibt die alte Stadt; löschen Sie sie in Lightroom. Für die Fotos mehrerer Tauchgänge am selben Tauchplatz tun Sie dasselbe auf dem Weg **Gesamter Katalog** mit **Anderer Tauchplatz, derselbe für alle Fotos…**, mit den Zeitversätzen und der Oberflächenmarge des ersten Durchlaufs: Nur die in den Tauchgängen gefundenen Fotos erhalten den neuen Tauchplatz. Ist der Tauchplatz in Ihrem Logbuch falsch, korrigieren Sie ihn stattdessen dort und führen Sie den Tauchgang erneut durch: Die Fotos erhalten den neuen Tauchplatz, und wenn **Sammlungen erstellen** angekreuzt ist, wird neben der alten eine Sammlung mit dem Namen des neuen Tauchplatzes erstellt.
 
 **Eine GPS-Position von der Kamera oder von Hand gesetzt behalten.** Entfernen Sie das Kreuz bei **GPS** unter **Tauchplatzdetails**: Land, Stadt und Ortsdetail werden geschrieben, die Position bleibt. Auch wenn **GPS** angekreuzt ist, lässt ein Tauchplatz ohne Position die eigene des Fotos. Wurde eine Position versehentlich ersetzt, bringt **Bearbeiten › Rückgängig: Dive Lens** in Lightroom sie zurück.
 
-**Die Tiefe als GPS-Höhe, für Karten und andere Software.** Kreuzen Sie **Tiefe in die GPS-Höhe kopieren** unter **Tauchgangsdetails** an: Jedes Foto, das eine Tiefe erhält, erhält sie auch als negative GPS-Höhe. Die Option ist bei jedem Durchlauf nicht angekreuzt, damit Sie jedes Mal entscheiden, in Kenntnis von vier Dingen: Das Dive Lens-Feld **Tiefe** bleibt in Lightroom und geht beim Export verloren; die GPS-Höhe reist mit exportierten Fotos mit und erscheint in anderer Software; sie ist immer in Metern, unabhängig von Ihren Einheiten; und sie ersetzt eine Höhe, die das Foto schon hat (**Bearbeiten › Rückgängig** bringt sie zurück). Details in [Abschnitt 6](#6-tiefe-in-der-gps-höhe).
+**Die Tiefe als GPS-Höhe, für Karten und andere Software.** Kreuzen Sie **Tiefe in das Feld „GPS-Höhe“ kopieren** unter **Tauchgangsdetails** an: Jedes Foto, das eine Tiefe erhält, erhält sie auch als negative GPS-Höhe. Die Option ist bei jedem Durchlauf nicht angekreuzt, damit Sie jedes Mal entscheiden, in Kenntnis von vier Dingen: Das Dive Lens-Feld **Tiefe** bleibt in Lightroom und geht beim Export verloren; die GPS-Höhe reist mit exportierten Fotos mit und erscheint in anderer Software; sie ist immer in Metern, unabhängig von Ihren Einheiten; und sie ersetzt eine Höhe, die das Foto schon hat (**Bearbeiten › Rückgängig** bringt sie zurück). Details in [Abschnitt 6](#6-tiefe-in-der-gps-höhe).
 
 **Dive Lens erneut auf bereits getaggte Fotos anwenden.** **Gesamter Katalog**: Tauchgänge erneut durchzuführen fügt nur hinzu. Nichts wird verdoppelt, die wiedergefundenen Fotos erhalten ihre Werte mit den angezeigten Zeitversätzen erneut geschrieben, und ein Foto, das nun in einen anderen Tauchgang fällt, erhält dessen Daten und Sammlung, bleibt aber auch in seiner alten Sammlung: Entfernen Sie es dort von Hand. **Lightroom-Auswahl**: Mit dem Tauchgang, den die Fotos bereits tragen, werden die Tauchgangsdaten erneut geschrieben, ebenso Tiefe, Temperatur, Zeit und Zeitversatz der während des Tauchgangs aufgenommenen Fotos; die anderen Fotos behalten ihre. Mit einem anderen Tauchgang ersetzen dessen Daten die des alten, und die Fotos bleiben in der Sammlung des alten Tauchgangs.
 
@@ -321,7 +321,7 @@ Auf dem Weg **Lightroom-Auswahl**:
 - Ein außerhalb der Tauchgangszeit aufgenommenes Foto erhält die Tauchgangsdaten und den Ort, ohne Daten pro Foto und ohne Zeitversatz.
 - Mit **Tauchgangsdetails** verliert ein Foto, das bereits einen **anderen** Tauchgang trägt, dessen eigene Werte: Tiefe, Temperatur, Tauchzeit und Zeitversatz, ersetzt durch die neuen, wenn das Foto während des neuen Tauchgangs aufgenommen wurde. Seine GPS-Höhe folgt Abschnitt 6. Das Foto bleibt in der Sammlung seines alten Tauchgangs: Verschieben Sie es bei Bedarf selbst.
 - Ein Foto mit dem Tauchgang zu taggen, den es bereits trägt, schreibt seine Daten pro Foto neu, wenn es während des Tauchgangs aufgenommen wurde, mit dem angezeigten Zeitversatz; die anderen Fotos behalten ihre.
-- Ändert sich die Auswahl in Lightroom genau beim Klick auf **Anwenden**, während Daten pro Foto geschrieben werden, wird nichts geschrieben: „Die Auswahl in Lightroom hat sich geändert. Es wurde nichts geschrieben: Prüfen Sie die Daten pro Foto und wenden Sie dann erneut an.“
+- Ändert sich die Auswahl in Lightroom genau beim Klick auf **Anwenden**, während Daten pro Foto geschrieben werden, wird nichts geschrieben: „Die Auswahl in Lightroom hat sich geändert. Es wurde nichts geschrieben: Prüfen Sie die Daten pro Foto und probieren Sie es erneut.“
 - Ein Profil, das nicht gelesen werden kann, blockiert nie: Die Tauchgangsdaten werden ohne Daten pro Foto geschrieben.
 
 Nach **Anwenden** merkt sich Dive Lens den Zeitversatz jeder Kamera für das nächste Mal, auf beiden Wegen: auf dem Weg **Gesamter Katalog** die Kameras mit einem in einen Tauchgang gelegten Foto; auf dem Weg **Lightroom-Auswahl** die Kameras mit einem während des Tauchgangs aufgenommenen Foto, wenn Daten pro Foto geschrieben werden.
@@ -330,7 +330,7 @@ Nach **Anwenden** merkt sich Dive Lens den Zeitversatz jeder Kamera für das nä
 
 ## 6. Tiefe in der GPS-Höhe
 
-Die Option **Tiefe in die GPS-Höhe kopieren** steht in Schritt 4 unter **Tauchgangsdetails**. Sie ist bei jedem Durchlauf nicht angekreuzt: Kreuzen Sie sie jedes Mal an, wenn Sie sie wünschen. Vier Dinge sind zu wissen:
+Die Option **Tiefe in das Feld „GPS-Höhe“ kopieren** steht in Schritt 4 unter **Tauchgangsdetails**. Sie ist bei jedem Durchlauf nicht angekreuzt: Kreuzen Sie sie jedes Mal an, wenn Sie sie wünschen. Vier Dinge sind zu wissen:
 
 - Das Dive Lens-Feld **Tiefe** gibt es nur in Lightroom: Es wird nicht in die Fotodatei geschrieben und geht beim Export verloren. Dive Lens füllt es immer aus.
 - Die GPS-Höhe reist mit exportierten Fotos mit und erscheint in anderer Software. Ist die Option angekreuzt, schreibt Dive Lens die Tiefe jedes Fotos auch dorthin, als negative Höhe.
@@ -365,11 +365,11 @@ Mit **Kein Tauchgang — nur Ort** wird Schritt 3 übersprungen. In Schritt 4 wi
 
 ## 8. Rückgängig
 
-**Bearbeiten › Rückgängig** in Lightroom nimmt alles zurück, was ein **Anwenden** geschrieben hat, in einem Schritt, GPS und Höhe inbegriffen, auf beiden Wegen. Im Menü Bearbeiten von Lightroom heißt es **Rückgängig: Dive Lens**.
+**Bearbeiten › Rückgängig** in Lightroom nimmt alles zurück, was ein **Anwenden** geschrieben hat, in einem Schritt, GPS-Koordinaten und Höhe inbegriffen, auf beiden Wegen. Im Menü Bearbeiten von Lightroom heißt es **Rückgängig: Dive Lens**.
 
 - Eine von **Anwenden** erstellte Sammlung verschwindet damit; Fotos, die einer vorhandenen Sammlung hinzugefügt wurden, verlassen sie.
 - **Beim ersten Mal**, wenn der Sammlungssatz (standardmäßig **Dive Lens**) noch nicht existiert, erstellt Dive Lens ihn kurz vor dem Schreiben. Ist er nach dem Rückgängig noch da, leer, entfernt ihn ein zweites **Rückgängig: Dive Lens**, oder löschen Sie ihn in Lightroom. Wird das Schreiben abgelehnt, nachdem der Satz erstellt wurde, bleibt der leere Satz: Machen Sie es rückgängig oder löschen Sie ihn in Lightroom.
-- Hat Lightroom Dive Lens das GPS und die Höhe nicht schreiben lassen, ist alles andere geschrieben, und Dive Lens meldet es: Wählen Sie zuerst **Bearbeiten › Rückgängig: Dive Lens** in Lightroom und wenden Sie dann erneut an.
+- Hat Lightroom Dive Lens die GPS-Koordinaten und die Höhe nicht schreiben lassen, ist alles andere geschrieben, und Dive Lens meldet es: Wählen Sie zuerst **Bearbeiten › Rückgängig: Dive Lens** in Lightroom und probieren Sie es erneut.
 
 ---
 
@@ -384,21 +384,21 @@ Jede Änderung wird sofort gespeichert.
 - **MacDive-Datenbank** / **Subsurface-Logbuch** / **BlueDive-Datenbank**: Der Standardspeicherort wird verwendet, sofern Sie keinen anderen wählen. Ein Subsurface-Logbuch ist entweder eine Datei (.xml oder .ssrf) oder der Ordner seines Git-Speichers (der Cloud-Speicher hält einen auf Ihrem Computer). Ein auf dem iPhone importierter Tauchgang erscheint in Dive Lens erst, wenn BlueDive auf dem Mac aktuell ist. Unter dem Speicherort zeigt Dive Lens, ob das Logbuch gültig ist und wie viele Tauchgänge und Tauchplätze es enthält. Die Zahl der Tauchgänge ist die der angezeigten Tauchgänge (die des gewählten Tauchers und die ohne Taucher; solange kein Taucher gewählt ist, alle des Logbuchs); die Tauchplätze sind die des ganzen Logbuchs.
 - Jede Anwendung behält ihren eigenen Speicherort: Wechseln Sie von der einen zur anderen und zurück, ist Ihrer wieder da.
 - **Taucher** (MacDive und BlueDive): „Dive Lens zeigt jeweils die Tauchgänge eines Tauchers. Tauchgänge ohne Taucher bleiben sichtbar.“ Eine Liste, wenn das Logbuch mehrere Taucher enthält, nur der Name bei einem, keine Zeile bei keinem. Angeboten werden nur Taucher, die Tauchgänge haben. Solange Sie nicht gewählt haben, steht in der Zeile **Wählen…**, und die Zahl der Tauchgänge ist die des ganzen Logbuchs. Die Wahl wird für jede Anwendung gemerkt.
-- **Ein Logbuch auf einmal.** Die Anwendung, das Logbuch oder den Taucher zu ändern beginnt den Ablauf wieder bei Schritt 1, ohne jede Wahl: kein Tauchgang angekreuzt oder gewählt, Uhren und Optionen vergessen. Das gilt, wie auch immer das Logbuch wechselt: hier, durch den Import von Einstellungen, über den Bildschirm, der erscheint, wenn das Logbuch nicht gelesen werden kann, oder wenn Dive Lens beim Verbinden mit Lightroom die Einstellungen des früheren Zusatzmoduls übernimmt (Abschnitt 1).
+- **Ein Logbuch auf einmal.** Die Anwendung, das Logbuch oder den Taucher zu ändern beginnt den Ablauf wieder bei Schritt 1, ohne jede Wahl: kein Tauchgang angekreuzt oder gewählt, Kamerazeit und Optionen vergessen. Das gilt, wie auch immer das Logbuch wechselt: hier, durch den Import von Einstellungen, über den Bildschirm, der erscheint, wenn das Logbuch nicht gelesen werden kann, oder wenn Dive Lens beim Verbinden mit Lightroom die Einstellungen des früheren Zusatzmoduls übernimmt (Abschnitt 1).
 - Während Dive Lens in Lightroom schreibt, kann das Logbuch nicht wechseln: **Anwendung**, **Taucher**, **Wählen…** (oder **Datei wählen…** / **Ordner wählen…**), **Standardspeicherort**, **Importieren…** und **Ersetzen** sind ausgegraut, mit dem Hinweis „Es wird in Lightroom geschrieben: Das Logbuch kann geändert werden, sobald das Schreiben beendet ist.“
 
 **Anzeige**
 - **Sprache**: standardmäßig die des Systems. Die Menüs und Felder in Lightroom folgen der Sprache von Lightroom.
 - **Erscheinungsbild**: Automatisch folgt dem hellen oder dunklen Modus des Systems; Hell und Dunkel legen ihn fest.
-- **Tiefe** und **Temperatur**: **Wie MacDive** / **Wie Subsurface** / **Wie BlueDive** (die in dieser Anwendung gewählten Einheiten) oder fest auf Meter / Fuß und °C / °F. Sie gelten in der App und für die auf die Fotos geschriebenen Werte. Die GPS-Höhe ist immer in Metern (Abschnitt 6).
+- **Tiefe** und **Temperatur**: **Wie MacDive** / **Wie Subsurface** / **Wie BlueDive** (die in dieser Anwendung gewählten Einheiten) oder fest auf Meter / Fuß und °C / °F. Sie gelten in der App und für die in die Fotos geschriebenen Daten. Die GPS-Höhe ist immer in Metern (Abschnitt 6).
 
 **Sammlungen**
 - **Ablegen in**: die oberste Ebene des Katalogs oder ein vorhandener Sammlungssatz (Lightroom muss verbunden sein, um sie zu durchsuchen). Dort legt die Option **Sammlungen erstellen** von Schritt 4 die Sammlungen ab.
-- **Im Satz gruppieren**: standardmäßig „Dive Lens“, bei Bedarf erstellt; lassen Sie es leer, um die Sammlungen direkt am Ort oben abzulegen. Eine Vorschau zeigt den sich ergebenden Pfad. Bereits erstellte Sammlungen bleiben, wo sie sind.
+- **Im Satz gruppieren**: standardmäßig „Dive Lens“, bei Bedarf erstellt; lassen Sie es leer, um die Sammlungen direkt am oben gewählten Ort abzulegen. Eine Vorschau zeigt den sich ergebenden Pfad. Bereits erstellte Sammlungen bleiben, wo sie sind.
 - Ist der in **Ablegen in** gewählte Satz nicht mehr im Katalog, meldet Schritt 4 es, solange **Sammlungen erstellen** angekreuzt ist, und **Anwenden** bleibt ausgegraut, bis Sie hier einen anderen Ort wählen.
 
 **Gemerkte Zeitversätze**
-- Unter dem Titel: „Nach „Anwenden“ für jede Kamera aufbewahrt und im Schritt Uhren erneut angeboten, für <Anwendung>.“ Die Liste zeigt die Kameras, deren Zeitversatz für die oben gewählte Tauchanwendung gemerkt ist, nach Namen sortiert wie in Schritt 3. Jede Zeile gibt den Namen der Kamera wie auf ihrer Karte in Schritt 3 an (ihr Modell oder „Unbekannte Kamera“), darunter „Nr. <Seriennummer>“, wenn die Fotos eine liefern; rechts ihren Zeitversatz wie auf der Karte (zum Beispiel „+4:00“, „0:00“ oder „−0:30“) und **Vergessen**. Gibt es keinen: „Kein Zeitversatz gemerkt.“
+- Unter dem Titel: „Nach dem Anwenden für jede Kamera aufbewahrt und im Schritt Kamerazeit erneut angeboten, für <Anwendung>.“ Die Liste zeigt die Kameras, deren Zeitversatz für die oben gewählte Tauchanwendung gemerkt ist, nach Namen sortiert wie in Schritt 3. Jede Zeile gibt den Namen der Kamera wie auf ihrer Karte in Schritt 3 an (ihr Modell oder „Unbekannte Kamera“), darunter „Nr. <Seriennummer>“, wenn die Fotos eine liefern; rechts ihren Zeitversatz wie auf der Karte (zum Beispiel „+4:00“, „0:00“ oder „−0:30“) und **Vergessen**. Gibt es keinen: „Kein Zeitversatz gemerkt.“
 - **Vergessen** entfernt den Zeitversatz dieser Kamera sofort, ohne Rückfrage, und ihre Zeile verschwindet. Beim nächsten Mal beginnt ihre Karte in Schritt 3 bei 0:00, ohne **gemerkter Zeitversatz**; **Vorschlagen** findet den Zeitversatz wieder. Die anderen Kameras und die für die anderen Tauchanwendungen aufbewahrten Zeitversätze bleiben.
 - In Lightroom ändert sich nichts: Der bereits auf Fotos geschriebene Zeitversatz bleibt.
 - Während eines Ablaufs vergessen, auf beiden Wegen: Zurück aus den Einstellungen wird die Kamera nicht mehr als gemerkt angezeigt. Trug ihre Karte in Schritt 3 noch das Kennzeichen **gemerkter Zeitversatz**, geht sie auf 0:00 zurück, wie eine neue Suche sie zeigen würde; ein von Hand eingestellter Zeitversatz bleibt, wie er ist, ebenso ein mit **Vorschlagen** gefundener, es sei denn, er entspricht dem gemerkten Zeitversatz (die Karte zeigt dann weiterhin das Kennzeichen). Das Kennzeichen verschwindet, ebenso „mit dem gemerkten Zeitversatz von …“ unter **Deckt die Auswahl ab** in Schritt 2. Die Zahlen und **Deckt die Auswahl ab** folgen dem Zeitversatz, den die Karte nun zeigt, und **Anwenden** schreibt und merkt sich nur, was die Karten zeigen.
@@ -420,7 +420,7 @@ Jede Änderung wird sofort gespeichert.
 - Danach **Lightroom neu starten**: Es lädt den neuen Dive Lens-Teil nur beim Start. Bis dahin zeigt Dive Lens „Starten Sie Lightroom neu, um das Update von Dive Lens abzuschließen.“ und die Statusleiste **Lightroom neu starten**.
 - Unter Windows erscheint eine mit der Zip-Datei installierte Kopie danach in **Einstellungen › Apps › Installierte Apps**, dort, wo Sie sie abgelegt hatten.
 - Kann Dive Lens seinen Ordner nicht ändern, bietet es **Von GitHub herunterladen** an: Installieren Sie die neue Version dann selbst (Abschnitt 1).
-- **Beta-Versionen erhalten** (standardmäßig aus), unter **Automatisch suchen**: „Testversionen vor ihrer Veröffentlichung: Sie können Fehler enthalten. Was eine Beta auf Ihre Fotos schreibt, bleibt dort, wenn Sie zur stabilen Version zurückkehren.“
+- **Beta-Versionen erhalten** (standardmäßig aus), unter **Automatisch suchen**: „Testversionen vor ihrer Veröffentlichung: Sie können Fehler enthalten. Was eine Beta in Ihre Fotos schreibt, bleibt dort, wenn Sie zur stabilen Version zurückkehren.“
   - Ist das Kästchen aus, bietet Dive Lens nur stabile Versionen an, wie bisher. Ist es an, bietet es die neueste veröffentlichte Version an, Beta oder stabil: Eine Beta wird mit ihrer Kennzeichnung angezeigt („Version 2.3.0-beta.1 verfügbar“) und wie jede andere Version installiert.
   - Eine stabile Version wird denen, die ihre Beta haben, immer angeboten (2.3.0 einer Kopie mit 2.3.0-beta.2).
   - Das Abwählen des Kästchens installiert nichts: Die Beta bleibt bis zur nächsten stabilen Version oder bis zur Rückkehr.
@@ -451,9 +451,9 @@ Die Dive Lens-Felder bleiben im Lightroom-Katalog: Sie werden nicht in die Fotod
 
 ## 11. Problembehebung
 
-**Ein Tauchgang hat kein Foto.** Prüfen Sie die Kamerauhr in Schritt 3: Verwenden Sie **Vorschlagen** oder stellen Sie die Abweichung von Hand ein. Wurde während der Reise eine Kamerauhr oder die Uhr des Tauchcomputers umgestellt, führen Sie die Tage vor und nach der Umstellung als zwei getrennte Gruppen durch, jeweils mit eigenem Zeitversatz: **Tauchgang N getrennt behandeln** in der Zusammenfassung tut dies für die Tauchgänge, die ohne Fotos geblieben sind.
+**Ein Tauchgang hat kein Foto.** Prüfen Sie die Kamerazeit in Schritt 3: Verwenden Sie **Vorschlagen** oder stellen Sie die Abweichung von Hand ein. Wurde während der Reise die Zeit einer Kamera oder des Tauchcomputers umgestellt, führen Sie die Tage vor und nach der Umstellung als zwei getrennte Gruppen durch, jeweils mit eigenem Zeitversatz: **Tauchgang N getrennt behandeln** in der Zusammenfassung tut dies für die Tauchgänge, die ohne Fotos geblieben sind.
 
-**„MacDive-Datenbank nicht gefunden“.** Die Datenbank wurde vielleicht verschoben, zum Beispiel in iCloud: Verwenden Sie **Datenbank suchen…** oder **Einstellungen › Wählen…**. Liegt sie in iCloud, prüfen Sie, ob sie auf diesen Mac geladen ist.
+**„MacDive-Datenbank nicht gefunden“.** Die Datenbank wurde vielleicht verschoben, zum Beispiel in iCloud: Verwenden Sie **Datenbank suchen…** oder **Einstellungen › Wählen…**. Liegt sie in iCloud, prüfen Sie, ob sie auf diesen Mac heruntergeladen ist.
 
 **„macOS erlaubt den Zugriff auf BlueDive nicht“.** Unter macOS 27 verweigert das System Dive Lens zunächst den Zugriff auf BlueDive, ohne Sie zu fragen, und fügt in **Systemeinstellungen › Datenschutz & Sicherheit › Dateien & Ordner** unter Dive Lens zwei BlueDive-Zeilen hinzu: eine für die Datenbank, eine für die Einstellungen von BlueDive, aus denen die Einheiten **Wie BlueDive** stammen. Die Schaltfläche **Systemeinstellungen öffnen** öffnet diese Seite. Aktivieren Sie beide und öffnen Sie Dive Lens erneut. Ist nur die Zeile der Datenbank aktiviert, gelten Meter und °C; in den Einstellungen können Sie andere Einheiten erzwingen. Die Erlaubnis bleibt bestehen, wenn Dive Lens geschlossen wird.
 
