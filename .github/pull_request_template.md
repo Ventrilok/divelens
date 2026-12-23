@@ -45,6 +45,6 @@ Crop or blur screenshots.
 <!--
 Does this change anything a diver would notice: a screen, a text, a
 behaviour, what gets written on photos or in Lightroom? Describe it, and say
-whether docs/spec-v1.md already decides it or this pull request proposes it.
+whether its issue already decides it or this pull request proposes it.
 Write "None" otherwise.
 -->

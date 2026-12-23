@@ -6,13 +6,23 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Dive Lens links underwater photos in Adobe Lightroom Classic with dive-log data. Two parts ship together: a Lightroom plug-in (Lua) and a desktop app (Rust + Tauri 2, React + TypeScript front end). The app is the only user interface; in the released package it sits inside the plug-in folder.
 
-- `docs/spec-v1.md` (French) is the source of truth for scope and decisions; items are tagged Décidé / Proposé / À trancher. Anything a diver would notice (a screen, a text, a behaviour, what gets written on photos or in Lightroom) is a product decision: check the spec, and flag what it does not decide.
-- `docs/superpowers/` holds dated designs and implementation plans (French). When a design changes the spec, the spec is rewritten first, so it stays the reference.
+- GitHub issues are the single source of truth for what to build. The owner's private project board "Dive Lens" (https://github.com/users/Ventrilok/projects/5) orders them: Status Ideas / Backlog / Ready / In progress / In review / Done, Horizon Now / Next / Later. An `epic` issue groups its stories as native sub-issues; each dive application is its own epic.
+- Write a design straight into the epic (intent, shared choices, options ruled out and why) and its stories (what the diver sees, acceptance criteria). Commit no spec or plan file, even when a skill asks for one. A later decision is written into the issue's description, not only in a comment.
+- Anything a diver would notice (a screen, a text, a behaviour, what gets written on photos or in Lightroom) is a product decision: check the issue, and flag what it does not decide.
+- `docs/architecture.md` describes the system as built and the decisions that still constrain it. Update it when a story changes one of them.
+- `docs/archive/` holds the former French spec and dated designs: history only, never updated.
 - `docs/user/` is the user guide, in English, French and German.
+
+## Issues
+
+- Titles: "<Area>: what the diver gets" (`Clocks: …`, `Guide: …`).
+- A story (a change a diver notices) uses `.github/ISSUE_TEMPLATE/user_story.md`: As a / I want / So that, then Given/When/Then and the Definition of Done. A bug uses the bug report's headings with a "Decision" in Given/When/Then; a technical task uses Problem / Decision / Verification; an epic uses What you would like / Why it would help / Design.
+- An issue opened with `gh issue create` skips the forms: write its body with the template's headings, in the same order, and add its label (`enhancement`, `bug`, `documentation` or `epic`).
+- Issues are public: no secret, no personal data, no real dive-log values.
 
 ## Language
 
-GitHub issues, pull requests, commit messages and code comments are written in English. The spec and `docs/superpowers/` stay in French.
+Everything in the repository is written in English: code, comments, commit messages, issues, pull requests and documentation, except the user guide's French and German versions and the archive.
 
 ## Simplicity
 
@@ -25,7 +35,7 @@ GitHub issues, pull requests, commit messages and code comments are written in E
 
 ## Before planning
 
-Before proposing a plan or an order of work, check the current state: the git log of `main`, open pull requests, recently closed issues and the dated plans in `docs/superpowers/`. Never plan work that is already done or in progress, and say so when a plan or the spec looks outdated compared with the code.
+Before proposing a plan or an order of work, check the current state: the git log of `main`, open pull requests, recently closed issues and the board. Never plan work that is already done or in progress, and say so when an issue or `docs/architecture.md` looks outdated compared with the code.
 
 ## Public repository
 
@@ -95,17 +105,17 @@ Also never:
 
 - The version of Dive Lens is set only in `app/package.json`, with `npm run set-version <version>`, which copies it to `plugin/DiveLens.lrdevplugin/Info.lua`, `Cargo.toml` and `Cargo.lock`. Never edit a copy by hand: `app/src-tauri/tests/version.rs` fails when one differs. A version change that reaches `main` triggers the release workflow.
 - `npm run release -- <patch|minor|major|prerelease|version>` pushes a branch and opens a pull request set to merge by itself: never run it unless I ask.
-- An urgent fix of the latest stable version, while `main` holds newer work (a beta), goes through a correction branch `release/<major>.<minor>` created from that version's tag (`release/2.3` from `v2.3.0`): the fix reaches it through a pull request, `npm run release -- patch` run on that branch publishes the corrective version (only a patch, only while the branch holds the latest published stable version), and the same fix goes to `main` through an ordinary pull request (spec, section 3).
+- An urgent fix of the latest stable version, while `main` holds newer work (a beta), goes through a correction branch `release/<major>.<minor>` created from that version's tag (`release/2.3` from `v2.3.0`): the fix reaches it through a pull request, `npm run release -- patch` run on that branch publishes the corrective version (only a patch, only while the branch holds the latest published stable version), and the same fix goes to `main` through an ordinary pull request (`docs/architecture.md`, "Packaging, installation and releases").
 - Compatibility numbers, separate from the version, each raised only when its own format changes:
   - `PROTOCOL` in `lightroom.rs` and `Link.lua`, both together, when a message changes in a way the other side would misread;
   - `schemaVersion` in `Metadata.lua`, when a field is added or its definition changes;
   - `CURRENT_VERSION` in `app/src-tauri/src/settings/file.rs` and in `app/src-tauri/src/apply/offsets.rs`, when the file layout changes, keeping older files readable.
-- A beta is a version with a label (`2.3.0-beta.1`), published like any other and offered only to divers who tick "Get beta versions". A beta never changes the settings or offsets files in a way the previous stable version cannot read; before publishing a beta that adds or changes a Dive Lens field, check in Lightroom that going back to the stable version keeps the values (spec F13, section 9).
+- A beta is a version with a label (`2.3.0-beta.1`), published like any other and offered only to divers who tick "Get beta versions". A beta never changes the settings or offsets files in a way the previous stable version cannot read; before publishing a beta that adds or changes a Dive Lens field, check in Lightroom that going back to the stable version keeps the values (`docs/architecture.md`, "Updates and betas").
 
 ## Git & GitHub
 
 - Never work on `main` or on a correction branch `release/<major>.<minor>`: both change only through pull requests. Branches are `<type>/<short-kebab-slug>`, with the issue number when there is one (`fix/12-empty-profile`).
-- Commits follow Conventional Commits: `<type>(<scope>): <description>`, imperative, lower-case, no trailing period, at most 72 characters. Types: `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `style`, `revert`. Scopes: `core`, `macdive`, `subsurface`, `bluedive`, `app`, `plugin`, `link`, `spec`, `deps`, and one per new dive application.
+- Commits follow Conventional Commits: `<type>(<scope>): <description>`, imperative, lower-case, no trailing period, at most 72 characters. Types: `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `style`, `revert`. Scopes: `core`, `macdive`, `subsurface`, `bluedive`, `app`, `plugin`, `link`, `deps`, and one per new dive application.
 - Pull requests are squash-merged: the title follows the commit format. Fill in `.github/pull_request_template.md`, including "Visible choices".
 - Never switch the branch of a working tree: parallel work goes in a separate worktree, on its own branch.
 - Commit and push on the work's branch without asking, and open the pull request when the work is ready for review. Never merge: I merge pull requests myself.
