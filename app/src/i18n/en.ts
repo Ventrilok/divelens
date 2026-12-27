@@ -2,7 +2,8 @@
 // exactly these keys, or the build fails.
 
 export const en = {
-  "nav.help": "Help on this screen",
+  "nav.tour": "Guided tour of this screen",
+  "nav.guide": "User guide, on GitHub",
   "nav.settings": "Settings",
   "lr.disconnected": "Lightroom not connected",
   "lr.disconnectedHint": "Open Lightroom Classic with the Dive Lens plug-in.",
@@ -409,6 +410,15 @@ export const en = {
   "tour.place.text": "Dive Lens keeps them in a set of their own, apart from yours.",
   "tour.offsets.title": "Cameras already set",
   "tour.offsets.text": "Did you set a camera's clock right? Forget its offset, it will start from zero.",
+  // The sections of the user guide (docs/user), as GitHub names them in their address.
+  "guide.anchor.scope": "step-1--scope",
+  "guide.anchor.dives": "step-2--dives",
+  "guide.anchor.clocks": "step-3--clocks",
+  "guide.anchor.review": "step-4--review--apply",
+  "guide.anchor.summary": "step-5--summary",
+  "guide.anchor.settings": "9-settings",
+  "guide.anchor.troubleshooting": "11-troubleshooting",
+  "guide.anchor.whichDiver": "which-diver",
 
   "settings.title": "Settings",
   "settings.saveError": "Setting not saved: {detail}",

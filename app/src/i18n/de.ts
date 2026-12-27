@@ -6,7 +6,8 @@
 import type { Key } from "./en";
 
 export const de: Record<Key, string> = {
-  "nav.help": "Hilfe zu diesem Bildschirm",
+  "nav.tour": "Führung durch diesen Bildschirm",
+  "nav.guide": "Benutzerhandbuch, auf GitHub",
   "nav.settings": "Einstellungen",
   "lr.disconnected": "Lightroom nicht verbunden",
   "lr.disconnectedHint": "Öffnen Sie Lightroom Classic mit dem Zusatzmodul Dive Lens.",
@@ -413,6 +414,14 @@ export const de: Record<Key, string> = {
   "tour.place.text": "Dive Lens legt sie in einem eigenen Sammlungssatz ab, getrennt von Ihren Sammlungen.",
   "tour.offsets.title": "Bereits eingestellte Kameras",
   "tour.offsets.text": "Haben Sie die Uhr einer Kamera richtig gestellt? Vergessen Sie ihren Zeitversatz, dann beginnt sie wieder bei null.",
+  "guide.anchor.scope": "schritt-1--umfang",
+  "guide.anchor.dives": "schritt-2--tauchgänge",
+  "guide.anchor.clocks": "schritt-3--kamerazeit",
+  "guide.anchor.review": "schritt-4--prüfen-und-anwenden",
+  "guide.anchor.summary": "schritt-5--zusammenfassung",
+  "guide.anchor.settings": "9-einstellungen",
+  "guide.anchor.troubleshooting": "11-problembehebung",
+  "guide.anchor.whichDiver": "welcher-taucher",
 
   "settings.title": "Einstellungen",
   "settings.saveError": "Einstellung nicht gespeichert: {detail}",

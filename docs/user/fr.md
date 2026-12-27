@@ -4,7 +4,7 @@ Dive Lens relie vos photos sous-marines dans Adobe Lightroom Classic à votre ca
 
 Dive Lens est gratuit et open source (GPL v3).
 
-> Brouillon à relire. Les exemples (plongées, sites, appareils) sont fictifs.
+> Les exemples (plongées, sites, appareils) sont fictifs.
 
 ---
 
@@ -71,7 +71,7 @@ Si votre carnet MacDive ou BlueDive contient les plongées de plusieurs plongeur
 
 ### La fenêtre
 
-- **En haut** : Dive Lens à gauche ; à droite, le **?** joue la visite guidée de l'écran, et la roue dentée ouvre les **Réglages** (section 9). Les deux sont grisés pendant que Dive Lens écrit dans Lightroom.
+- **En haut** : Dive Lens à gauche ; à droite, la boussole joue la visite guidée de l'écran, le **?** ouvre ce guide dans votre navigateur, à la section de l'écran, et la roue dentée ouvre les **Réglages** (section 9). La boussole et la roue dentée sont grisées pendant que Dive Lens écrit dans Lightroom.
 - **En bas**, la barre d'état. À gauche, Lightroom :
   - **Lightroom connecté**, **Lightroom déconnecté** ou **Redémarrez Lightroom** ;
   - **Catalogue :** le nom du catalogue ouvert dans Lightroom ;
@@ -85,7 +85,7 @@ Si la barre d'état affiche **Lightroom déconnecté**, rien ne peut être écri
 
 La première fois que vous arrivez à chaque étape du parcours, une courte visite vous la présente : l'écran s'assombrit, une zone reste éclairée, et une bulle à côté dit quoi y faire. **Suivant** et **Précédent** passent d'une bulle à l'autre ; **Terminé**, sur la dernière, ferme la visite, et cette étape ne la montre plus d'elle-même. **Passer**, ou la touche **Échap**, arrête les visites automatiques de toutes les étapes.
 
-Pour revoir une visite, cliquez sur le **?** en haut, à n'importe quelle étape ou dans les Réglages, où aucune visite ne démarre seule. Il fonctionne sans Internet. Vos choix ne changent pas pendant une visite. Le **?** est grisé quand il n'y a rien à montrer : pendant la lecture du carnet ou la recherche des photos, sur un écran d'erreur et sur « Quel plongeur ? ».
+Pour revoir une visite, cliquez sur la boussole en haut, à n'importe quelle étape ou dans les Réglages, où aucune visite ne démarre seule. Les visites fonctionnent sans Internet ; le guide en a besoin. Vos choix ne changent pas pendant une visite. La boussole est grisée quand il n'y a rien à montrer : pendant la lecture du carnet ou la recherche des photos, quand le carnet ne peut pas être lu et sur « Quel plongeur ? ». Sur ces deux derniers écrans, le **?** ouvre ce guide à la section utile.
 
 ### Quel plongeur ?
 

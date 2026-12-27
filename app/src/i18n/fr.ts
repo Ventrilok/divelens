@@ -4,7 +4,8 @@
 import type { Key } from "./en";
 
 export const fr: Record<Key, string> = {
-  "nav.help": "Aide sur cet écran",
+  "nav.tour": "Visite guidée de cet écran",
+  "nav.guide": "Guide d'utilisation, sur GitHub",
   "nav.settings": "Réglages",
   "lr.disconnected": "Lightroom déconnecté",
   "lr.disconnectedHint": "Ouvrez Lightroom Classic avec le module Dive Lens.",
@@ -411,6 +412,14 @@ export const fr: Record<Key, string> = {
   "tour.place.text": "Dive Lens les range dans un ensemble à part, pour ne pas les mêler aux vôtres.",
   "tour.offsets.title": "Les appareils déjà réglés",
   "tour.offsets.text": "Vous avez remis un appareil à l'heure ? Oubliez son décalage, il repartira de zéro.",
+  "guide.anchor.scope": "étape-1--périmètre",
+  "guide.anchor.dives": "étape-2--plongées",
+  "guide.anchor.clocks": "étape-3--horloges",
+  "guide.anchor.review": "étape-4--vérifier-et-appliquer",
+  "guide.anchor.summary": "étape-5--récapitulatif",
+  "guide.anchor.settings": "9-réglages",
+  "guide.anchor.troubleshooting": "11-dépannage",
+  "guide.anchor.whichDiver": "quel-plongeur-",
 
   "settings.title": "Réglages",
   "settings.saveError": "Réglage non enregistré : {detail}",
