@@ -147,6 +147,9 @@ export function fold(s: string): string {
   return s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 }
 
+/** Compares names (sites, countries): case and accents ignored, "Reef 2" before "Reef 10". */
+export const names = localized((l) => new Intl.Collator(l, { sensitivity: "base", numeric: true }));
+
 /** A site as the screens name it: its name, "Unknown site" when it has none (even with a position). */
 export function siteName(site: Site): string {
   return site.name ?? t("detail.unknownSite");

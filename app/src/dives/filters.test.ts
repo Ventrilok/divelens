@@ -1,8 +1,23 @@
 import { describe, expect, it, vi } from "vitest";
 import type { Dive } from "../types";
+import type { Column } from "./filters";
 
 vi.stubGlobal("navigator", { language: "en-GB" });
-const { applyFilters, countryCounts, hasFilters, hasGps, hasNotes, NO_FILTERS, searchIndex, sortDives } = await import("./filters");
+const {
+  applyFilters,
+  countryCounts,
+  diveValue,
+  hasFilters,
+  hasGps,
+  hasNotes,
+  newestFirst,
+  NEWEST_FIRST,
+  nextSort,
+  NO_FILTERS,
+  OLDEST_FIRST,
+  searchIndex,
+  sortBy,
+} = await import("./filters");
 
 function dive(p: Partial<Dive> & { id: string }): Dive {
   return {
@@ -81,12 +96,49 @@ describe("marks of the list", () => {
   });
 });
 
-describe("sorting and counts", () => {
-  it("sorts by date and by depth", () => {
-    expect(ids(sortDives(dives, "recent"))).toEqual(["c", "b", "a"]);
-    expect(ids(sortDives(dives, "oldest"))).toEqual(["a", "b", "c"]);
-    expect(ids(sortDives(dives, "depth"))).toEqual(["b", "c", "a"]);
+describe("sorting by column", () => {
+  const site = (name: string | null, country: string | null = null) => ({ id: null, name, location: null, country, lat: null, lon: null });
+  const sorted = (ds: Dive[], column: Column, descending: boolean) =>
+    ids(sortBy(newestFirst(ds), { column, descending }, diveValue));
+
+  it("sorts by date, both ways", () => {
+    expect(ids(sortBy(newestFirst(dives), NEWEST_FIRST, diveValue))).toEqual(["c", "b", "a"]);
+    expect(ids(sortBy(newestFirst(dives), OLDEST_FIRST, diveValue))).toEqual(["a", "b", "c"]);
   });
+  it("puts a dive without the value last from the largest, first from the smallest", () => {
+    const four = [dive({ id: "none" }), ...dives];
+    expect(sorted(four, "depth", true)).toEqual(["b", "c", "a", "none"]);
+    expect(sorted(four, "depth", false)).toEqual(["none", "a", "c", "b"]);
+  });
+  it("counts a missing temperature as colder than a dive below zero", () => {
+    const cold = [dive({ id: "none" }), dive({ id: "ice", tempLowC: -1 }), dive({ id: "warm", tempHighC: 27 })];
+    expect(sorted(cold, "temp", false)).toEqual(["none", "ice", "warm"]);
+  });
+  it("sorts sites from A to Z, the dives without one first", () => {
+    expect(sorted(dives, "site", false)).toEqual(["c", "b", "a"]);
+    expect(sorted(dives, "site", true)).toEqual(["a", "b", "c"]);
+  });
+  it("sorts texts as the language does: accents and case ignored, numbers by value", () => {
+    const countries = ["Suisse", "Égypte", "Espagne"].map((c) => dive({ id: c, site: site(null, c) }));
+    expect(sorted(countries, "country", false)).toEqual(["Égypte", "Espagne", "Suisse"]);
+    const sites = ["Wreck 10", "wreck 2"].map((n) => dive({ id: n, site: site(n) }));
+    expect(sorted(sites, "site", false)).toEqual(["wreck 2", "Wreck 10"]);
+  });
+  it("keeps equal dives newest first, both ways", () => {
+    const same = [dive({ id: "old", start: "2024-01-01T10:00:00", maxDepthM: 20 }), dive({ id: "new", maxDepthM: 20 })];
+    expect(sorted(same, "depth", true)).toEqual(["new", "old"]);
+    expect(sorted(same, "depth", false)).toEqual(["new", "old"]);
+  });
+  it("starts a text from A to Z and the rest from the largest, and reverses on a second click", () => {
+    expect(nextSort(NEWEST_FIRST, "site")).toEqual({ column: "site", descending: false });
+    expect(nextSort(NEWEST_FIRST, "country")).toEqual({ column: "country", descending: false });
+    expect(nextSort(NEWEST_FIRST, "depth")).toEqual({ column: "depth", descending: true });
+    expect(nextSort(NEWEST_FIRST, "date")).toEqual(OLDEST_FIRST);
+    expect(nextSort({ column: "site", descending: false }, "site")).toEqual({ column: "site", descending: true });
+  });
+});
+
+describe("counts", () => {
   it("counts countries", () => {
     expect(countryCounts(dives)).toEqual([["", 1], ["Atlantis", 1], ["Égypte", 1]]);
   });

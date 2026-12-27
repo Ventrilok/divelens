@@ -1,5 +1,5 @@
 // Step 2 of the journey, "Dives" (spec F4, F5), one screen for both paths:
-// the dive list with its search, filters, sort and detail card. Catalog path:
+// the dive list with its search, filters, column titles that sort and detail card. Catalog path:
 // several dives are ticked, each photo going to the dive of its time.
 // Selection path: one dive is chosen, every photo selected being attached to
 // it, or "No dive — location only"; the dive whose times cover the selection
@@ -14,7 +14,6 @@ import { DiveList } from "../dives/DiveList";
 import { EmptyList, EmptyMessage } from "../dives/EmptyList";
 import { FilterBar } from "../dives/FilterBar";
 import { useDiveBrowser } from "../dives/useDiveBrowser";
-import type { Sort } from "../dives/filters";
 import { t, tn } from "../i18n";
 import { sourceName } from "../sourceText";
 import { Icon } from "../ui/Icon";
@@ -32,8 +31,6 @@ export function DivesStep({
   dispatch,
   log,
   lr,
-  sort,
-  onSort,
   selection,
 }: {
   path: Path;
@@ -41,14 +38,11 @@ export function DivesStep({
   dispatch: (a: Action) => void;
   log: DiveLog;
   lr: LightroomStatus;
-  /** Remembered between launches (Settings), the same on both paths. */
-  sort: Sort;
-  onSort: (s: Sort) => void;
   /** The selection path's reading: the dive covering the selection, and what explains it. */
   selection: SelectionReading;
 }) {
   const { dives, capabilities, units } = log;
-  const { filters, setFilters, shown, focusedId, setFocusedId, focused } = useDiveBrowser(dives, sort);
+  const { filters, setFilters, sort, setSort, shown, focusedId, setFocusedId, focused } = useDiveBrowser(dives);
   const shownIds = useMemo(() => new Set(shown.map((d) => d.id)), [shown]);
   const multi = path === "catalog";
   const pick = journey.dive;
@@ -122,14 +116,6 @@ export function DivesStep({
           {line && <p className="journey-line">{line}</p>}
           {!multi && <p className="muted small">{selectionHead(lr)}</p>}
         </div>
-        <label className="sort">
-          {t("sort.label")}
-          <select className="inp" value={sort} onChange={(e) => onSort(e.target.value as Sort)}>
-            <option value="recent">{t("sort.recent")}</option>
-            <option value="oldest">{t("sort.oldest")}</option>
-            <option value="depth">{t("sort.depth")}</option>
-          </select>
-        </label>
       </header>
 
       <FilterBar
@@ -148,7 +134,8 @@ export function DivesStep({
           <DiveList
             dives={shown}
             mode={multi ? "multi" : "single"}
-            grouped={sort !== "depth"}
+            sort={sort}
+            onSort={setSort}
             focusedId={focusedId}
             onFocus={setFocusedId}
             selected={journey.dives}

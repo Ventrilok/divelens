@@ -31,7 +31,7 @@ import { SourceError } from "./settings/SourceError";
 import { WhichDiver } from "./settings/WhichDiver";
 import { UpdateBanner } from "./updates/UpdateBanner";
 import { noticeVersion } from "./updates/updates";
-import type { AppInfo, DiveLog, LightroomStatus, LoadError, Settings, Sort, SourceInfo, SourceKind, UpdateStatus } from "./types";
+import type { AppInfo, DiveLog, LightroomStatus, LoadError, Settings, SourceInfo, SourceKind, UpdateStatus } from "./types";
 import "./App.css";
 
 const offline: LightroomStatus = {
@@ -202,9 +202,6 @@ function App({ initialSettings }: { initialSettings: Settings }) {
       });
   }, [showSaved]);
 
-  const sort: Sort = settings.diveSort ?? "recent";
-  const onSort = useCallback((s: Sort) => change({ diveSort: s }), [change]);
-
   // Lightroom link: current state, then live updates; menus choose the screen.
   const [lr, setLr] = useState<LightroomStatus>(offline);
   useEffect(() => {
@@ -293,8 +290,6 @@ function App({ initialSettings }: { initialSettings: Settings }) {
               log={journeyLog}
               lr={lr}
               settings={settings}
-              sort={sort}
-              onSort={onSort}
               notice={notice}
               onDismissNotice={dismissNotice}
               onOpenSettings={openSettings}

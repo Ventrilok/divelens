@@ -6,7 +6,8 @@
 
 import { Fragment, useEffect, useRef, type ReactNode } from "react";
 import { formatDepth, formatDuration, formatMonth, formatRowDate, formatTemp, monthKey, siteName } from "../ui/format";
-import { hasGps, hasNotes } from "./filters";
+import { hasGps, hasNotes, type Sort } from "./filters";
+import { SortTitle } from "./SortTitle";
 import { t } from "../i18n";
 import type { Capabilities, Dive, Units } from "../types";
 import { Icon } from "../ui/Icon";
@@ -15,8 +16,9 @@ import { Stars } from "../ui/Stars";
 interface Props {
   dives: Dive[];
   mode: "multi" | "single";
-  /** Month headers (only meaningful when sorted by date). */
-  grouped: boolean;
+  /** Sorted by date, the dives are grouped by month. */
+  sort: Sort;
+  onSort: (s: Sort) => void;
   focusedId: string | null;
   onFocus: (id: string) => void;
   selected?: Set<string>;
@@ -37,7 +39,7 @@ interface Props {
   source: string;
 }
 
-export function DiveList({ dives, mode, grouped, focusedId, onFocus, selected, onToggle, onToggleAll, chosenId, onChoose, mark, noDive, empty, capabilities, units, source }: Props) {
+export function DiveList({ dives, mode, sort, onSort, focusedId, onFocus, selected, onToggle, onToggleAll, chosenId, onChoose, mark, noDive, empty, capabilities, units, source }: Props) {
   const multi = mode === "multi";
   const bodyRef = useRef<HTMLTableSectionElement>(null);
 
@@ -49,13 +51,14 @@ export function DiveList({ dives, mode, grouped, focusedId, onFocus, selected, o
   }, [focusedId]);
 
   const onKeyDown = (e: React.KeyboardEvent) => {
-    if ((e.target as HTMLElement).tagName === "INPUT") return;
+    const { tagName } = e.target as HTMLElement;
+    if (tagName === "INPUT") return;
     const i = dives.findIndex((d) => d.id === focusedId);
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
       const next = dives[Math.min(dives.length - 1, Math.max(0, i + (e.key === "ArrowDown" ? 1 : -1)))];
       if (next) onFocus(next.id);
-    } else if (e.key === " " && focusedId) {
+    } else if (e.key === " " && focusedId && tagName !== "BUTTON") {
       e.preventDefault();
       if (multi) onToggle?.(focusedId);
       else onChoose?.(focusedId);
@@ -93,14 +96,14 @@ export function DiveList({ dives, mode, grouped, focusedId, onFocus, selected, o
                 />
               </th>
             )}
-            <th className="num">{t("col.number")}</th>
-            <th>{t("col.date")}</th>
-            <th>{t("col.site")}</th>
-            <th>{t("col.country")}</th>
-            <th className="num">{t("col.duration")}</th>
-            <th className="num">{t("col.depth")}</th>
-            {capabilities.temperature && <th className="num">{t("col.temp")}</th>}
-            {capabilities.rating && <th>{t("col.rating")}</th>}
+            <SortTitle column="number" sort={sort} onSort={onSort} className="num">{t("col.number")}</SortTitle>
+            <SortTitle column="date" sort={sort} onSort={onSort}>{t("col.date")}</SortTitle>
+            <SortTitle column="site" sort={sort} onSort={onSort}>{t("col.site")}</SortTitle>
+            <SortTitle column="country" sort={sort} onSort={onSort}>{t("col.country")}</SortTitle>
+            <SortTitle column="duration" sort={sort} onSort={onSort} className="num">{t("col.duration")}</SortTitle>
+            <SortTitle column="depth" sort={sort} onSort={onSort} className="num">{t("col.depth")}</SortTitle>
+            {capabilities.temperature && <SortTitle column="temp" sort={sort} onSort={onSort} className="num">{t("col.temp")}</SortTitle>}
+            {capabilities.rating && <SortTitle column="rating" sort={sort} onSort={onSort}>{t("col.rating")}</SortTitle>}
             {capabilities.profile && <th>{t("col.profile")}</th>}
             {capabilities.gps && <th>{t("col.gps")}</th>}
             <th>{t("col.notes")}</th>
@@ -120,7 +123,7 @@ export function DiveList({ dives, mode, grouped, focusedId, onFocus, selected, o
           )}
           {dives.map((d) => {
             const month = monthKey(d.start);
-            const header = grouped && month !== lastMonth;
+            const header = sort.column === "date" && month !== lastMonth;
             lastMonth = month;
             const isSelected = multi ? !!selected?.has(d.id) : d.id === chosenId;
             const cls = [d.id === focusedId ? "foc" : "", isSelected ? "sel" : ""].join(" ");

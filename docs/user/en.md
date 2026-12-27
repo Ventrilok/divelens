@@ -12,7 +12,7 @@ Dive Lens is free and open source (GPL v3).
 
 You need Lightroom Classic and MacDive, Subsurface or BlueDive on the same computer. On Windows, only Subsurface is available.
 
-**Coming from the previous Dive Lens plug-in (0.9 and earlier)?** Before using the installer, remove it: in Lightroom, **File › Plug-in Manager…**, choose Dive Lens, **Remove**, then **Done**. If **Remove** is greyed out, the old plug-in is already where the installer will replace it: there is nothing to do. Your photos keep their dive data, and the app takes over your previous settings (log location and dive order) on its first launch. Dive Lens is now free: there is no licence key any more.
+**Coming from the previous Dive Lens plug-in (0.9 and earlier)?** Before using the installer, remove it: in Lightroom, **File › Plug-in Manager…**, choose Dive Lens, **Remove**, then **Done**. If **Remove** is greyed out, the old plug-in is already where the installer will replace it: there is nothing to do. Your photos keep their dive data, and the app takes over your previous settings (the log location) on its first launch. Dive Lens is now free: there is no licence key any more.
 
 ### With the installer
 
@@ -113,7 +113,7 @@ Choosing the other path at step 1 starts the next steps again: dives, clocks and
 
 ### Step 2 — Dives
 
-The list shows every dive of your log (the chosen diver's and those without a diver, if your log has several divers), grouped by month. Search by number, site, location or country, and narrow down with the filters (**Period**, **Country**, **Depth**, **Rating**, **With profile**, **With GPS**, **With notes**). **Sort** orders the list (**Newest first**, **Oldest first**, **Max depth**); Dive Lens remembers your choice. Click a dive to see its details on the right: profile, duration, max depth, temperatures, rating, site GPS with a map, and your notes.
+The list shows every dive of your log (the chosen diver's and those without a diver, if your log has several divers), newest first and grouped by month. Search by number, site, location or country, and narrow down with the filters (**Period**, **Country**, **Depth**, **Rating**, **With profile**, **With GPS**, **With notes**). Click a column title to sort the list by it: **No.**, **Date**, **Site**, **Country**, **Duration**, **Max depth**, **Temp.** or **Rating**. Sites and countries go from A to Z, everything else from the largest to the smallest; click the same title again to reverse the order. An arrow marks the sorted column. A dive without the value comes last when the largest come first, and first otherwise. The list is grouped by month only when sorted by date, and opens newest first each time you come to this step. Click a dive to see its details on the right: profile, duration, max depth, temperatures, rating, site GPS with a map, and your notes.
 
 Each row has three marks at its end, shown only when the dive has it: **Profile**, **GPS** (its site has a GPS position) and **Notes**. Otherwise the cell stays empty. Hover over a mark to read it, for example "Site GPS available". The **GPS** column and the **With GPS** filter show only when the dive application gives site positions, as MacDive, Subsurface and BlueDive do.
 
@@ -133,7 +133,7 @@ A dive **without a profile** (entered by hand, or from an older dive computer wh
 - You can also type the offset (hours:minutes) or adjust it yourself.
 - Each card starts from the last offset applied to that camera, on either path (**remembered offset**); with none, it starts at 0:00. Offsets are remembered separately for each dive application. **Settings › Remembered clock offsets** lists them and forgets the one of a camera (section 9).
 
-**Preview by dive.** The counts follow your settings: photos per dive, cameras, and the per-photo data each dive gives (**Depth · temp. · time**, **No profile: dive data only**, **Surface photos only**). For a dive with no photo, its count, 0, and **No photo — clock changed?** are written in orange: a camera clock was often changed during the trip (section 11).
+**Preview by dive.** The dives are listed by date, oldest first; click **No.**, **Site**, **Dive** or **Photos** to sort by that column, and again to reverse the order (**Photos** twice brings the dives without photos to the top). The counts follow your settings: photos per dive, cameras, and the per-photo data each dive gives (**Depth · temp. · time**, **No profile: dive data only**, **Surface photos only**). For a dive with no photo, its count, 0, and **No photo — clock changed?** are written in orange: a camera clock was often changed during the trip (section 11).
 
 On the **Entire catalog** path:
 
@@ -405,7 +405,7 @@ Every change is saved at once.
 
 **Settings backup**
 - **Export or import**: to get your settings back on another computer, or after reinstalling.
-- **Export…** saves them in a file, named "Dive Lens settings.json" unless you choose another name. The file holds: the dive application, the log location and the chosen diver's name for each one, language, appearance, units, where the collections go, the automatic check for updates, the log level and the order of the dive list. The clock offsets remembered for each camera are not in it: they stay on this computer.
+- **Export…** saves them in a file, named "Dive Lens settings.json" unless you choose another name. The file holds: the dive application, the log location and the chosen diver's name for each one, language, appearance, units, where the collections go, the automatic check for updates and the log level. The clock offsets remembered for each camera are not in it: they stay on this computer.
 - **Import…** asks before changing anything: **Replace** puts the file's settings in place of every setting on this screen, **Cancel** leaves them as they are.
 - If the file's dive log is not on this computer, Dive Lens says so and keeps its location until you choose the right one (**Choose…**, or **Choose a file…** / **Choose a folder…** for Subsurface). If the collection set chosen in **Place in** is not in this catalog, step 4 says so while **Create collections** is ticked: choose another place in Settings.
 - A file from a Mac that uses MacDive or BlueDive, imported on Windows: Dive Lens uses Subsurface, the application available there, and keeps the location of MacDive or BlueDive: these settings, exported again and imported on a Mac, still use the same application there.

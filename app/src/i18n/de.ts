@@ -26,10 +26,6 @@ export const de: Record<Key, string> = {
 
   "dives.loading": "Tauchgänge werden geladen…",
   "dives.shown": "{shown} von {total}",
-  "sort.label": "Sortieren",
-  "sort.recent": "Neueste zuerst",
-  "sort.oldest": "Älteste zuerst",
-  "sort.depth": "Max. Tiefe",
 
   "filter.search": "Nr., Tauchplatz, Ort, Land…",
   "filter.searchLabel": "Tauchgänge suchen",

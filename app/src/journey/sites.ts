@@ -2,7 +2,7 @@
 // "other site" picker of step 4 of the journey. Missing country or location
 // form their own group, listed last.
 
-import { localized } from "../i18n";
+import { names } from "../ui/format";
 import type { Site } from "../types";
 
 export interface LocationGroup {
@@ -17,12 +17,10 @@ export interface CountryGroup {
   locations: LocationGroup[];
 }
 
-const collator = localized((l) => new Intl.Collator(l, { sensitivity: "base", numeric: true }));
-
 function byName(a: string | null, b: string | null): number {
   if (a === null) return b === null ? 0 : 1;
   if (b === null) return -1;
-  return collator.compare(a, b);
+  return names.compare(a, b);
 }
 
 export function siteTree(sites: Site[]): CountryGroup[] {

@@ -1,7 +1,7 @@
 // Dive list filters and sorting (pure functions, no UI).
 
-import { fold } from "../ui/format";
-import type { Dive, Sort } from "../types";
+import { fold, names } from "../ui/format";
+import type { Dive } from "../types";
 
 export interface Filters {
   query: string;
@@ -33,8 +33,6 @@ export const NO_FILTERS: Filters = {
   withGps: false,
   withNotes: false,
 };
-
-export type { Sort } from "../types";
 
 export function hasFilters(f: Filters): boolean {
   return (
@@ -93,13 +91,62 @@ export function applyFilters(dives: Dive[], f: Filters, index: Map<string, strin
   });
 }
 
-export function sortDives(dives: Dive[], sort: Sort): Dive[] {
-  const out = [...dives];
-  const byDate = (a: Dive, b: Dive) => a.start.localeCompare(b.start) || (a.number ?? 0) - (b.number ?? 0);
-  if (sort === "oldest") out.sort(byDate);
-  else if (sort === "recent") out.sort((a, b) => byDate(b, a));
-  else out.sort((a, b) => (b.maxDepthM ?? -1) - (a.maxDepthM ?? -1) || byDate(b, a));
-  return out;
+export type Column = "number" | "date" | "site" | "country" | "duration" | "depth" | "temp" | "rating" | "photos";
+
+export interface Sort {
+  column: Column;
+  descending: boolean;
+}
+
+export const NEWEST_FIRST: Sort = { column: "date", descending: true };
+export const OLDEST_FIRST: Sort = { column: "date", descending: false };
+
+/** The order after a click on a column's title: reversed when it is the sorted one; else texts from A to Z, the rest from the largest. */
+export function nextSort(sort: Sort, column: Column): Sort {
+  if (sort.column === column) return { column, descending: !sort.descending };
+  return { column, descending: column !== "site" && column !== "country" };
+}
+
+type Value = string | number | null;
+
+/** A missing value counts as the smallest. */
+function compare(a: Value, b: Value): number {
+  if (a === null || b === null) return Number(a !== null) - Number(b !== null);
+  return typeof a === "number" && typeof b === "number" ? a - b : names.compare(String(a), String(b));
+}
+
+/** `rows` sorted by a column; equal ones keep the order given, in both directions. */
+export function sortBy<T>(rows: T[], { column, descending }: Sort, value: (row: T, column: Column) => Value): T[] {
+  return [...rows].sort((a, b) => (descending ? -1 : 1) * compare(value(a, column), value(b, column)));
+}
+
+/** What a dive is sorted on, as its row shows it. */
+export function diveValue(d: Dive, column: Column): Value {
+  switch (column) {
+    case "number":
+      return d.number;
+    case "date":
+      return d.start;
+    case "site":
+      return d.site.name;
+    case "country":
+      return d.site.country;
+    case "duration":
+      return d.durationS;
+    case "depth":
+      return d.maxDepthM;
+    case "temp":
+      return d.tempLowC ?? d.tempHighC;
+    case "rating":
+      return d.rating || null;
+    case "photos":
+      return null;
+  }
+}
+
+/** The dive list's default order; dives starting together go by number. */
+export function newestFirst(dives: Dive[]): Dive[] {
+  return sortBy(sortBy(dives, { column: "number", descending: true }, diveValue), NEWEST_FIRST, diveValue);
 }
 
 /** Countries with their dive count, most frequent first ("" = no country). */

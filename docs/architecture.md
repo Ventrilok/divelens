@@ -71,7 +71,7 @@ Existing catalogs and settings depend on these. Never rename them.
 - The field schema version goes up with each field change, without migration: adding fields keeps existing values (Lightroom SDK).
 - Standard fields: country ← site's country, city ← site's location, location ← site name, GPS ← site's coordinates.
 - Collections: the set "Dive Lens" (default place; the diver can choose another in Settings) and one collection per dive, "<dive number> - <site>". A dive without a site is "<number> - <Unknown site>" in Dive Lens's language at Apply; without a number, the dive's date and time replace it. Photos never get the "Unknown site" text. No collection is ever renamed or deleted: a name that changed gives a new collection beside the old one.
-- Settings of the 0.x plug-in (MacDive database place, dive order) are read once, because Lightroom keeps them under the plug-in id. Not after a settings import.
+- Settings of the 0.x plug-in (MacDive database place, dive order) are read once, because Lightroom keeps them under the plug-in id. Not after a settings import. The dive order stays in the settings file for older versions only: no list uses it, each step opens in its default order.
 
 ## The journey: what Apply writes
 
