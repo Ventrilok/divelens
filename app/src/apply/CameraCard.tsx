@@ -3,13 +3,24 @@
 // "Suggest", and a gauge of its photos in the dives. Ignoring the camera is
 // offered only where the path allows it.
 
-import { useEffect, useState } from "react";
-import { clampOffset, offsetField, parseOffset, SLIDER_RANGE_MIN, SLIDER_STEP_MIN } from "./cameras";
+import { useLayoutEffect, useRef, useState } from "react";
+import {
+  clampOffset,
+  entryOffset,
+  entryText,
+  eraseOffset,
+  offsetField,
+  SLIDER_RANGE_MIN,
+  SLIDER_STEP_MIN,
+  startEntry,
+  typeOffset,
+  type OffsetEntry,
+} from "./cameras";
 import { t, tn } from "../i18n";
 import type { Camera } from "../types";
 import { Icon } from "../ui/Icon";
 
-/** Offset typed to the minute; arrows add or remove a minute. */
+/** Offset typed to the minute, always as ±HH:MM; arrows add or remove a minute. */
 function OffsetField({
   offset,
   label,
@@ -21,42 +32,79 @@ function OffsetField({
   onOffset: (min: number) => void;
   disabled: boolean;
 }) {
-  const [text, setText] = useState(offsetField(offset));
-  const [editing, setEditing] = useState(false);
-  useEffect(() => {
-    if (!editing) setText(offsetField(offset));
-  }, [offset, editing]);
-  const commit = () => {
-    const value = parseOffset(text);
-    if (value !== null) onOffset(value);
-    else setText(offsetField(offset));
-    setEditing(false);
+  const input = useRef<HTMLInputElement>(null);
+  // Set while Escape leaves the field: blur then drops what was typed.
+  const dropped = useRef(false);
+  // null: not editing.
+  const [entry, setEntry] = useState<OffsetEntry | null>(null);
+  const shown = entry ?? startEntry(offset);
+  // The caret stands where the next digit goes: before the ":" until the hours are done.
+  useLayoutEffect(() => {
+    if (!entry || entry.fresh) return;
+    const at = entry.onMinutes ? entryText(entry).length : 1 + entry.hours.length;
+    input.current?.setSelectionRange(at, at);
+  }, [entry]);
+  // Everything selected: the next digit replaces it all.
+  const current = () => {
+    const el = input.current;
+    const all = el !== null && el.selectionStart === 0 && el.selectionEnd === el.value.length;
+    return all ? { ...shown, fresh: true } : shown;
   };
-  const bad = editing && parseOffset(text) === null;
+  const type = (text: string) => setEntry([...text].reduce(typeOffset, current()));
   return (
-    <input
-      className="inp off-field"
-      aria-label={label}
-      aria-invalid={bad}
-      disabled={disabled}
-      value={text}
-      onFocus={() => setEditing(true)}
-      onChange={(e) => setText(e.target.value)}
-      onBlur={commit}
-      onKeyDown={(e) => {
-        if (e.key === "Enter") e.currentTarget.blur();
-        else if (e.key === "Escape") {
-          setText(offsetField(offset));
-          setEditing(false);
-          e.currentTarget.blur();
-        } else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+    <span className="off">
+      <input
+        ref={input}
+        className="inp off-field"
+        aria-label={label}
+        disabled={disabled}
+        value={entryText(shown)}
+        onFocus={() => setEntry(startEntry(offset))}
+        // Characters go through onBeforeInput; anything else (cut, drop) is undone.
+        onChange={() => {}}
+        onBeforeInput={(e) => {
           e.preventDefault();
-          const next = offset + (e.key === "ArrowUp" ? 1 : -1);
-          onOffset(next);
-          setText(offsetField(clampOffset(next)));
-        }
-      }}
-    />
+          type(e.data);
+        }}
+        onPaste={(e) => {
+          e.preventDefault();
+          type(e.clipboardData.getData("text"));
+        }}
+        onBlur={() => {
+          if (!dropped.current) onOffset(entryOffset(shown));
+          dropped.current = false;
+          setEntry(null);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") e.currentTarget.blur();
+          else if (e.key === "Escape") {
+            dropped.current = true;
+            e.currentTarget.blur();
+          } else if (e.key === "Backspace" || e.key === "Delete") {
+            e.preventDefault();
+            setEntry(eraseOffset(current()));
+          } else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+            e.preventDefault();
+            const next = clampOffset(entryOffset(shown) + (e.key === "ArrowUp" ? 1 : -1));
+            onOffset(next);
+            setEntry(startEntry(next));
+          }
+        }}
+      />
+      {/* For the mouse only: with the keyboard, + and - are typed in the field. */}
+      <button
+        type="button"
+        className="off-sign"
+        tabIndex={-1}
+        aria-hidden="true"
+        disabled={disabled}
+        onMouseDown={(e) => e.preventDefault()}
+        onClick={() => {
+          if (entry) setEntry({ ...entry, negative: !entry.negative });
+          else onOffset(0 - offset);
+        }}
+      />
+    </span>
   );
 }
 

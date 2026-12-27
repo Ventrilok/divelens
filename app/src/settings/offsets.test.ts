@@ -19,17 +19,17 @@ describe("remembered clock offsets in Settings", () => {
 
   it("names each camera as the Clocks step does, with its offset as the Clocks step writes it", () => {
     expect(offsetLines([remembered("TG-7", "A1", 241), remembered("Nikon Z6", null, -30), remembered("GoPro", null, 0)])).toEqual([
-      { key: "GoPro|", name: "GoPro", serial: null, offset: "0:00" },
-      { key: "Nikon Z6|", name: "Nikon Z6", serial: null, offset: "−0:30" },
-      { key: "TG-7|A1", name: "TG-7", serial: "no. A1", offset: "+4:01" },
+      { key: "GoPro|", name: "GoPro", serial: null, offset: "+00:00" },
+      { key: "Nikon Z6|", name: "Nikon Z6", serial: null, offset: "−00:30" },
+      { key: "TG-7|A1", name: "TG-7", serial: "no. A1", offset: "+04:01" },
     ]);
   });
 
   it("tells two bodies of one model apart by their serial number, in its order", () => {
     const lines = offsetLines([remembered("TG-7", "B2", 60), remembered("TG-7", "A1", 240)]);
     expect(lines.map((l) => [l.name, l.serial, l.offset])).toEqual([
-      ["TG-7", "no. A1", "+4:00"],
-      ["TG-7", "no. B2", "+1:00"],
+      ["TG-7", "no. A1", "+04:00"],
+      ["TG-7", "no. B2", "+01:00"],
     ]);
   });
 
@@ -39,11 +39,11 @@ describe("remembered clock offsets in Settings", () => {
   });
 
   it("names a camera without a model as the Clocks step does", () => {
-    expect(offsetLines([remembered(null, "A1", 15)])).toEqual([{ key: "|A1", name: "Unknown camera", serial: "no. A1", offset: "+0:15" }]);
+    expect(offsetLines([remembered(null, "A1", 15)])).toEqual([{ key: "|A1", name: "Unknown camera", serial: "no. A1", offset: "+00:15" }]);
   });
 
   it("speaks French too", () => {
     setLanguage("fr");
-    expect(offsetLines([remembered(null, "A1", -75)])).toEqual([{ key: "|A1", name: "Appareil inconnu", serial: "n° A1", offset: "−1:15" }]);
+    expect(offsetLines([remembered(null, "A1", -75)])).toEqual([{ key: "|A1", name: "Appareil inconnu", serial: "n° A1", offset: "−01:15" }]);
   });
 });
