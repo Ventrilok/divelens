@@ -22,7 +22,7 @@ Play them before a release that touches the plug-in or the catalog writes, and a
   - [Selection path](#selection-path): SEL-01 to SEL-10
   - [Camera clock offset](#camera-clock-offset): CLK-01 and CLK-02
   - [Units and altitude](#units-and-altitude): UNIT-01 to UNIT-04
-  - [Settings](#settings): SET-01 to SET-08
+  - [Settings](#settings): SET-01 to SET-09
   - [Undo](#undo): UNDO-01 to UNDO-03
 - [After the tests](#after-the-tests)
 - [Results sheet](#results-sheet)
@@ -64,7 +64,7 @@ If the reference shows on Windows that one Undo does not take back both writes, 
 | Display › Temperature | °C |
 | Collections › Place in | Catalog root |
 | Collections › Group in the set | Dive Lens |
-| Clocks step › clock offset of Test Camera A and Test Camera B | 0:00 |
+| Clocks step › clock offset of Test Camera A and Test Camera B | +00:00 |
 
 The language, the log level and the automatic update check have no effect on the tests, except where a test changes the language itself.
 
@@ -72,7 +72,7 @@ Copying the depth to the GPS altitude is no longer a setting: it is the option *
 
 Every test uses the base settings. A test that needs another setting changes it in its steps and sets it back in its last step.
 
-Dive Lens remembers each camera's last clock offset outside the catalog, so a new catalog does not reset it. If a camera card at **Clocks** shows another offset than 0:00 (left by an earlier run), set it to 0:00 before **Apply**, or forget it beforehand in **Settings › Remembered clock offsets** (**Forget**).
+Dive Lens remembers each camera's last clock offset outside the catalog, so a new catalog does not reset it. If a camera card at **Clocks** shows another offset than +00:00 (left by an earlier run), set it to +00:00 before **Apply**, or forget it beforehand in **Settings › Remembered clock offsets** (**Forget**).
 
 ### Clean photos
 
@@ -149,6 +149,7 @@ Nobody has looked at the real window of the journey yet: JRN-01 and JRN-02 come 
 - At Dives: the line "Photos: entire catalog · tick the dives, Dive Lens finds the photos taken during each one" / « Photos : tout le catalogue · cochez les plongées, Dive Lens retrouve les photos prises pendant chacune », with no "Change" / « Modifier » link after it; the dive list newest first and grouped by month, with ▼ next to "Date" / « Date », its search, filters and detail card, and no "Sort" / « Trier » menu. A click on "Max depth" / « Prof. max » lists the deepest dives first without months, a second click reverses the order; "Profile", "GPS" and "Notes" / « Courbe », « GPS » et « Notes » cannot be clicked. Click "Date" / « Date » to come back to the newest first. Before any tick, "Next" is greyed with "Check one or more dives" / « Cochez une ou plusieurs plongées ». With 101 and 102 ticked: "2 dives selected" and "From 14 Jun 2025 to 14 Jun 2025 · photos looked for in the entire catalog" / « 2 plongées sélectionnées », « Du 14 juin 2025 au 14 juin 2025 · photos cherchées dans tout le catalogue », then "Deselect all", "Back", "Next" / « Tout désélectionner », « Précédent », « Suivant ».
 - At Clocks: the line "Photos: entire catalog, from 14 Jun 2025 to 14 Jun 2025 · 6 photos from 2 cameras · 2 dives ticked" / « Photos : tout le catalogue, du 14 juin 2025 au 14 juin 2025 · 6 photos de 2 appareils · 2 plongées cochées ».
   - "Camera clocks" / « Horloge des appareils », with "Suggest for all" / « Suggérer pour tous ».
+  - Its text says "+ if the camera is behind, − if it is ahead." / « + si l'appareil retarde, − s'il avance. ».
   - Two cards: Test Camera A ("3 in the dives · 1 outside" / « 3 dans les plongées · 1 hors ») and Test Camera B ("2 in the dives · 0 outside"), each with "Suggest" / « Suggérer » and "Ignore" / « Ignorer ».
   - "Include photos taken at the surface" / « Inclure les photos prises en surface », at 0 min.
   - "Preview by dive" / « Aperçu par plongée »: 101 with 3 photos and 102 with 2, both "Depth · temp. · time" / « Profondeur · temp. · temps ».
@@ -304,17 +305,17 @@ This test writes nothing.
 
 **Steps**
 
-1. [Catalog path to Clocks](#shortcuts-used-in-the-steps). On the Test Camera A card, type 0:05 in the offset field.
+1. [Catalog path to Clocks](#shortcuts-used-in-the-steps). On the Test Camera A card, type +00:05 in the offset field.
 2. Click the gear.
 3. Click **Back**.
 4. **Next**. At **Review & Apply**, untick **Site details**. Click the link **Place in Settings**, then **Back**.
 5. In Lightroom, **Help › Plug-in Extras › Dive Lens Settings…**. Set **Display › Depth** to Feet and **Language** to Français, then click **Retour**.
-6. Reset: click the gear, set **Depth** back to Metres and the language back to its base value, then **Back**. Go **Back** to **Clocks**, set Test Camera A to 0:00, and leave without applying.
+6. Reset: click the gear, set **Depth** back to Metres and the language back to its base value, then **Back**. Go **Back** to **Clocks**, set Test Camera A to +00:00, and leave without applying.
 
 **Expected**
 
 - After step 2: Settings fill the window, with a **Back** button; the status bar stays.
-- After step 3: Clocks, dives 101 and 102 ticked, Test Camera A at 0:05.
+- After step 3: Clocks, dives 101 and 102 ticked, Test Camera A at +00:05.
 - After step 4: Review & Apply again, **Site details** still unticked.
 - After step 5: « Vérifier et appliquer », in French, **Détails du site** still unticked, and « Unités : ft, °C ».
 
@@ -398,10 +399,10 @@ This test writes nothing.
 
 **Steps**
 
-1. [Catalog path to Clocks](#shortcuts-used-in-the-steps). On the Test Camera A card, type 0:05; under **Include photos taken at the surface**, click **+** twice (10 min).
+1. [Catalog path to Clocks](#shortcuts-used-in-the-steps). On the Test Camera A card, type +00:05; under **Include photos taken at the surface**, click **+** twice (10 min).
 2. Quit Lightroom. In the app, click **Next**.
 3. Click **Back**. Start Lightroom again, on the test catalog.
-4. Reset: set Test Camera A to 0:00, and leave without applying.
+4. Reset: set Test Camera A to +00:00, and leave without applying.
 
 **Expected**
 
@@ -411,7 +412,7 @@ This test writes nothing.
   - **Apply** is greyed.
 - After step 3:
   - the status bar reads "Lightroom connected", and the photos are looked for again;
-  - the Test Camera A card is still at 0:05, and the margin still at 10 min.
+  - the Test Camera A card is still at +00:05, and the margin still at 10 min.
 
 #### JRN-12 · The bottom bar stays in view at the smallest window size
 
@@ -832,7 +833,7 @@ This test writes nothing.
 
 - After step 1:
   - dive 101 marked "Covers the selection" and shown in the detail card;
-  - when Test Camera A has a remembered offset, under the row: "Covers the selection: 3 of the 3 photos fall in this dive, with the remembered offset of the Test Camera A (0:00).".
+  - when Test Camera A has a remembered offset, under the row: "Covers the selection: 3 of the 3 photos fall in this dive, with the remembered offset of the Test Camera A (+00:00).".
 - After step 2: no dive marked.
 - After step 3: no dive marked.
 
@@ -905,7 +906,7 @@ This test writes nothing.
 
 ### Camera clock offset
 
-Play these two tests one after the other: CLK-02 ends by setting Test Camera B back to 0:00, which the other tests need.
+Play these two tests one after the other: CLK-02 ends by setting Test Camera B back to +00:00, which the other tests need.
 
 #### CLK-01 · Suggest a clock offset
 
@@ -920,7 +921,7 @@ Play these two tests one after the other: CLK-02 ends by setting Test Camera B b
 
 **Expected**
 
-- Suggest gives −4:30.
+- Suggest gives −04:30.
 - B1 and B2: dive 101, Clock Offset -04:30.
 - Photo depth: B1 18.0 m, B2 15.0 m.
 
@@ -932,12 +933,12 @@ Play these two tests one after the other: CLK-02 ends by setting Test Camera B b
 
 1. **Library › Plug-in Extras › Open Dive Lens…**, choose the **Lightroom selection** card, **Next**: look at Dives. Click dive 101, **Next**: look at the Test Camera B card.
 2. **Library › Plug-in Extras › Open Dive Lens…**, choose **Entire catalog**, **Next**, tick dive 101, **Next**: look at the Test Camera B card. Leave without applying.
-3. Reset: [selection path](#shortcuts-used-in-the-steps) on B1, B2 with dive 102, but at **Clocks** set Test Camera B to 0:00 before **Next**; then **Apply to 2 photos**.
+3. Reset: [selection path](#shortcuts-used-in-the-steps) on B1, B2 with dive 102, but at **Clocks** set Test Camera B to +00:00 before **Next**; then **Apply to 2 photos**.
 
 **Expected**
 
-- After step 1: dive 101 marked "Covers the selection"; the Test Camera B card at −4:30 with "remembered offset".
-- After step 2: the Test Camera B card at −4:30 with "remembered offset".
+- After step 1: dive 101 marked "Covers the selection"; the Test Camera B card at −04:30 with "remembered offset".
+- After step 2: the Test Camera B card at −04:30 with "remembered offset".
 
 ### Units and altitude
 
@@ -1110,8 +1111,8 @@ This test writes nothing.
 
 **Steps**
 
-1. [Catalog path to Review & Apply](#shortcuts-used-in-the-steps) (at **Clocks**, set any card that is not at 0:00 to 0:00), then **Apply to 5 photos**. Test Camera A and Test Camera B are now remembered at 0:00.
-2. In Lightroom, select B1 and B2. **Library › Plug-in Extras › Open Dive Lens…**, choose the **Lightroom selection** card, **Next**; click dive **101**, **Next**; on the Test Camera B card, click **Suggest** (−4:30); **Next**, then **Apply to 2 photos**.
+1. [Catalog path to Review & Apply](#shortcuts-used-in-the-steps) (at **Clocks**, set any card that is not at +00:00 to +00:00), then **Apply to 5 photos**. Test Camera A and Test Camera B are now remembered at +00:00.
+2. In Lightroom, select B1 and B2. **Library › Plug-in Extras › Open Dive Lens…**, choose the **Lightroom selection** card, **Next**; click dive **101**, **Next**; on the Test Camera B card, click **Suggest** (−04:30); **Next**, then **Apply to 2 photos**.
 3. Click the gear and read the section **Remembered clock offsets**.
 4. On the Test Camera B line, click **Forget**.
 5. Click **Back**. **Library › Plug-in Extras › Open Dive Lens…**, choose **Entire catalog**, **Next**, tick dives 101 and 102, **Next**: look at the two camera cards. Leave without applying.
@@ -1123,9 +1124,9 @@ This test writes nothing.
 
 - After step 3:
   - the section sits between **Collections** and **Settings backup**, with "Kept for each camera after Apply and offered again at the Clocks step, for Subsurface.";
-  - one line per camera, by name: "Test Camera A" with "0:00", and "Test Camera B" with "−4:30", each with a **Forget** button. No "no. …" under the names: the test photos carry no serial number. Cameras of your own remembered for Subsurface may be listed too: leave them.
-- After step 4: the Test Camera B line goes at once, with no confirmation; the Test Camera A line stays, at 0:00.
-- After step 5: the Test Camera A card at 0:00 with "remembered offset"; the Test Camera B card at 0:00 without "remembered offset".
+  - one line per camera, by name: "Test Camera A" with "+00:00", and "Test Camera B" with "−04:30", each with a **Forget** button. No "no. …" under the names: the test photos carry no serial number. Cameras of your own remembered for Subsurface may be listed too: leave them.
+- After step 4: the Test Camera B line goes at once, with no confirmation; the Test Camera A line stays, at +00:00.
+- After step 5: the Test Camera A card at +00:00 with "remembered offset"; the Test Camera B card at +00:00 without "remembered offset".
 - After step 6: B1 and B2 still carry dive 101 and Clock Offset -04:30: forgetting changes nothing on photos already written.
 - After step 7: no Test Camera line left. Without cameras of your own, the section reads "No clock offset remembered.".
 - In French (optional): « Décalages d'horloge mémorisés », « Gardés pour chaque appareil après « Appliquer » et proposés à nouveau à l'étape Horloges, pour Subsurface. », « Oublier », « Aucun décalage d'horloge mémorisé. ».
@@ -1136,8 +1137,8 @@ This test writes nothing.
 
 **Steps**
 
-1. [Catalog path to Review & Apply](#shortcuts-used-in-the-steps) (at **Clocks**, set any card that is not at 0:00 to 0:00), then **Apply to 5 photos**. Then, in Lightroom, select B1 and B2; **Library › Plug-in Extras › Open Dive Lens…**, choose the **Lightroom selection** card, **Next**; click dive **101**, **Next**; on the Test Camera B card, click **Suggest** (−4:30); **Next**, then **Apply to 2 photos**. Test Camera A is now remembered at 0:00, Test Camera B at −4:30.
-2. **Library › Plug-in Extras › Open Dive Lens…**, choose **Entire catalog**, **Next**, tick dives 101 and 102, **Next**. Look at the cards and the preview. Then, on the Test Camera A card, type 0:05.
+1. [Catalog path to Review & Apply](#shortcuts-used-in-the-steps) (at **Clocks**, set any card that is not at +00:00 to +00:00), then **Apply to 5 photos**. Then, in Lightroom, select B1 and B2; **Library › Plug-in Extras › Open Dive Lens…**, choose the **Lightroom selection** card, **Next**; click dive **101**, **Next**; on the Test Camera B card, click **Suggest** (−04:30); **Next**, then **Apply to 2 photos**. Test Camera A is now remembered at +00:00, Test Camera B at −04:30.
+2. **Library › Plug-in Extras › Open Dive Lens…**, choose **Entire catalog**, **Next**, tick dives 101 and 102, **Next**. Look at the cards and the preview. Then, on the Test Camera A card, type +00:05.
 3. Click the gear. Under **Remembered clock offsets**, click **Forget** on the Test Camera A line and on the Test Camera B line, then **Back**.
 4. **Next**, then **Apply to 5 photos**. Click the gear and look at **Remembered clock offsets**, then **Back**.
 5. Reset: in Settings, **Forget** Test Camera A and Test Camera B; then a [clean start](#clean-start).
@@ -1145,17 +1146,17 @@ This test writes nothing.
 **Expected**
 
 - After step 2:
-  - before typing: the Test Camera A card at 0:00 and the Test Camera B card at −4:30, both with "remembered offset"; Test Camera B reads "2 in the dives · 0 outside";
+  - before typing: the Test Camera A card at +00:00 and the Test Camera B card at −04:30, both with "remembered offset"; Test Camera B reads "2 in the dives · 0 outside";
   - the preview: 5 photos for dive 101; 0 for dive 102, its count and "No photo — clock changed?" in orange;
-  - once 0:05 is typed, the Test Camera A card no longer shows "remembered offset".
+  - once +00:05 is typed, the Test Camera A card no longer shows "remembered offset".
 - After step 3, back at Clocks:
-  - the Test Camera A card still at 0:05: an offset set by hand stays;
-  - the Test Camera B card back to 0:00: it still carried "remembered offset";
+  - the Test Camera A card still at +00:05: an offset set by hand stays;
+  - the Test Camera B card back to +00:00: it still carried "remembered offset";
   - neither card shows "remembered offset";
   - the counts follow: 3 photos for dive 101, 2 for dive 102; the bar reads "5 photos in 2 dives · 1 outside the dives".
 - After step 4:
   - A1, A2, A3: dive 101, Clock Offset +00:05; B1, B2: dive 102, Clock Offset +00:00;
-  - Settings list "Test Camera A" with "+0:05" and "Test Camera B" with "0:00": **Apply** remembered what the cards showed.
+  - Settings list "Test Camera A" with "+00:05" and "Test Camera B" with "+00:00": **Apply** remembered what the cards showed.
 
 #### SET-07 · Forgetting an offset during a journey, selection path
 
@@ -1163,7 +1164,7 @@ This test writes nothing.
 
 **Steps**
 
-1. **Library › Plug-in Extras › Open Dive Lens…**, choose the **Lightroom selection** card, **Next**; click dive **101**, **Next**; on the Test Camera B card, click **Suggest** (−4:30); **Next**, then **Apply to 2 photos**. On the summary, **Done**.
+1. **Library › Plug-in Extras › Open Dive Lens…**, choose the **Lightroom selection** card, **Next**; click dive **101**, **Next**; on the Test Camera B card, click **Suggest** (−04:30); **Next**, then **Apply to 2 photos**. On the summary, **Done**.
 2. **Next**: look at Dives. Click dive 101, **Next**: look at the Test Camera B card.
 3. Click the gear. Under **Remembered clock offsets**, click **Forget** on the Test Camera B line, then **Back**.
 4. Click **Back**, to Dives.
@@ -1173,14 +1174,14 @@ This test writes nothing.
 **Expected**
 
 - After step 2:
-  - dive 101 marked "Covers the selection", with under its row "Covers the selection: 2 of the 2 photos fall in this dive, with the remembered offset of the Test Camera B (−4:30).";
-  - the Test Camera B card at −4:30 with "remembered offset".
-- After step 3, back at Clocks: the Test Camera B card back to 0:00, without "remembered offset", in orange, "0 in the dive · 2 outside"; the total reads "2 photos attached to 101 Coral Garden · 0 with depth".
+  - dive 101 marked "Covers the selection", with under its row "Covers the selection: 2 of the 2 photos fall in this dive, with the remembered offset of the Test Camera B (−04:30).";
+  - the Test Camera B card at −04:30 with "remembered offset".
+- After step 3, back at Clocks: the Test Camera B card back to +00:00, without "remembered offset", in orange, "0 in the dive · 2 outside"; the total reads "2 photos attached to 101 Coral Garden · 0 with depth".
 - After step 4: dive 102 marked "Covers the selection", no longer 101, and no sentence under the row; dive 101 is still the one chosen.
 - After step 5:
-  - **Suggest** gives −4:30 again, without "remembered offset";
+  - **Suggest** gives −04:30 again, without "remembered offset";
   - B1 and B2: dive 101, Clock Offset -04:30;
-  - Settings list "Test Camera B" with "−4:30": **Apply** remembered the offset the card showed.
+  - Settings list "Test Camera B" with "−04:30": **Apply** remembered the offset the card showed.
 
 #### SET-08 · A beta, then back to stable
 
@@ -1205,6 +1206,23 @@ This test writes nothing to the catalog. Needs a stable copy installed and a pub
 - After step 5: Dive Lens restarts on Settings, then Lightroom has to be restarted.
 - After step 6: the stable version is running, **Get beta versions** is unticked, the setting changed in step 4 is kept, and the remembered clock offsets are intact.
 - After step 7: the installer accepts it, with no error, and the stable version runs (spec F13, section 9).
+
+#### SET-09 · Credits, and libdivecomputer's licence
+
+This test writes nothing. Step 3 needs an installed copy.
+
+**Steps**
+
+1. In Dive Lens settings, look at **About**.
+2. Click **libdivecomputer**.
+3. Open the installed `DiveLens.lrplugin` folder (on a Mac: right-click, **Show Package Contents**).
+
+**Expected**
+
+- After step 1: under "Dive Lens is free and open source", **Credits** with three lines: "libdivecomputer, by Jef Driesen: reads dive-computer data (LGPL 2.1 licence)", "BlueDive: Steve and Espen M., for their help", "German proofreading: Jochen R."
+- After step 2: https://www.libdivecomputer.org opens in the browser.
+- After step 3: `LICENSE-libdivecomputer.txt`, the text of the LGPL 2.1, is next to `LICENSE`.
+- In French (optional): « Crédits », « libdivecomputer, de Jef Driesen : lecture des données des ordinateurs de plongée (licence LGPL 2.1) », « BlueDive : Steve et Espen M., pour leur aide », « Relecture de l'allemand : Jochen R. ».
 
 ### Undo
 
@@ -1344,6 +1362,7 @@ Windows <version>, Lightroom Classic <version>
 | SET-06 Forgetting offsets during a journey, catalog path | | |
 | SET-07 Forgetting an offset during a journey, selection path | | |
 | SET-08 A beta, then back to stable | | |
+| SET-09 Credits, and libdivecomputer's licence | | |
 | UNDO-01 Catalog path: one Undo takes everything back, GPS and altitude included | | |
 | UNDO-02 Selection path: one Undo takes everything back, GPS and altitude included | | |
 | UNDO-03 Undo when Apply creates the "Dive Lens" set | | |

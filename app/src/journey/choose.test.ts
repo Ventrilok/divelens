@@ -226,10 +226,10 @@ describe("coversNote", () => {
 
   it("explains the mark with the remembered offset of the one camera, in both languages", () => {
     const why = coversNote(d1, described([tg6]), { a: 240 }, new Set());
-    expect(why).toBe("Covers the selection: 4 of the 5 photos fall in this dive, with the remembered offset of the Olympus TG-6 (+4:00).");
+    expect(why).toBe("Covers the selection: 4 of the 5 photos fall in this dive, with the remembered offset of the Olympus TG-6 (+04:00).");
     setLanguage("fr");
     expect(coversNote(d1, described([tg6]), { a: 240 }, new Set())).toBe(
-      "Couvre la sélection : 4 des 5 photos tombent dans cette plongée, avec le décalage mémorisé de l'Olympus TG-6 (+4:00).",
+      "Couvre la sélection : 4 des 5 photos tombent dans cette plongée, avec le décalage mémorisé de l'Olympus TG-6 (+04:00).",
     );
   });
 
@@ -249,7 +249,7 @@ describe("coversNote", () => {
   it("names a camera without a model as unknown, and a negative offset with its sign", () => {
     const unknown: Camera = { key: "c", model: null, serial: null, photos: 5, remembered: -90 };
     expect(coversNote(d1, described([unknown], 5, 0), { c: -90 }, new Set())).toBe(
-      "Covers the selection: 5 of the 5 photos fall in this dive, with the remembered offset of the Unknown camera (−1:30).",
+      "Covers the selection: 5 of the 5 photos fall in this dive, with the remembered offset of the Unknown camera (−01:30).",
     );
   });
 });

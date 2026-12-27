@@ -128,7 +128,7 @@ describe("an offset forgotten in Settings", () => {
     expect(searchForgetting(same, ["Nikon"])).toBe(same);
   });
 
-  it("sends a card still showing it back to 0:00, as a new search would show it", () => {
+  it("sends a card still showing it back to +00:00, as a new search would show it", () => {
     const offsets = { "TG-6": 240, Z9: 60, GoPro: 0 };
     const after = afterForget(cameras, offsets, new Set(), ["TG-6"]);
     expect(after.offsets).toEqual({ "TG-6": 0, Z9: 60, GoPro: 0 });
