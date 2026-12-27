@@ -363,6 +363,7 @@ export const en = {
   "tour.rank": "{n} of {total}",
   "tour.skip": "Skip",
   "tour.done": "Done",
+  "tour.guide": "The whole guide on GitHub",
   "tour.steps.title": "Five steps, no risk",
   "tour.steps.text": "Dive Lens writes nothing in Lightroom before step 4, when you click \"Apply\".",
   "tour.catalog.title": "For a trip",
@@ -409,6 +410,15 @@ export const en = {
   "tour.place.text": "Dive Lens keeps them in a set of their own, apart from yours.",
   "tour.offsets.title": "Cameras already set",
   "tour.offsets.text": "Did you set a camera's clock right? Forget its offset, it will start from zero.",
+  // The sections of the user guide (docs/user), as GitHub names them in their address.
+  "guide.anchor.scope": "step-1--scope",
+  "guide.anchor.dives": "step-2--dives",
+  "guide.anchor.clocks": "step-3--clocks",
+  "guide.anchor.review": "step-4--review--apply",
+  "guide.anchor.summary": "step-5--summary",
+  "guide.anchor.settings": "9-settings",
+  "guide.anchor.troubleshooting": "11-troubleshooting",
+  "guide.anchor.whichDiver": "which-diver",
 
   "settings.title": "Settings",
   "settings.saveError": "Setting not saved: {detail}",

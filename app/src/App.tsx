@@ -31,6 +31,7 @@ import type { TourPlace } from "./journey/shell";
 import { SettingsScreen, type LogState } from "./settings/SettingsScreen";
 import { SourceError } from "./settings/SourceError";
 import { WhichDiver } from "./settings/WhichDiver";
+import { guideInsteadOfTour, openGuide } from "./tour/guide";
 import { onScreen, Tour, toursWork } from "./tour/Tour";
 import { bubblesOf, JOURNEY_TOURS, startsAlone, type Bubble, type TourScreen } from "./tour/tours";
 import { UpdateBanner } from "./updates/UpdateBanner";
@@ -247,11 +248,18 @@ function App({ initialSettings, initialToursSeen }: { initialSettings: Settings;
   const log = state.status === "ok" ? journeyLog : null;
 
   // The guided tours. The screen shown: Settings, or the journey's step while
-  // the journey is not hidden; null for the others, which have no tour.
+  // the journey is not hidden; null for the others, which have no tour:
+  // there, the "?" opens the user guide.
   const journeyShows = screen === "journey" && state.status === "ok" && !state.log.chooseDiver;
   const [place, setPlace] = useState<TourPlace | null>(null);
   const here: TourScreen | null = screen === "settings" ? "settings" : journeyShows && place ? place.screen : null;
   const ready = place?.ready ?? false;
+  const guide = guideInsteadOfTour({
+    here,
+    logFailed: state.status === "error",
+    chooseDiver: state.status === "ok" && state.log.chooseDiver,
+    toursWork,
+  });
   const [toursSeen, setToursSeen] = useState(initialToursSeen);
   const [tour, setTour] = useState<{ screen: TourScreen; bubbles: Bubble[] } | null>(null);
   const helpButton = useRef<HTMLButtonElement>(null);
@@ -295,8 +303,8 @@ function App({ initialSettings, initialToursSeen }: { initialSettings: Settings;
     <div className="app">
       <Header
         key={`header-${lang}`}
-        onHelp={playTour}
-        helpDisabled={!toursWork || writing || journeyWriting || !here || (here !== "settings" && place!.empty)}
+        onHelp={guide ? () => openGuide(guide) : playTour}
+        helpDisabled={writing || journeyWriting || (here ? here !== "settings" && place!.empty : !guide)}
         helpRef={helpButton}
         onSettings={() => (screen === "settings" ? closeSettings() : openSettings())}
         settingsDisabled={writing || journeyWriting}
@@ -365,6 +373,7 @@ function App({ initialSettings, initialToursSeen }: { initialSettings: Settings;
           returnFocus={helpButton}
           onSkip={() => closeTour(JOURNEY_TOURS)}
           onDone={() => closeTour(here === "settings" ? [] : [here])}
+          onGuide={() => openGuide(here)}
           onClosed={() => setTour(null)}
         />
       )}

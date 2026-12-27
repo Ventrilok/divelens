@@ -12,9 +12,9 @@ export function Header({
   settingsDisabled,
   inSettings,
 }: {
-  /** Plays the guided tour of the screen. */
+  /** Plays the guided tour of the screen, or opens the user guide where there is none. */
   onHelp: () => void;
-  /** Lightroom is being written to, or the screen has no tour to play. */
+  /** Lightroom is being written to, or the screen has nothing to show yet. */
   helpDisabled: boolean;
   helpRef: RefObject<HTMLButtonElement | null>;
   onSettings: () => void;

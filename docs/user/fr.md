@@ -4,7 +4,7 @@ Dive Lens relie vos photos sous-marines dans Adobe Lightroom Classic à votre ca
 
 Dive Lens est gratuit et open source (GPL v3).
 
-> Brouillon à relire. Les exemples (plongées, sites, appareils) sont fictifs.
+> Les exemples (plongées, sites, appareils) sont fictifs.
 
 ---
 
@@ -83,9 +83,9 @@ Si la barre d'état affiche **Lightroom déconnecté**, rien ne peut être écri
 
 ### Les visites guidées
 
-La première fois que vous arrivez à chaque étape du parcours, une courte visite vous la présente : l'écran s'assombrit, une zone reste éclairée, et une bulle à côté dit quoi y faire. **Suivant** et **Précédent** passent d'une bulle à l'autre ; **Terminé**, sur la dernière, ferme la visite, et cette étape ne la montre plus d'elle-même. **Passer**, ou la touche **Échap**, arrête les visites automatiques de toutes les étapes.
+La première fois que vous arrivez à chaque étape du parcours, une courte visite vous la présente : l'écran s'assombrit, une zone reste éclairée, et une bulle à côté dit quoi y faire. **Suivant** et **Précédent** passent d'une bulle à l'autre ; **Terminé**, sur la dernière, ferme la visite, et cette étape ne la montre plus d'elle-même. La dernière bulle a aussi un lien, **Tout le guide sur GitHub** : il ouvre ce guide dans votre navigateur, à la section de l'écran, et la visite reste ouverte. **Passer**, ou la touche **Échap**, arrête les visites automatiques de toutes les étapes.
 
-Pour revoir une visite, cliquez sur le **?** en haut, à n'importe quelle étape ou dans les Réglages, où aucune visite ne démarre seule. Il fonctionne sans Internet. Vos choix ne changent pas pendant une visite. Le **?** est grisé quand il n'y a rien à montrer : pendant la lecture du carnet ou la recherche des photos, sur un écran d'erreur et sur « Quel plongeur ? ».
+Pour revoir une visite, cliquez sur le **?** en haut, à n'importe quelle étape ou dans les Réglages, où aucune visite ne démarre seule. Les visites fonctionnent sans Internet ; le guide en a besoin. Vos choix ne changent pas pendant une visite. Le **?** est grisé quand il n'y a rien à montrer (pendant la lecture du carnet ou la recherche des photos) et pendant que Dive Lens écrit dans Lightroom. Quand le carnet ne peut pas être lu et sur « Quel plongeur ? », il n'y a pas de visite : le **?** ouvre ce guide à la section utile.
 
 ### Quel plongeur ?
 

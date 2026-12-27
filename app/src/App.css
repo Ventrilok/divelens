@@ -562,5 +562,6 @@ button.flow-link:focus-visible { outline: 2px solid var(--accent-strong); outlin
 .tour-bubble { position: absolute; width: 340px; padding: 16px 18px 14px; border-radius: 12px; background: var(--raised); border: 1px solid var(--line-hover); box-shadow: var(--shadow); }
 .tour-bubble h3 { margin-bottom: 6px; font-size: 16px; font-weight: 700; }
 .tour-bubble p { font-size: 14px; line-height: 1.5; color: var(--text-2); }
+.tour-guide { display: block; margin-top: 10px; }
 .tour-foot { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
 .tour-foot .cnt { margin-right: auto; white-space: nowrap; }

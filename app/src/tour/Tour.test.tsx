@@ -10,7 +10,7 @@ beforeEach(() => setLanguage("en"));
 
 const card = (i: number, total = 4) =>
   renderToStaticMarkup(
-    <BubbleCard bubble={bubblesOf("scope", null)[i]} rank={i + 1} total={total} onSkip={() => {}} onBack={() => {}} onNext={() => {}} onDone={() => {}} />,
+    <BubbleCard bubble={bubblesOf("scope", null)[i]} rank={i + 1} total={total} onSkip={() => {}} onBack={() => {}} onNext={() => {}} onDone={() => {}} onGuide={() => {}} />,
   );
 const buttons = (html: string) => [...html.matchAll(/<button[^>]*>(.*?)<\/button>/g)].map((m) => m[1]);
 
@@ -21,11 +21,11 @@ describe("BubbleCard", () => {
   it("in the middle: Skip, Back and Next", () => {
     expect(buttons(card(1))).toEqual(["Skip", "Back", "Next"]);
   });
-  it("last: Back and Done", () => {
-    expect(buttons(card(3))).toEqual(["Back", "Done"]);
+  it("last: the guide, Back and Done", () => {
+    expect(buttons(card(3))).toEqual(["The whole guide on GitHub", "Back", "Done"]);
   });
-  it("alone: Done", () => {
-    expect(buttons(card(0, 1))).toEqual(["Done"]);
+  it("alone: the guide and Done", () => {
+    expect(buttons(card(0, 1))).toEqual(["The whole guide on GitHub", "Done"]);
   });
   it("says its title, its text and its rank, again on each bubble", () => {
     const html = card(1);
@@ -38,6 +38,6 @@ describe("BubbleCard", () => {
     setLanguage("fr");
     expect(buttons(card(1))).toEqual(["Passer", "Précédent", "Suivant"]);
     expect(card(3)).toContain("4 sur 4");
-    expect(buttons(card(3))).toEqual(["Précédent", "Terminé"]);
+    expect(buttons(card(3))).toEqual(["Tout le guide sur GitHub", "Précédent", "Terminé"]);
   });
 });

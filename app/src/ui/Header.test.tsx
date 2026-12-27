@@ -16,7 +16,7 @@ it("shows the \"?\" before the gear", () => {
   expect(buttons(false).map((b) => b.match(/aria-label="(.*?)"/)?.[1])).toEqual(["Help on this screen", "Settings"]);
 });
 
-it("greys the \"?\" alone when there is no tour to play", () => {
+it("greys the \"?\" alone when there is nothing to show", () => {
   expect(buttons(false).map((b) => b.includes("disabled"))).toEqual([false, false]);
   expect(buttons(true).map((b) => b.includes("disabled"))).toEqual([true, false]);
 });

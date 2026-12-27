@@ -4,7 +4,7 @@ Dive Lens links your underwater photos in Adobe Lightroom Classic with your dive
 
 Dive Lens is free and open source (GPL v3).
 
-> Draft for review. The examples (dives, sites, cameras) are fictional.
+> The examples (dives, sites, cameras) are fictional.
 
 ---
 
@@ -83,9 +83,9 @@ If the status bar says **Lightroom not connected**, nothing can be written: chec
 
 ### The guided tours
 
-The first time you reach each step of the journey, a short tour shows you around: the screen darkens, one part of it stays lit, and a bubble next to it says what to do there. **Next** and **Back** move between the bubbles; **Done**, on the last one, closes the tour, and that step does not show it again by itself. **Skip**, or the **Escape** key, stops the automatic tours of every step.
+The first time you reach each step of the journey, a short tour shows you around: the screen darkens, one part of it stays lit, and a bubble next to it says what to do there. **Next** and **Back** move between the bubbles; **Done**, on the last one, closes the tour, and that step does not show it again by itself. The last bubble also has a link, **The whole guide on GitHub**: it opens this guide in your browser, at the section about the screen, and the tour stays open. **Skip**, or the **Escape** key, stops the automatic tours of every step.
 
-To see a tour again, click the **?** at the top, on any step or in Settings, where no tour starts by itself. It works without Internet. Your choices do not change during a tour. The **?** is greyed when there is nothing to show: while the dive log is being read or the photos are being looked for, on an error screen and on "Which diver?".
+To see a tour again, click the **?** at the top, on any step or in Settings, where no tour starts by itself. The tours work without Internet; the guide needs it. Your choices do not change during a tour. The **?** is greyed when there is nothing to show (while the dive log is being read or the photos are being looked for) and while Dive Lens writes in Lightroom. When the dive log cannot be read and on "Which diver?", there is no tour: the **?** opens this guide at the section that helps.
 
 ### Which diver?
 

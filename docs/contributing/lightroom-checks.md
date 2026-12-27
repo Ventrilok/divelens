@@ -453,7 +453,7 @@ This test writes nothing.
 2. Choose **Entire catalog**, then **Next**. During the tour of Dives, in Lightroom, **Library › Plug-in Extras › Open Dive Lens…**.
 3. **Next**. Follow the tour of Dives to **Done**, tick dives 101 and 102, then **Next**. At Clocks, once the photos are found, press **Escape** in the first bubble.
 4. **Next**. At Review & Apply, click the **?** and follow the tour to **Done**. Then **Apply to 5 photos**.
-5. On the summary, click the **?** and follow the tour. Open Settings with the gear, and click the **?** there.
+5. On the summary, click the **?** and follow the tour. Open Settings with the gear, click the **?** there, go to the last bubble and click **The whole guide on GitHub**. Back in Dive Lens, **Done**.
 6. Drag the window to its smallest size. [Selection path with dive 101](#shortcuts-used-in-the-steps), clicking the **?** on each step, in the light then the dark appearance. During one tour, make the window larger.
 7. Quit Dive Lens and open it again.
 8. **Settings › Display › Guided tours**: click **Show them again**, then **Back**. Press **Escape**.
@@ -465,7 +465,7 @@ This test writes nothing.
 - After step 2: the tour of Dives closes and Scope shows, without a tour.
 - After step 3: the tour of Dives started again. At Clocks, the **?** is greyed while the photos are looked for, and the tour starts once the camera cards show. **Escape** closes it.
 - After step 4: no tour starts by itself at Review & Apply. The **?** and the gear are greyed during the write.
-- After step 5: no tour started by itself on the summary nor in Settings. In Settings, three bubbles: dive log, collections, remembered clock offsets.
+- After step 5: no tour started by itself on the summary nor in Settings. In Settings, three bubbles: dive log, collections, remembered clock offsets. The last bubble of each tour has the link **The whole guide on GitHub**; it opens the browser on the guide of the installed version, in the app's language, at "Settings", and the tour stays open. (A version not published yet has no guide on GitHub: check the address only.)
 - After step 6: on Dives and Clocks, the bubbles speak of one dive, not several. On every bubble, the lit zone is in view, the bubble is whole inside the window and does not hide what it explains; both follow when the window changes size.
 - After step 7: no tour starts by itself.
 - After step 8: the button is greyed once clicked; back at Scope, its tour starts by itself.
@@ -1061,12 +1061,12 @@ This test writes nothing.
 1. In Dive Lens settings, **Dive log**: **Choose a file…** and choose that copy.
 2. Quit Dive Lens.
 3. Rename the copy.
-4. **Library › Plug-in Extras › Open Dive Lens…**.
-5. On the screen shown, **Choose a file…** and choose `core/fixtures/subsurface/fictional.xml` of the repository.
+4. **Library › Plug-in Extras › Open Dive Lens…**. On the screen shown, click the **?**.
+5. Back in Dive Lens, **Choose a file…** and choose `core/fixtures/subsurface/fictional.xml` of the repository.
 
 **Expected**
 
-- After step 4: a screen "Subsurface dive log not found", with the copy's former path, the buttons **Choose a file…** and **Choose a folder…**, and no **Try again**.
+- After step 4: a screen "Subsurface dive log not found", with the copy's former path, the buttons **Choose a file…** and **Choose a folder…**, and no **Try again**. The **?** opens the browser on the user guide, at "Troubleshooting".
 - After step 5: step 1 of the journey.
 
 #### SET-02 · Check for updates
