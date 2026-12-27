@@ -50,12 +50,13 @@ import type {
 } from "../types";
 
 const SOURCE_CODE = "https://github.com/Ventrilok/divelens";
+const LIBDIVECOMPUTER = "https://www.libdivecomputer.org";
 
 export type LogState = { status: "loading" } | { status: "ok"; log: DiveLog } | { status: "error"; failure: LoadError };
 
 type Patch = Partial<Settings>;
 
-function Row({ title, hint, children, top }: { title: string; hint?: string; children: React.ReactNode; top?: boolean }) {
+function Row({ title, hint, children, top }: { title: string; hint?: React.ReactNode; children?: React.ReactNode; top?: boolean }) {
   return (
     <div className={`set ${top ? "set-top" : ""}`}>
       <div className="set-t">
@@ -800,6 +801,21 @@ export function SettingsScreen({
               {t("settings.code")}
             </button>
           </Row>
+          <Row
+            title={t("settings.credits")}
+            hint={
+              <>
+                <button type="button" className="link" onClick={() => openUrl(LIBDIVECOMPUTER)}>
+                  libdivecomputer
+                </button>
+                {t("settings.creditsLibrary")}
+                <br />
+                {t("settings.creditsBlueDive")}
+                <br />
+                {t("settings.creditsGerman")}
+              </>
+            }
+          />
         </section>
 
         {info && <p className="settings-foot">{t("settings.version", { version: info.version })}</p>}

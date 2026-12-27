@@ -441,6 +441,11 @@ export const en = {
   "settings.free": "Dive Lens is free and open source",
   "settings.freeHint": "Its code is public: anyone can read, check and improve it.",
   "settings.code": "Source code",
+  "settings.credits": "Credits",
+  // Follows the library's name, which is a link.
+  "settings.creditsLibrary": ", by Jef Driesen: reads dive-computer data (LGPL 2.1 licence)",
+  "settings.creditsBlueDive": "BlueDive: Steve and Espen M., for their help",
+  "settings.creditsGerman": "German proofreading: Jochen R.",
   "settings.version": "Dive Lens {version} · GPL v3",
   "settings.updates": "Updates",
   "settings.autoCheck": "Check automatically",
