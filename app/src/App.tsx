@@ -54,6 +54,9 @@ const offline: LightroomStatus = {
   restartLightroom: false,
 };
 
+/** Between a step showing its content for the first time and its tour. */
+const TOUR_DELAY_MS = 500;
+
 function App({ initialSettings, initialToursSeen }: { initialSettings: Settings; initialToursSeen: string[] }) {
   // The journey, or Settings in its place (the journey stays mounted, hidden).
   const [screen, setScreen] = useState<Screen>("journey");
@@ -269,7 +272,12 @@ function App({ initialSettings, initialToursSeen }: { initialSettings: Settings;
       visit.current = { screen: here, offered: false };
       setTour(null);
     }
-    if (toursWork && startsAlone({ screen: here, ready, seen: toursSeen, offered: visit.current.offered })) playTour();
+    if (!toursWork || !startsAlone({ screen: here, ready, seen: toursSeen, offered: visit.current.offered })) return;
+    // The diver sees the screen first. Meanwhile, the "?" may have played the tour, or Apply been clicked.
+    const wait = setTimeout(() => {
+      if (!visit.current.offered && !writingNow.current) playTour();
+    }, TOUR_DELAY_MS);
+    return () => clearTimeout(wait);
   }, [here, ready, toursSeen]);
   const closeTour = (seen: readonly TourScreen[]) => {
     setTour(null);
