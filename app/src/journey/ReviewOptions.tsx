@@ -45,7 +45,7 @@ function Row({
 }) {
   const id = useId();
   return (
-    <div className={`${sub ? "review-sub" : "review-opt"} ${box.enabled ? "" : "review-off"}`}>
+    <div className={`${sub ? "review-sub" : "review-opt"} ${box.enabled ? "" : "review-off"}`} data-tour="option">
       <div className="review-t">
         <input
           id={id}

@@ -91,7 +91,7 @@ export function PhotosStep({
         <p className="muted small">{t("journey.photos.hint")}</p>
       </div>
       <div className="choices" role="radiogroup" aria-label={t("journey.steps.scope")}>
-        <label className={`choice ${onCatalog ? "choice-on" : ""}`}>
+        <label className={`choice ${onCatalog ? "choice-on" : ""}`} data-tour="catalog">
           <input
             type="radio"
             name="journey-photos"
@@ -107,7 +107,10 @@ export function PhotosStep({
         <div className="choices-or" aria-hidden="true">
           {t("journey.photos.or")}
         </div>
-        <label className={`choice ${onSelection && selection.enabled ? "choice-on" : ""} ${selection.enabled ? "" : "choice-off"}`}>
+        <label
+          className={`choice ${onSelection && selection.enabled ? "choice-on" : ""} ${selection.enabled ? "" : "choice-off"}`}
+          data-tour="selection"
+        >
           <input
             type="radio"
             name="journey-photos"

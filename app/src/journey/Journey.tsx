@@ -18,7 +18,7 @@ import { DivesStep } from "./DivesStep";
 import { PhotosStep } from "./PhotosStep";
 import { ReviewStep } from "./ReviewStep";
 import type { Applied } from "./rules";
-import { appliedFor, looksUpSetAgain, readingDive, searchedDives, selectionReads, stripLeadsBack, type Written } from "./shell";
+import { appliedFor, looksUpSetAgain, readingDive, searchedDives, selectionReads, stripLeadsBack, tourPlace, type TourPlace, type Written } from "./shell";
 import { reduce, start, stepStates, type Step } from "./state";
 import { SummaryStep } from "./SummaryStep";
 import { useCatalogPhotos } from "./useCatalogPhotos";
@@ -34,6 +34,7 @@ export function Journey({
   onDismissNotice,
   onOpenSettings,
   onWriting,
+  onPlace,
   menu,
   logChanges,
   forgotten,
@@ -50,6 +51,8 @@ export function Journey({
   onOpenSettings: () => void;
   /** Told when Apply starts and stops writing in Lightroom. */
   onWriting: (writing: boolean) => void;
+  /** Told the step shown and whether its content is there, for the guided tours. */
+  onPlace: (place: TourPlace) => void;
   /** "Open Dive Lens…" chosen in Lightroom, counted: each one brings step 1. */
   menu: number;
   /** Another dive log read (application, location or diver), counted: each one starts the journey again. */
@@ -107,6 +110,8 @@ export function Journey({
 
   const path = j.path;
   const applied = appliedFor(written, j);
+  const place = tourPlace(j, { lr, dives: log.dives, notice, catalog, selection, applied: applied !== null });
+  useEffect(() => onPlace(place), [place.screen, place.path, place.ready, place.empty]);
   const onGo = stripLeadsBack(j, writing) ? (step: Step) => dispatch({ type: "goTo", step }) : undefined;
 
   return (

@@ -47,14 +47,14 @@ export function SummaryStep({
     <StepLayout
       bar={
         <>
-          <div className="selection-text">
+          <div className="selection-text" data-tour="undo">
             <span className="muted small">{undoReminder(applied, os)}</span>
           </div>
           <div className="selection-actions">
             {applied.path === "catalog" ? (
               <>
                 {separately && (
-                  <button type="button" className="btn btn-s" onClick={() => onHandleSeparately(empty.map((d) => d.id))}>
+                  <button type="button" className="btn btn-s" data-tour="separately" onClick={() => onHandleSeparately(empty.map((d) => d.id))}>
                     {separately}
                   </button>
                 )}
@@ -88,7 +88,7 @@ export function SummaryStep({
           ))}
         </div>
         {collections.length > 0 && (
-          <section className="card result-list" aria-labelledby="h-set">
+          <section className="card result-list" data-tour="collections" aria-labelledby="h-set">
             <h2 id="h-set">{placeLabel(settings.collections, t("settings.root"))}</h2>
             <ul>
               {collections.map((c) => (

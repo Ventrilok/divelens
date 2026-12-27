@@ -57,6 +57,8 @@
   --switch-knob: #d4d7db;
   /* A switch that is off: its track. */
   --switch-off: #3a3d43;
+  /* Over the screen during a guided tour. */
+  --veil: rgba(6, 10, 14, 0.66);
   /* Dive profile: the water above the line, from the surface to the bottom. */
   --water-top: rgba(105, 183, 191, 0.16);
   --water-bottom: rgba(105, 183, 191, 0.16);
@@ -128,6 +130,7 @@
   --thumb-more: #e9eff1;
   --switch-knob: #ffffff;
   --switch-off: #7d8f9c;
+  --veil: rgba(30, 42, 59, 0.55);
   --water-top: rgba(98, 172, 182, 0.28);
   --water-bottom: rgba(48, 88, 132, 0.62);
   --profile-line: #305884;
@@ -182,6 +185,7 @@ input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; accent-
 .app-header { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 0 20px; background: var(--bg-side); border-bottom: 1px solid var(--line-2); }
 .brand { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
 .brand-logo { height: 28px; width: auto; flex: none; }
+.header-buttons { display: flex; gap: 8px; }
 .gear { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 8px; background: transparent; border: 1px solid var(--line-strong); color: var(--text-3); cursor: pointer; }
 .gear:not(:disabled):hover { background: var(--hover); color: var(--text); }
 .gear[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); }
@@ -341,7 +345,8 @@ button.flow-link:focus-visible { outline: 2px solid var(--accent-strong); outlin
 
 /* Shared by the steps */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.screen-scroll { overflow-y: auto; }
+/* Positioned: its hidden radio buttons (.seg) would otherwise make the window itself scroll. */
+.screen-scroll { position: relative; overflow-y: auto; }
 .pick { display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch; }
 .pick-cols { flex: 999 1 480px; min-width: 0; display: flex; border: 1px solid var(--line-2); border-radius: 10px; overflow: hidden; background: var(--well); height: 280px; }
 .pick-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; border-right: 1px solid var(--line-2); }
@@ -545,3 +550,17 @@ button.flow-link:focus-visible { outline: 2px solid var(--accent-strong); outlin
 .sw:checked { background: var(--accent); }
 .sw:checked::after { left: 21px; background: var(--accent-ink); }
 .sw:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+
+/* The guided tours: a dialog over the whole window, transparent; the lit
+   zone's shadow is the veil. */
+.tour { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--text); overflow: hidden; }
+/* Lit at the top of the view: room for its outline and, in the dive list, for the titles that stick. */
+[data-tour] { scroll-margin-top: 12px; }
+.no-dive { scroll-margin-top: 60px; }
+.tour::backdrop { background: transparent; }
+.tour-hole { position: absolute; border: 2px solid var(--accent-strong); border-radius: 12px; box-shadow: 0 0 0 9999px var(--veil); }
+.tour-bubble { position: absolute; width: 340px; padding: 16px 18px 14px; border-radius: 12px; background: var(--raised); border: 1px solid var(--line-hover); box-shadow: var(--shadow); }
+.tour-bubble h3 { margin-bottom: 6px; font-size: 16px; font-weight: 700; }
+.tour-bubble p { font-size: 14px; line-height: 1.5; color: var(--text-2); }
+.tour-foot { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+.tour-foot .cnt { margin-right: auto; white-space: nowrap; }

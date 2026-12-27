@@ -146,7 +146,7 @@ function SourceSection({
   const diver = logState.status === "ok" ? diverRow(logState.log) : { kind: "none" as const };
 
   return (
-    <section className="card" aria-labelledby="s-src">
+    <section className="card" data-tour="log" aria-labelledby="s-src">
       <h2 id="s-src" className="sec">
         {t("settings.source")}
       </h2>
@@ -242,7 +242,7 @@ function CollectionsSection({ settings, lr, onChange }: { settings: Settings; lr
   const example = placeLabel({ ...place, group }, root);
 
   return (
-    <section className="card" aria-labelledby="s-coll">
+    <section className="card" data-tour="place" aria-labelledby="s-coll">
       <h2 id="s-coll" className="sec">
         {t("settings.collections")}
       </h2>
@@ -331,7 +331,7 @@ function OffsetsSection({ app, onForgotten }: { app: DiveApp; onForgotten: (key:
   const lines = remembered ? offsetLines(remembered) : [];
 
   return (
-    <section className="card" aria-labelledby="s-offsets">
+    <section className="card" data-tour="offsets" aria-labelledby="s-offsets">
       <h2 id="s-offsets" className="sec">
         {t("settings.offsets")}
       </h2>

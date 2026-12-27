@@ -13,7 +13,7 @@ export function StatusBar({
   const group = lightroomItems(lr);
   const logLine = logItems(log);
   return (
-    <footer className="status-bar" aria-label={t("status.label")}>
+    <footer className="status-bar" data-tour="status" aria-label={t("status.label")}>
       <div className="status-group" role="group" aria-label="Lightroom">
         <span className="status-title">
           <span

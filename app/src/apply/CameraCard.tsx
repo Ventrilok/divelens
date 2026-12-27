@@ -145,7 +145,7 @@ export function CameraCard({
   const name = camera.model ?? t("coll.unknownCamera");
   const total = inDives + outside;
   return (
-    <div className={`cam ${warn ? "cam-warn" : ""} ${ignored ? "cam-off" : ""}`}>
+    <div className={`cam ${warn ? "cam-warn" : ""} ${ignored ? "cam-off" : ""}`} data-tour="camera">
       <div className="cam-h">
         {warn ? (
           <Icon name="warn" className="warn" />

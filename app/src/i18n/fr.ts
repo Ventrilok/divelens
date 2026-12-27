@@ -366,7 +366,7 @@ export const fr: Record<Key, string> = {
   "tour.skip": "Passer",
   "tour.done": "Terminé",
   "tour.steps.title": "Cinq étapes, sans risque",
-  "tour.steps.text": "Dive Lens n'écrit rien dans Lightroom avant l'étape 4, quand vous cliquez sur « Appliquer ».",
+  "tour.steps.text": "Dive Lens n'écrit rien dans Lightroom avant l'étape 4, quand vous cliquez sur «\u00a0Appliquer\u00a0».",
   "tour.catalog.title": "Pour un voyage",
   "tour.catalog.text": "Dive Lens retrouve lui-même les photos de chaque plongée, d'après leur heure. Vous n'avez rien à sélectionner dans Lightroom.",
   "tour.selection.title": "Pour quelques photos",

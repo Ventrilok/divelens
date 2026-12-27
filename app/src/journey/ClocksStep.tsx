@@ -16,7 +16,7 @@ import { CameraClock } from "../apply/CameraClock";
 import { formatInt, t, tn } from "../i18n";
 import { Icon } from "../ui/Icon";
 import type { Dive, DiveLog, LightroomStatus } from "../types";
-import { catalogBar, catalogOutside, catalogRows, selectionBar, selectionOutside, selectionRow, selectionWaiting } from "./clocks";
+import { catalogBar, catalogOutside, catalogRows, selectionBar, selectionCards, selectionOutside, selectionRow, selectionWaiting } from "./clocks";
 import { DivePreview } from "./DivePreview";
 import { canGoNext, chosenDive, tickedDives } from "./rules";
 import type { Journey, Path } from "./state";
@@ -35,7 +35,7 @@ function ClockBlock({ onSuggestAll, children }: { onSuggestAll: (() => void) | n
           <p className="muted small">{t("coll.clock.text")}</p>
         </div>
         {onSuggestAll && (
-          <button type="button" className="btn btn-s" onClick={onSuggestAll}>
+          <button type="button" className="btn btn-s" data-tour="suggest" onClick={onSuggestAll}>
             <Icon name="spark" />
             {t("coll.suggestAll")}
           </button>
@@ -60,7 +60,7 @@ function Retry({ message, onRetry }: { message: string; onRetry: () => void }) {
 /** Catalog path: "Include photos taken at the surface", up to N minutes before and after the dive. */
 function MarginBlock({ margin, onChange }: { margin: number; onChange: (minutes: number) => void }) {
   return (
-    <section className="card coll-sec coll-margin" aria-labelledby="h-margin">
+    <section className="card coll-sec coll-margin" data-tour="margin" aria-labelledby="h-margin">
       <div className="coll-margin-text">
         <h2 id="h-margin">{t("coll.margin.title")}</h2>
         <p className="muted small">{t("journey.clocks.marginText")}</p>
@@ -131,7 +131,7 @@ function SelectionClocks({ s, dive, lr }: { s: SelectionReading; dive: Dive; lr:
   const counts = s.counts;
   const waiting = selectionWaiting(s, lr);
   // The counts the cards show, once they show.
-  const shown = !s.readFailure && !waiting && s.described && counts ? counts : null;
+  const shown = selectionCards(s, lr);
   // Without a profile that can be read, one line in place of the camera clocks.
   const oneLine = !dive.hasProfile ? t("tag.perPhoto.noProfile") : s.unreadable ? t("tag.perPhoto.unreadable") : null;
   return (
@@ -147,14 +147,13 @@ function SelectionClocks({ s, dive, lr }: { s: SelectionReading; dive: Dive; lr:
           <p>{oneLine}</p>
         </section>
       ) : (
-        <ClockBlock onSuggestAll={shown && cameras.length > 0 ? s.suggestAll : null}>
+        <ClockBlock onSuggestAll={shown && s.suggestAll}>
           {s.readFailure ? (
             <Retry message={s.readFailure} onRetry={s.describeAgain} />
           ) : waiting ? (
             <p className="muted small">{waiting}</p>
           ) : (
-            shown &&
-            cameras.length > 0 && (
+            shown && (
               <CameraClock
                 cameras={cameras}
                 offsets={s.offsets}

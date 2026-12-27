@@ -8,6 +8,7 @@ import {
   catalogRows,
   outsideByCamera,
   selectionBar,
+  selectionCards,
   selectionOutside,
   selectionRow,
   selectionWaiting,
@@ -272,5 +273,26 @@ describe("what the camera clocks wait for, on the selection path", () => {
   it("in French", () => {
     setLanguage("fr");
     expect(selectionWaiting(none, lr)).toBe("Lecture de la sélection dans Lightroom…");
+  });
+});
+
+describe("selectionCards: the counts the camera cards show, on the selection path", () => {
+  const lr = { connected: true, selected: 5 };
+  const described = { photos: { search: 1, photos: 5, undated: 0, cameras }, version: 1 };
+  const read = { described, counts, readFailure: null, profile: { status: "ok" as const }, needsValues: true };
+
+  it("once the selection is read and counted", () => {
+    expect(selectionCards(read, lr)).toBe(counts);
+  });
+
+  it("none before, after a failed reading, or with nothing selected", () => {
+    expect(selectionCards({ ...read, counts: null }, lr)).toBeNull();
+    expect(selectionCards({ ...read, readFailure: "Refused" }, lr)).toBeNull();
+    expect(selectionCards(read, { connected: true, selected: 0 })).toBeNull();
+  });
+
+  it("none for a dive without a profile that can be read, nor without a camera", () => {
+    expect(selectionCards({ ...read, needsValues: false }, lr)).toBeNull();
+    expect(selectionCards({ ...read, described: { ...described, photos: { ...described.photos, cameras: [] } } }, lr)).toBeNull();
   });
 });

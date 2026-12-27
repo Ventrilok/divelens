@@ -101,7 +101,7 @@ export function FilterBar({ dives, filters: f, onChange, capabilities, units, sh
           : `${roundDepth(f.depthMin)}–${roundDepth(f.depthMax)} ${unit}`;
 
   return (
-    <div className="filter-bar">
+    <div className="filter-bar" data-tour="filters">
       <div className="search">
         <Icon name="search" className="search-icon" />
         <input
