@@ -65,6 +65,10 @@ export const importSettings = (path: string) => invoke<ImportCheck>("import_sett
 export const rememberedOffsets = () => invoke<RememberedOffset[]>("remembered_offsets");
 /** Forgets the clock offset remembered for `camera` (its key); resolves with those left, rejects with the reason. */
 export const forgetOffset = (camera: string) => invoke<RememberedOffset[]>("forget_offset", { camera });
+/** The screens whose guided tour no longer starts by itself. */
+export const seenTours = () => invoke<string[]>("seen_tours");
+/** Remembers them; rejects with the reason. */
+export const saveSeenTours = (seen: string[]) => invoke<void>("save_seen_tours", { seen });
 /** Calls `handler` whenever the settings change (here or in the app's back end). */
 export const onSettingsChanged = (handler: (s: Settings) => void): Promise<UnlistenFn> =>
   listen<Settings>("settings-changed", (e) => handler(e.payload));
