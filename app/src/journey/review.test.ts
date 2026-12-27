@@ -301,7 +301,7 @@ describe("knowLines", () => {
 
 describe("what Apply hands to the summary", () => {
   it("catalog path: the result, the photos outside the dives and the cameras of the search", () => {
-    const result: CollectionsResult = { collections: [], photos: 26, withDepth: 15, emptyDives: [] };
+    const result: CollectionsResult = { collections: [], photos: 26, withDepth: 15, gpsWritten: true, emptyDives: [] };
     const period: Period = (ready as Extract<typeof ready, { state: "ready" }>).period;
     const choices = { offsets: {}, ignored: ["b"], marginMin: 0 };
     expect(catalogApplied(result, preview, period, choices)).toEqual({
@@ -314,7 +314,7 @@ describe("what Apply hands to the summary", () => {
   });
 
   it("selection path: per-photo values only when the description was sent, with the photos outside it", () => {
-    const result: TagApplied = { count: 3, withDepth: 2, collection: null };
+    const result: TagApplied = { count: 3, withDepth: 2, gpsWritten: true, collection: null };
     const sent = tagChoice({ journey: selectionAt4, dive: d1, selection: read, offsets: {} });
     expect(selectionApplied(result, sent, counts)).toEqual({ path: "selection", result, outside: [after7], outsideMore: 0, perPhoto: true });
     const noDetails = tagChoice({ journey: withOptions(selectionAt4, { dive: false }), dive: d1, selection: read, offsets: {} });
@@ -374,7 +374,7 @@ describe("perPhotoSent", () => {
   });
 
   it("selectionApplied follows it", () => {
-    const result: TagApplied = { count: 3, withDepth: 0, collection: null };
+    const result: TagApplied = { count: 3, withDepth: 0, gpsWritten: true, collection: null };
     const sent = tagChoice({ journey: selectionAt4, dive: d1, selection: read, offsets: {} });
     const noDetails = { ...sent, options: { ...sent.options, dive: false } };
     expect(selectionApplied(result, noDetails, counts)).toMatchObject({ perPhoto: false, outside: [], outsideMore: 0 });

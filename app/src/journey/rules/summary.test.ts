@@ -21,6 +21,7 @@ describe("summary, catalog path", () => {
       ],
       photos: 26,
       withDepth: 15,
+      gpsWritten: true,
       emptyDives: ["d3"],
     },
     outside: 9,
@@ -75,7 +76,7 @@ describe("summary, a dive with neither number nor site", () => {
     const j = run(catalogAt4, { type: "goTo", step: 2 }, { type: "next" }, { type: "next" }, { type: "applied" });
     const applied: Applied = {
       path: "catalog",
-      result: { collections: [], photos: 0, withDepth: 0, emptyDives: ["d3"] },
+      result: { collections: [], photos: 0, withDepth: 0, gpsWritten: true, emptyDives: ["d3"] },
       outside: 0,
       cameras: [],
       ignored: [],
@@ -91,7 +92,7 @@ describe("summary, selection path", () => {
   const j = reduce(selectionAt4, { type: "applied" });
   const applied: Applied = {
     path: "selection",
-    result: { count: 3, withDepth: 2, collection: { collection: "12 - Blue Arch", count: 3, created: true } },
+    result: { count: 3, withDepth: 2, gpsWritten: true, collection: { collection: "12 - Blue Arch", count: 3, created: true } },
     outside: [after7],
     outsideMore: 0,
     perPhoto: true,
@@ -139,7 +140,7 @@ describe("summary, selection path", () => {
     const at5 = reduce(withOptions(noDiveAt4, { pick: pickBlueArch }), { type: "applied" });
     const s = summary({
       journey: at5,
-      applied: { ...applied, result: { count: 3, withDepth: 0, collection: null }, outside: [], perPhoto: false },
+      applied: { ...applied, result: { count: 3, withDepth: 0, gpsWritten: true, collection: null }, outside: [], perPhoto: false },
       dives: log.dives,
     });
     expect(s.head).toBe("The 3 selected photos · site details");

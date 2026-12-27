@@ -93,7 +93,7 @@ describe("stripLeadsBack: the steps done can be clicked", () => {
 });
 
 describe("appliedFor: what the summary shows", () => {
-  const applied: Applied = { path: "selection", result: { count: 3, withDepth: 2, collection: null }, outside: [], outsideMore: 0, perPhoto: true };
+  const applied: Applied = { path: "selection", result: { count: 3, withDepth: 2, gpsWritten: true, collection: null }, outside: [], outsideMore: 0, perPhoto: true };
 
   it("the result of this run's Apply", () => {
     expect(appliedFor({ run: selectionAt5.run, applied }, selectionAt5)).toBe(applied);

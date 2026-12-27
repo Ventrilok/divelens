@@ -549,13 +549,16 @@ fn apply_reply_says_why_nothing_or_part_was_written() {
         reply(r#"{ ok = true, status = "executed", second = { written = false } }"#),
         json!({ "type": "applyFailed", "id": 7, "reason": "gpsNotWritten" })
     );
-    // Both written: the answer the app waits for, as it is.
-    assert_eq!(
-        reply(
-            r#"{ ok = true, status = "executed", second = { written = true, cleared = 0, refused = 0 } }"#
-        ),
-        json!({ "type": "applied", "id": 7, "count": 3 })
-    );
+    // Both written, or nothing for the second: the answer the app waits for,
+    // which says whether GPS or altitude were written.
+    for gps_written in [true, false] {
+        assert_eq!(
+            reply(&format!(
+                r#"{{ ok = true, status = "executed", second = {{ written = true, gpsWritten = {gps_written}, cleared = 0, refused = 0 }} }}"#
+            )),
+            json!({ "type": "applied", "id": 7, "count": 3, "gpsWritten": gps_written })
+        );
+    }
     run(
         &lua,
         r#"
@@ -564,6 +567,60 @@ fn apply_reply_says_why_nothing_or_part_was_written() {
         local outcome = { ok = true, status = "executed", second = { written = true } }
         assert(rawequal(Tagging.applyReply(8, outcome, done), done))
         "#,
+    );
+}
+
+/// The whole envelope on a catalog that only records: the second write
+/// follows the first with nothing sent in between, happens only with a GPS
+/// position or altitude to write, and the answer says whether it did.
+#[test]
+fn the_answer_says_whether_the_second_write_happened() {
+    use serde_json::json;
+    let lua = lua();
+    let steps = |later: &str| {
+        json_of(
+            &lua,
+            &format!(
+                r#"
+                local steps = {{}}
+                local function step(s) steps[#steps + 1] = s end
+                import = function(name)
+                    return ({{
+                        LrDate = {{ currentTime = function() return 0 end }},
+                        LrTasks = {{ pcall = pcall, yield = function() step("yield") end }},
+                    }})[name]
+                end
+                package.loaded.CatalogWrite = nil
+                package.loaded.Log = {{ info = function() end, warn = function() end }}
+                package.loaded.Send = {{ toApp = function(_, message) step(message) end }}
+                local CatalogWrite = require "CatalogWrite"
+                local photo = {{ setRawMetadata = function(_, field) step(field) end }}
+                CatalogWrite.apply({{ applyStage = {{}} }}, 7, {{
+                    catalog = {{ withWriteAccessDo = function(_, name, write)
+                        step(name)
+                        write()
+                        return "executed"
+                    end }},
+                    undoName = "Dive Lens",
+                    total = 1,
+                    writeFirst = function() return {{ later = {later} }} end,
+                    done = function() return {{ type = "applied" }} end,
+                    log = function() end,
+                }})
+                return require "Json".encode(steps)
+                "#
+            ),
+        )
+    };
+    assert_eq!(
+        steps(
+            r#"{ { photo = photo, changes = { { kind = "raw", field = "gpsAltitude", value = -18 } } } }"#
+        ),
+        json!(["Dive Lens", "Dive Lens", "gpsAltitude", { "type": "applied", "gpsWritten": true }])
+    );
+    assert_eq!(
+        steps("{}"),
+        json!(["Dive Lens", { "type": "applied", "gpsWritten": false }])
     );
 }
 
@@ -594,7 +651,7 @@ fn second_write_result_keeps_lightroom_refusals() {
             // Lightroom kept the catalog busy: no error to tell.
             "busy": { "written": false },
             // Two altitudes cleared, one Lightroom refused to clear.
-            "written": { "written": true, "cleared": 2, "refused": 1 },
+            "written": { "written": true, "gpsWritten": true, "cleared": 2, "refused": 1 },
             "clears": [true, false, false],
         })
     );

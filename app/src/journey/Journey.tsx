@@ -30,6 +30,7 @@ export function Journey({
   log,
   lr,
   settings,
+  os,
   sort,
   onSort,
   notice,
@@ -44,6 +45,8 @@ export function Journey({
   log: DiveLog;
   lr: LightroomStatus;
   settings: Settings;
+  /** The computer's system (AppInfo.os). */
+  os: string;
   /** The dive list's order, remembered between launches. */
   sort: Sort;
   onSort: (s: Sort) => void;
@@ -162,6 +165,7 @@ export function Journey({
           journey={j}
           log={log}
           settings={settings}
+          os={os}
           onHandleSeparately={(ids) => dispatch({ type: "handleSeparately", ids })}
           onDone={() => dispatch({ type: "done" })}
         />
