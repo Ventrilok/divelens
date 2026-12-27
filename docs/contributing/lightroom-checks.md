@@ -22,7 +22,7 @@ Play them before a release that touches the plug-in or the catalog writes, and a
   - [Selection path](#selection-path): SEL-01 to SEL-10
   - [Camera clock offset](#camera-clock-offset): CLK-01 and CLK-02
   - [Units and altitude](#units-and-altitude): UNIT-01 to UNIT-04
-  - [Settings](#settings): SET-01 to SET-08
+  - [Settings](#settings): SET-01 to SET-09
   - [Undo](#undo): UNDO-01 to UNDO-03
 - [After the tests](#after-the-tests)
 - [Results sheet](#results-sheet)
@@ -1206,6 +1206,23 @@ This test writes nothing to the catalog. Needs a stable copy installed and a pub
 - After step 6: the stable version is running, **Get beta versions** is unticked, the setting changed in step 4 is kept, and the remembered clock offsets are intact.
 - After step 7: the installer accepts it, with no error, and the stable version runs (spec F13, section 9).
 
+#### SET-09 · Credits, and libdivecomputer's licence
+
+This test writes nothing. Step 3 needs an installed copy.
+
+**Steps**
+
+1. In Dive Lens settings, look at **About**.
+2. Click **libdivecomputer**.
+3. Open the installed `DiveLens.lrplugin` folder (on a Mac: right-click, **Show Package Contents**).
+
+**Expected**
+
+- After step 1: under "Dive Lens is free and open source", **Credits** with three lines: "libdivecomputer, by Jef Driesen: reads dive-computer data (LGPL 2.1 licence)", "BlueDive: Steve and Espen M., for their help", "German proofreading: Jochen R."
+- After step 2: https://www.libdivecomputer.org opens in the browser.
+- After step 3: `LICENSE-libdivecomputer.txt`, the text of the LGPL 2.1, is next to `LICENSE`.
+- In French (optional): « Crédits », « libdivecomputer, de Jef Driesen : lecture des données des ordinateurs de plongée (licence LGPL 2.1) », « BlueDive : Steve et Espen M., pour leur aide », « Relecture de l'allemand : Jochen R. ».
+
 ### Undo
 
 #### UNDO-01 · Catalog path: one Undo takes everything back, GPS and altitude included
@@ -1344,6 +1361,7 @@ Windows <version>, Lightroom Classic <version>
 | SET-06 Forgetting offsets during a journey, catalog path | | |
 | SET-07 Forgetting an offset during a journey, selection path | | |
 | SET-08 A beta, then back to stable | | |
+| SET-09 Credits, and libdivecomputer's licence | | |
 | UNDO-01 Catalog path: one Undo takes everything back, GPS and altitude included | | |
 | UNDO-02 Selection path: one Undo takes everything back, GPS and altitude included | | |
 | UNDO-03 Undo when Apply creates the "Dive Lens" set | | |

@@ -258,6 +258,7 @@ jobs:
           mkdir -p "$out"
           cp plugin/DiveLens.lrdevplugin/* "$out/"
           cp LICENSE "$out/"
+          cp third_party/libdivecomputer/COPYING "$out/LICENSE-libdivecomputer.txt"
           if [ "${{ matrix.name }}" = macOS ]; then
             # ditto keeps the signed, notarized bundle exactly as it is.
             ditto "target/universal-apple-darwin/release/bundle/macos/Dive Lens.app" "$out/Dive Lens.app"
