@@ -12,7 +12,7 @@ const labels: Key[] = ["journey.steps.scope", "journey.steps.dives", "journey.st
 
 export function Steps({ states, onGo }: { states: StepState[]; onGo?: (step: Step) => void }) {
   return (
-    <ol className="card flow">
+    <ol className="card flow" data-tour="steps">
       {labels.map((key, i) => {
         const n = (i + 1) as Step;
         const state = states[i] ?? "next";

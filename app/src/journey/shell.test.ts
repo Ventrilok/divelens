@@ -1,10 +1,11 @@
 // The journey's shell: what it hands the two photo readings and the step
 // strip, at each step of each path. Fictional dives only.
 import { describe, expect, it } from "vitest";
-import { appliedFor, looksUpSetAgain, readingDive, searchedDives, selectionReads, stripLeadsBack } from "./shell";
+import { appliedFor, looksUpSetAgain, readingDive, searchedDives, selectionReads, stripLeadsBack, tourPlace } from "./shell";
 import { reduce, start, type Action, type Journey } from "./state";
 import type { Applied } from "./rules";
-import type { Dive } from "../types";
+import type { SelectionShown } from "./clocks";
+import type { Dive, Period, TagPreview } from "../types";
 
 const run = (from: Journey, ...actions: Action[]) => actions.reduce(reduce, from);
 
@@ -125,5 +126,63 @@ describe("looksUpSetAgain: the collection set is looked up again before each rev
     expect(looksUpSetAgain(2, 4)).toBe(false);
     // From the summary ("handle separately"): the lookup starts again anyway, from outside steps 2 to 4.
     expect(looksUpSetAgain(5, 3)).toBe(false);
+  });
+});
+
+describe("tourPlace: where the diver is, for the guided tours", () => {
+  const catalog = { cameras: [], period: null };
+  const camera = { key: "a", model: "Olympus TG-6", serial: null, photos: 5, remembered: null };
+  const period = { search: 1, photos: 5, undated: 0, cameras: [camera] } as unknown as Period;
+  const found = { cameras: [camera], period };
+  const counts = { total: 5 } as TagPreview;
+  const waiting: SelectionShown = { described: null, counts: null, freshCounts: null, readFailure: null, profile: { status: "ok" }, needsValues: true };
+  const read = { ...waiting, described: { photos: { search: 1, photos: 5, undated: 0, cameras: [camera] }, version: 1 }, counts };
+  const lr = { connected: true, selected: 5 };
+  const now = { lr, dives, notice: null, catalog, selection: waiting, applied: false };
+  const away = { connected: false, selected: 0 };
+  const selectionAt3 = reduce(selectionAt2, { type: "next" });
+
+  it("names the screen and the path", () => {
+    expect([start, catalogAt2, catalogAt3, catalogAt4, catalogAt5].map((j) => tourPlace(j, now).screen)).toEqual([
+      "scope",
+      "dives",
+      "clocks",
+      "review",
+      "summary",
+    ]);
+    expect(tourPlace(selectionAt2, now).path).toBe("selection");
+  });
+
+  it("scope: ready unless it says why the journey started again", () => {
+    expect(tourPlace(start, { ...now, lr: away }).ready).toBe(true);
+    expect(tourPlace(start, { ...now, notice: "The dive log has changed: start again." }).ready).toBe(false);
+  });
+
+  it("dives: ready once the log has a dive", () => {
+    expect(tourPlace(catalogAt2, now).ready).toBe(true);
+    expect(tourPlace(catalogAt2, { ...now, dives: [] }).ready).toBe(false);
+  });
+
+  it("clocks: ready once a camera card shows, with Lightroom connected", () => {
+    expect(tourPlace(catalogAt3, now).ready).toBe(false);
+    expect(tourPlace(catalogAt3, { ...now, catalog: found }).ready).toBe(true);
+    expect(tourPlace(catalogAt3, { ...now, catalog: found, lr: away }).ready).toBe(false);
+    expect(tourPlace(selectionAt3, { ...now, catalog: found }).ready).toBe(false);
+    expect(tourPlace(selectionAt3, { ...now, selection: read }).ready).toBe(true);
+    expect(tourPlace(selectionAt3, { ...now, selection: read, lr: { ...lr, connected: false } }).ready).toBe(false);
+  });
+
+  it("review: ready with Lightroom connected; summary: once something was written", () => {
+    expect(tourPlace(catalogAt4, now).ready).toBe(true);
+    expect(tourPlace(catalogAt4, { ...now, lr: away }).ready).toBe(false);
+    expect(tourPlace(catalogAt5, now).ready).toBe(false);
+    expect(tourPlace(catalogAt5, { ...now, applied: true }).ready).toBe(true);
+  });
+
+  it("has nothing to show while the photos of the catalog are not found", () => {
+    expect(tourPlace(catalogAt3, now).empty).toBe(true);
+    expect(tourPlace(catalogAt3, { ...now, catalog: found }).empty).toBe(false);
+    expect(tourPlace(selectionAt3, now).empty).toBe(false);
+    expect(tourPlace(catalogAt4, now).empty).toBe(false);
   });
 });

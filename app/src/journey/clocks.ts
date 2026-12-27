@@ -121,7 +121,7 @@ export interface SelectionShown {
   needsValues: boolean;
 }
 
-type Lr = Pick<LightroomStatus, "connected" | "selected">;
+export type Lr = Pick<LightroomStatus, "connected" | "selected">;
 
 /**
  * What the camera cards wait for on the selection path, said in their block and in the
@@ -133,6 +133,15 @@ export function selectionWaiting(r: Pick<SelectionShown, "described" | "counts" 
   if (lr.selected === 0) return t("tag.selectInLr");
   if (r.described && r.counts) return null;
   return r.profile.status === "loading" ? t("detail.profileLoading") : t("tag.perPhoto.reading");
+}
+
+/** Selection path: the counts the camera cards show; null while no card shows. */
+export function selectionCards(
+  r: Pick<SelectionShown, "described" | "counts" | "readFailure" | "profile" | "needsValues">,
+  lr: Lr,
+): TagPreview | null {
+  const shown = r.needsValues && !r.readFailure && !selectionWaiting(r, lr) && !!r.described?.photos.cameras.length;
+  return shown ? r.counts : null;
 }
 
 /**

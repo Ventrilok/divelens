@@ -71,7 +71,7 @@ Si votre carnet MacDive ou BlueDive contient les plongées de plusieurs plongeur
 
 ### La fenêtre
 
-- **En haut** : Dive Lens à gauche ; à droite, la roue dentée ouvre les **Réglages** (section 9). Elle est grisée pendant que Dive Lens écrit dans Lightroom.
+- **En haut** : Dive Lens à gauche ; à droite, le **?** joue la visite guidée de l'écran, et la roue dentée ouvre les **Réglages** (section 9). Les deux sont grisés pendant que Dive Lens écrit dans Lightroom.
 - **En bas**, la barre d'état. À gauche, Lightroom :
   - **Lightroom connecté**, **Lightroom déconnecté** ou **Redémarrez Lightroom** ;
   - **Catalogue :** le nom du catalogue ouvert dans Lightroom ;
@@ -80,6 +80,12 @@ Si votre carnet MacDive ou BlueDive contient les plongées de plusieurs plongeur
 - À droite de la barre d'état, votre carnet : **Application de carnet :** MacDive, Subsurface ou BlueDive ; **Plongeur :** le plongeur dont les plongées sont montrées (MacDive et BlueDive seulement ; absent quand le carnet n'en a pas) ; et **Plongées enregistrées :** combien de plongées sont montrées. Tant que Dive Lens demande quel plongeur, le plongeur et le nombre de plongées sont absents.
 
 Si la barre d'état affiche **Lightroom déconnecté**, rien ne peut être écrit : vérifiez que Lightroom est ouvert et que le module est activé dans le gestionnaire de modules externes. Si elle affiche **Redémarrez Lightroom**, Dive Lens a été mis à jour pendant que Lightroom était ouvert : quittez Lightroom et relancez-le.
+
+### Les visites guidées
+
+La première fois que vous arrivez à chaque étape du parcours, une courte visite vous la présente : l'écran s'assombrit, une zone reste éclairée, et une bulle à côté dit quoi y faire. **Suivant** et **Précédent** passent d'une bulle à l'autre ; **Terminé**, sur la dernière, ferme la visite, et cette étape ne la montre plus d'elle-même. **Passer**, ou la touche **Échap**, arrête les visites automatiques de toutes les étapes.
+
+Pour revoir une visite, cliquez sur le **?** en haut, à n'importe quelle étape ou dans les Réglages, où aucune visite ne démarre seule. Il fonctionne sans Internet. Vos choix ne changent pas pendant une visite. Le **?** est grisé quand il n'y a rien à montrer : pendant la lecture du carnet ou la recherche des photos, sur un écran d'erreur et sur « Quel plongeur ? ».
 
 ### Quel plongeur ?
 
@@ -390,6 +396,7 @@ Chaque modification est enregistrée immédiatement.
 **Affichage**
 - **Langue** : par défaut, celle du système. Les menus et les champs dans Lightroom suivent la langue de Lightroom.
 - **Apparence** : Automatique suit le mode clair ou sombre du système ; Clair et Sombre s'imposent.
+- **Visites guidées** : avec **Revoir les visites**, celles des cinq étapes redémarrent d'elles-mêmes, la prochaine fois que vous arrivez à chaque étape. Le bouton est grisé tant qu'aucune visite n'a été vue.
 - **Profondeur** et **Température** : **Comme MacDive** / **Comme Subsurface** / **Comme BlueDive** (les unités choisies dans cette application), ou forcées en mètres / pieds et °C / °F. Elles valent pour l'application et pour les valeurs écrites sur les photos. L'altitude GPS est toujours en mètres (section 6).
 
 **Collections**
@@ -405,7 +412,7 @@ Chaque modification est enregistrée immédiatement.
 
 **Sauvegarde des réglages**
 - **Exporter ou importer** : pour retrouver vos réglages sur un autre ordinateur, ou après une réinstallation.
-- **Exporter…** les enregistre dans un fichier, nommé « Réglages Dive Lens.json » sauf si vous choisissez un autre nom. Le fichier contient : l'application de plongée, l'emplacement du carnet et le nom du plongeur choisi de chacune, la langue, l'apparence, les unités, l'emplacement des collections, la vérification automatique des mises à jour et le niveau du journal. Les décalages d'horloge retenus pour chaque appareil n'y figurent pas : ils restent sur cet ordinateur.
+- **Exporter…** les enregistre dans un fichier, nommé « Réglages Dive Lens.json » sauf si vous choisissez un autre nom. Le fichier contient : l'application de plongée, l'emplacement du carnet et le nom du plongeur choisi de chacune, la langue, l'apparence, les unités, l'emplacement des collections, la vérification automatique des mises à jour et le niveau du journal. Les décalages d'horloge retenus pour chaque appareil et les visites guidées déjà vues n'y figurent pas : ils restent sur cet ordinateur.
 - **Importer…** demande confirmation avant de rien changer : **Remplacer** met les réglages du fichier à la place de tous ceux de cet écran, **Annuler** les laisse tels quels.
 - Si le carnet du fichier n'est pas sur cet ordinateur, Dive Lens le signale et garde son emplacement jusqu'à ce que vous indiquiez le bon (**Choisir…**, ou **Choisir un fichier…** / **Choisir un dossier…** pour Subsurface). Si l'ensemble de collections choisi dans **Placer dans** n'est pas dans ce catalogue, l'étape 4 le signale tant que **Créer les collections** est cochée : choisissez un autre emplacement dans les réglages.
 - Un fichier venu d'un Mac réglé sur MacDive ou BlueDive, importé sur Windows : Dive Lens utilise Subsurface, l'application disponible sur Windows, et garde l'emplacement de MacDive ou de BlueDive : ces réglages, exportés à nouveau puis importés sur un Mac, y utilisent toujours la même application.

@@ -17,7 +17,7 @@ Play them before a release that touches the plug-in or the catalog writes, and a
   - [Test photos and dives](#test-photos-and-dives)
   - [Shortcuts used in the steps](#shortcuts-used-in-the-steps)
 - [Tests by feature](#tests-by-feature)
-  - [Journey and frame](#journey-and-frame): JRN-01 to JRN-12
+  - [Journey and frame](#journey-and-frame): JRN-01 to JRN-13
   - [Catalog path](#catalog-path): CAT-01 to CAT-12
   - [Selection path](#selection-path): SEL-01 to SEL-10
   - [Camera clock offset](#camera-clock-offset): CLK-01 and CLK-02
@@ -65,6 +65,8 @@ On Windows, the two catalog writes are two Undo steps: this is expected. The fir
 | Collections › Place in | Catalog root |
 | Collections › Group in the set | Dive Lens |
 | Clocks step › clock offset of Test Camera A and Test Camera B | +00:00 |
+
+If a guided tour starts on the first screen of the journey, click **Skip**: no tour starts by itself during the tests. Only JRN-13 needs them.
 
 The language, the log level and the automatic update check have no effect on the tests, except where a test changes the language itself.
 
@@ -440,6 +442,34 @@ This test writes nothing.
 - At Dives:
   - the dive list and the detail card each scroll on their own, the bar still in view; when the window is too low for them, the whole step scrolls instead. Write down which of the two you see at the smallest size;
   - the options of the **Country** and **Rating** filters open within the step, never under the bar; when they do not fit, their list scrolls on its own.
+
+#### JRN-13 · The guided tours
+
+**Before:** [clean start](#clean-start). Quit Dive Lens, then delete `tours-seen.json` from its settings folder (macOS: `~/Library/Application Support/com.querton.divelens.desktop`; Windows: `%APPDATA%\com.querton.divelens.desktop`): no tour counts as seen. Select A1, A2, A3 and X1.
+
+**Steps**
+
+1. **Library › Plug-in Extras › Open Dive Lens…**. Follow the tour of Scope with the keyboard alone (**Enter**, **Tab**), to **Done**.
+2. Choose **Entire catalog**, then **Next**. During the tour of Dives, in Lightroom, **Library › Plug-in Extras › Open Dive Lens…**.
+3. **Next**. Follow the tour of Dives to **Done**, tick dives 101 and 102, then **Next**. At Clocks, once the photos are found, press **Escape** in the first bubble.
+4. **Next**. At Review & Apply, click the **?** and follow the tour to **Done**. Then **Apply to 5 photos**.
+5. On the summary, click the **?** and follow the tour. Open Settings with the gear, and click the **?** there.
+6. Drag the window to its smallest size. [Selection path with dive 101](#shortcuts-used-in-the-steps), clicking the **?** on each step, in the light then the dark appearance. During one tour, make the window larger.
+7. Quit Dive Lens and open it again.
+8. **Settings › Display › Guided tours**: click **Show them again**, then **Back**. Press **Escape**.
+9. Reset: make the window large again, then a [clean start](#clean-start).
+
+**Expected**
+
+- After step 1: the tour started by itself, with four bubbles; closed, the **?** has the focus.
+- After step 2: the tour of Dives closes and Scope shows, without a tour.
+- After step 3: the tour of Dives started again. At Clocks, the **?** is greyed while the photos are looked for, and the tour starts once the camera cards show. **Escape** closes it.
+- After step 4: no tour starts by itself at Review & Apply. The **?** and the gear are greyed during the write.
+- After step 5: no tour started by itself on the summary nor in Settings. In Settings, three bubbles: dive log, collections, remembered clock offsets.
+- After step 6: on Dives and Clocks, the bubbles speak of one dive, not several. On every bubble, the lit zone is in view, the bubble is whole inside the window and does not hide what it explains; both follow when the window changes size.
+- After step 7: no tour starts by itself.
+- After step 8: the button is greyed once clicked; back at Scope, its tour starts by itself.
+- Nothing ticked, typed or set changes during a tour.
 
 ### Catalog path
 
@@ -1331,6 +1361,7 @@ Windows <version>, Lightroom Classic <version>
 | JRN-10 A plug-in of another version asks to restart Lightroom | | |
 | JRN-11 Lightroom quits during the journey | | |
 | JRN-12 The bottom bar stays in view at the smallest window size | | |
+| JRN-13 The guided tours | | |
 | CAT-01 Create collections for two dives | | |
 | CAT-02 Running again duplicates nothing | | |
 | CAT-03 Country and period filters | | |

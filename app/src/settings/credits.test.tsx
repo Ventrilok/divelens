@@ -74,6 +74,7 @@ describe("the credits in Settings › About", () => {
         error={null}
         onChange={() => {}}
         onForgotten={() => {}}
+        onToursAgain={null}
         onBack={() => {}}
       />,
     ).replace(/&#x27;/g, "'");

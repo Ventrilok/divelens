@@ -74,7 +74,7 @@ export function DiveList({ dives, mode, sort, onSort, focusedId, onFocus, select
 
   let lastMonth = "";
   return (
-    <div className="card list-card" tabIndex={0} onKeyDown={onKeyDown}>
+    <div className="card list-card" data-tour="dives" tabIndex={0} onKeyDown={onKeyDown}>
       <table className="tbl">
         <thead>
           <tr>
@@ -111,7 +111,7 @@ export function DiveList({ dives, mode, sort, onSort, focusedId, onFocus, select
         </thead>
         <tbody ref={bodyRef}>
           {!multi && noDive && (
-            <tr className={`no-dive ${noDive.chosen ? "sel" : ""}`} onClick={noDive.onChoose}>
+            <tr className={`no-dive ${noDive.chosen ? "sel" : ""}`} data-tour="noDive" onClick={noDive.onChoose}>
               <td className="col-check">
                 <input type="radio" name="dive-choice" checked={noDive.chosen} onChange={noDive.onChoose} aria-label={noDive.label} />
               </td>

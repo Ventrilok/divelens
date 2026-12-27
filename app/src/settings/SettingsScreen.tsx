@@ -146,7 +146,7 @@ function SourceSection({
   const diver = logState.status === "ok" ? diverRow(logState.log) : { kind: "none" as const };
 
   return (
-    <section className="card" aria-labelledby="s-src">
+    <section className="card" data-tour="log" aria-labelledby="s-src">
       <h2 id="s-src" className="sec">
         {t("settings.source")}
       </h2>
@@ -242,7 +242,7 @@ function CollectionsSection({ settings, lr, onChange }: { settings: Settings; lr
   const example = placeLabel({ ...place, group }, root);
 
   return (
-    <section className="card" aria-labelledby="s-coll">
+    <section className="card" data-tour="place" aria-labelledby="s-coll">
       <h2 id="s-coll" className="sec">
         {t("settings.collections")}
       </h2>
@@ -331,7 +331,7 @@ function OffsetsSection({ app, onForgotten }: { app: DiveApp; onForgotten: (key:
   const lines = remembered ? offsetLines(remembered) : [];
 
   return (
-    <section className="card" aria-labelledby="s-offsets">
+    <section className="card" data-tour="offsets" aria-labelledby="s-offsets">
       <h2 id="s-offsets" className="sec">
         {t("settings.offsets")}
       </h2>
@@ -659,6 +659,7 @@ export function SettingsScreen({
   error,
   onChange,
   onForgotten,
+  onToursAgain,
   onBack,
 }: {
   settings: Settings;
@@ -673,6 +674,8 @@ export function SettingsScreen({
   onChange: (patch: Patch) => void;
   /** A camera's remembered clock offset was forgotten (its key). */
   onForgotten: (key: string) => void;
+  /** The guided tours start by themselves again; null when none was seen. */
+  onToursAgain: (() => void) | null;
   /** Back to the screen Settings were opened from. */
   onBack: () => void;
 }) {
@@ -730,6 +733,11 @@ export function SettingsScreen({
               ]}
               onChange={(appearance) => onChange({ appearance })}
             />
+          </Row>
+          <Row title={t("settings.tours")} hint={t("settings.toursHint")}>
+            <button type="button" className="btn btn-s" disabled={!onToursAgain} onClick={() => onToursAgain?.()}>
+              {t("settings.toursAgain")}
+            </button>
           </Row>
           <Row title={t("settings.depth")} hint={t("settings.unitsHint")}>
             <Segmented

@@ -7,6 +7,7 @@ mod files;
 mod lightroom;
 mod settings;
 mod tag;
+mod tours;
 mod update;
 
 // For the contract test (tests/apply_contract.rs).
@@ -65,6 +66,8 @@ pub fn run() {
             collections::suggest_offsets,
             collections::apply_collections,
             collections::collection_sets,
+            tours::seen_tours,
+            tours::save_seen_tours,
             update::update_status,
             update::check_update,
             update::dismiss_update,

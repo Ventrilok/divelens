@@ -21,7 +21,7 @@ export function DivePreview({ rows, outside }: { rows: PreviewRow[]; outside: Ou
     <div className="clocks-preview">
       <section className="card coll-table" aria-labelledby="h-dives">
         <h2 id="h-dives">{t("coll.byDive")}</h2>
-        <div className="coll-table-scroll">
+        <div className="coll-table-scroll" data-tour="preview">
           <table className="tbl">
             <thead>
               <tr>

@@ -71,7 +71,7 @@ Enthält Ihr MacDive- oder BlueDive-Logbuch die Tauchgänge mehrerer Taucher, fr
 
 ### Das Fenster
 
-- **Oben**: links Dive Lens; rechts öffnet das Zahnrad die **Einstellungen** (Abschnitt 9). Das Zahnrad ist ausgegraut, während Dive Lens in Lightroom schreibt.
+- **Oben**: links Dive Lens; rechts startet das **?** die Führung durch den Bildschirm, und das Zahnrad öffnet die **Einstellungen** (Abschnitt 9). Beide sind ausgegraut, während Dive Lens in Lightroom schreibt.
 - **Unten** die Statusleiste. Links Lightroom:
   - **Lightroom verbunden**, **Lightroom nicht verbunden** oder **Lightroom neu starten**;
   - **Katalog:** der Name des in Lightroom geöffneten Katalogs;
@@ -80,6 +80,12 @@ Enthält Ihr MacDive- oder BlueDive-Logbuch die Tauchgänge mehrerer Taucher, fr
 - Rechts in der Statusleiste Ihr Logbuch: **Logbuch-App:** MacDive, Subsurface oder BlueDive; **Taucher:** der Taucher, dessen Tauchgänge angezeigt werden (nur MacDive und BlueDive; nicht angezeigt, wenn das Logbuch keinen Taucher enthält); und **Tauchgänge im Logbuch:** wie viele Tauchgänge angezeigt werden. Solange Dive Lens nach dem Taucher fragt, fehlen der Taucher und die Zahl der Tauchgänge.
 
 Meldet die Statusleiste **Lightroom nicht verbunden**, kann nichts geschrieben werden: Prüfen Sie, ob Lightroom geöffnet und das Zusatzmodul im Zusatzmodul-Manager aktiviert ist. Meldet sie **Lightroom neu starten**, wurde Dive Lens aktualisiert, während Lightroom geöffnet war: Beenden Sie Lightroom und starten Sie es neu.
+
+### Die Führungen
+
+Wenn Sie einen Schritt des Ablaufs zum ersten Mal erreichen, stellt ihn eine kurze Führung vor: Der Bildschirm wird dunkler, ein Bereich bleibt hell, und eine Sprechblase daneben sagt, was Sie dort tun können. **Weiter** und **Zurück** wechseln zwischen den Sprechblasen; **Fertig**, auf der letzten, schließt die Führung, und dieser Schritt zeigt sie nicht mehr von selbst. **Überspringen** oder die Taste **Esc** beendet die automatischen Führungen aller Schritte.
+
+Um eine Führung noch einmal zu sehen, klicken Sie oben auf das **?**, bei jedem Schritt oder in den Einstellungen, wo keine Führung von selbst startet. Es funktioniert ohne Internet. Ihre Auswahl ändert sich während einer Führung nicht. Das **?** ist ausgegraut, wenn es nichts zu zeigen gibt: während das Logbuch gelesen oder die Fotos gesucht werden, auf einem Fehlerbildschirm und bei „Welcher Taucher?“.
 
 ### Welcher Taucher?
 
@@ -390,6 +396,7 @@ Jede Änderung wird sofort gespeichert.
 **Anzeige**
 - **Sprache**: standardmäßig die des Systems. Die Menüs und Felder in Lightroom folgen der Sprache von Lightroom.
 - **Erscheinungsbild**: Automatisch folgt dem hellen oder dunklen Modus des Systems; Hell und Dunkel legen ihn fest.
+- **Führungen**: Mit **Erneut zeigen** starten die Führungen der fünf Schritte wieder von selbst, wenn Sie den jeweiligen Schritt das nächste Mal erreichen. Die Schaltfläche ist ausgegraut, solange keine Führung gesehen wurde.
 - **Tiefe** und **Temperatur**: **Wie MacDive** / **Wie Subsurface** / **Wie BlueDive** (die in dieser Anwendung gewählten Einheiten) oder fest auf Meter / Fuß und °C / °F. Sie gelten in der App und für die in die Fotos geschriebenen Daten. Die GPS-Höhe ist immer in Metern (Abschnitt 6).
 
 **Sammlungen**
@@ -405,7 +412,7 @@ Jede Änderung wird sofort gespeichert.
 
 **Sicherung der Einstellungen**
 - **Exportieren oder importieren**: um Ihre Einstellungen auf einem anderen Computer oder nach einer Neuinstallation wiederzubekommen.
-- **Exportieren…** speichert sie in einer Datei, „Dive Lens Einstellungen.json“ genannt, sofern Sie keinen anderen Namen wählen. Die Datei enthält: die Tauchanwendung, den Speicherort des Logbuchs und den Namen des gewählten Tauchers jeder Anwendung, Sprache, Erscheinungsbild, Einheiten, den Ablageort der Sammlungen, die automatische Suche nach Updates und die Protokollstufe. Die für jede Kamera gemerkten Zeitversätze sind nicht darin: Sie bleiben auf diesem Computer.
+- **Exportieren…** speichert sie in einer Datei, „Dive Lens Einstellungen.json“ genannt, sofern Sie keinen anderen Namen wählen. Die Datei enthält: die Tauchanwendung, den Speicherort des Logbuchs und den Namen des gewählten Tauchers jeder Anwendung, Sprache, Erscheinungsbild, Einheiten, den Ablageort der Sammlungen, die automatische Suche nach Updates und die Protokollstufe. Die für jede Kamera gemerkten Zeitversätze und die bereits gesehenen Führungen sind nicht darin: Sie bleiben auf diesem Computer.
 - **Importieren…** fragt, bevor etwas geändert wird: **Ersetzen** setzt die Einstellungen der Datei an die Stelle aller Einstellungen dieses Bildschirms, **Abbrechen** lässt sie, wie sie sind.
 - Ist das Logbuch der Datei nicht auf diesem Computer, meldet Dive Lens es und behält seinen Speicherort, bis Sie den richtigen wählen (**Wählen…**, oder **Datei wählen…** / **Ordner wählen…** für Subsurface). Ist der in **Ablegen in** gewählte Sammlungssatz nicht in diesem Katalog, meldet Schritt 4 es, solange **Sammlungen erstellen** angekreuzt ist: Wählen Sie in den Einstellungen einen anderen Ort.
 - Eine Datei von einem Mac, der MacDive oder BlueDive verwendet, unter Windows importiert: Dive Lens verwendet Subsurface, die dort verfügbare Anwendung, und behält den Speicherort von MacDive oder BlueDive: Diese Einstellungen, erneut exportiert und auf einem Mac importiert, verwenden dort weiterhin dieselbe Anwendung.

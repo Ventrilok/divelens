@@ -228,7 +228,7 @@ export function ReviewStep({
               <Icon name="back" />
               {t("coll.back")}
             </button>
-            <button type="button" className="btn btn-p" disabled={!canApply(input, writing)} onClick={apply}>
+            <button type="button" className="btn btn-p" data-tour="apply" disabled={!canApply(input, writing)} onClick={apply}>
               {tn("tag.apply", applyCount(input))}
               <Icon name="arrow" />
             </button>
@@ -252,7 +252,7 @@ export function ReviewStep({
         onOpenSettings={onOpenSettings}
       />
 
-      <section className="card review-know" aria-labelledby="h-know">
+      <section className="card review-know" data-tour="know" aria-labelledby="h-know">
         <h2 id="h-know">{t("journey.know.title")}</h2>
         {knowLines(input).map((l, n) => (
           <KnowLine key={n} text={l.text} warn={l.warn} />

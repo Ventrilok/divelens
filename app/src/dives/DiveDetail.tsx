@@ -127,7 +127,7 @@ export function DiveDetail({
   const gps = formatGps(dive.site.lat, dive.site.lon);
   const label = dive.number !== null ? t("detail.label", { n: dive.number }) : t("detail.labelNoNumber");
   return (
-    <aside className="card detail" aria-label={label}>
+    <aside className="card detail" data-tour="dive" aria-label={label}>
       <div className="detail-head">
         <span className="lbl">
           {label}

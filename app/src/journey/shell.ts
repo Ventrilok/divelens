@@ -2,9 +2,11 @@
 // are mounted once for the whole journey, and what the step strip allows.
 // Pure, so that each binding is tested at each step of each path.
 
-import type { Dive } from "../types";
+import { JOURNEY_TOURS, type TourScreen } from "../tour/tours";
+import type { Camera, Dive, Period } from "../types";
+import { selectionCards, type Lr, type SelectionShown } from "./clocks";
 import { chosenDive, type Applied } from "./rules";
-import type { Journey, Step } from "./state";
+import type { Journey, Path, Step } from "./state";
 
 /**
  * The dives the catalog path's photo search looks for: those ticked, at steps 3 and 4
@@ -50,4 +52,41 @@ export interface Written {
 /** What the summary shows: what this run wrote; nothing once a run starts again. */
 export function appliedFor(written: Written | null, j: Journey): Applied | null {
   return written && written.run === j.run ? written.applied : null;
+}
+
+/** Where the diver is in the journey, for the guided tours. */
+export interface TourPlace {
+  screen: TourScreen;
+  path: Path | null;
+  /** The step shows its content, without an error or a warning in its place: its tour may start by itself. */
+  ready: boolean;
+  /** The step shows nothing a tour could light. */
+  empty: boolean;
+}
+
+export function tourPlace(
+  j: Journey,
+  now: {
+    lr: Lr;
+    dives: Dive[];
+    /** Why the journey started again, shown at step 1. */
+    notice: string | null;
+    catalog: { cameras: Camera[]; period: Period | null };
+    selection: SelectionShown;
+    /** The summary has something to show. */
+    applied: boolean;
+  },
+): TourPlace {
+  const { lr, catalog } = now;
+  const onCatalog = j.path === "catalog";
+  const cards = onCatalog ? catalog.cameras.length > 0 : selectionCards(now.selection, lr) !== null;
+  const ready = {
+    1: now.notice === null,
+    2: now.dives.length > 0,
+    3: lr.connected && cards,
+    4: lr.connected,
+    5: now.applied,
+  }[j.step];
+  // The catalog's clocks show only once the photos are found.
+  return { screen: JOURNEY_TOURS[j.step - 1], path: j.path, ready, empty: j.step === 3 && onCatalog && !catalog.period };
 }

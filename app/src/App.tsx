@@ -13,6 +13,7 @@ import {
   onSettingsChanged,
   onShowScreen,
   onUpdateStatus,
+  saveSeenTours,
   updateSettings,
   updateStatus,
 } from "./api";
@@ -26,9 +27,12 @@ import { StatusBar } from "./ui/AppStatusBar";
 import { lang, setLanguage, t, type Key } from "./i18n";
 import { setAppearance } from "./ui/theme";
 import { Journey } from "./journey/Journey";
+import type { TourPlace } from "./journey/shell";
 import { SettingsScreen, type LogState } from "./settings/SettingsScreen";
 import { SourceError } from "./settings/SourceError";
 import { WhichDiver } from "./settings/WhichDiver";
+import { onScreen, Tour, toursWork } from "./tour/Tour";
+import { bubblesOf, JOURNEY_TOURS, startsAlone, type Bubble, type TourScreen } from "./tour/tours";
 import { UpdateBanner } from "./updates/UpdateBanner";
 import { noticeVersion } from "./updates/updates";
 import type { AppInfo, DiveLog, LightroomStatus, LoadError, Settings, SourceInfo, SourceKind, UpdateStatus } from "./types";
@@ -50,7 +54,10 @@ const offline: LightroomStatus = {
   restartLightroom: false,
 };
 
-function App({ initialSettings }: { initialSettings: Settings }) {
+/** Between a step showing its content for the first time and its tour. */
+const TOUR_DELAY_MS = 500;
+
+function App({ initialSettings, initialToursSeen }: { initialSettings: Settings; initialToursSeen: string[] }) {
   // The journey, or Settings in its place (the journey stays mounted, hidden).
   const [screen, setScreen] = useState<Screen>("journey");
   // Why the journey started again (an action was refused: the dive log
@@ -239,12 +246,58 @@ function App({ initialSettings }: { initialSettings: Settings }) {
   // The log the status bar names: the one read, once it is (the journey's then).
   const log = state.status === "ok" ? journeyLog : null;
 
+  // The guided tours. The screen shown: Settings, or the journey's step while
+  // the journey is not hidden; null for the others, which have no tour.
+  const journeyShows = screen === "journey" && state.status === "ok" && !state.log.chooseDiver;
+  const [place, setPlace] = useState<TourPlace | null>(null);
+  const here: TourScreen | null = screen === "settings" ? "settings" : journeyShows && place ? place.screen : null;
+  const ready = place?.ready ?? false;
+  const [toursSeen, setToursSeen] = useState(initialToursSeen);
+  const [tour, setTour] = useState<{ screen: TourScreen; bubbles: Bubble[] } | null>(null);
+  const helpButton = useRef<HTMLButtonElement>(null);
+  // The visit under way: a tour is offered once in it, whatever comes and goes on the screen.
+  const visit = useRef<{ screen: TourScreen | null; offered: boolean }>({ screen: null, offered: false });
+  const playTour = () => {
+    if (!here) return;
+    // An open filter panel closes, as on any click outside it.
+    document.dispatchEvent(new MouseEvent("mousedown"));
+    const bubbles = onScreen(bubblesOf(here, place?.path ?? null));
+    if (bubbles.length === 0) return;
+    visit.current.offered = true;
+    setTour({ screen: here, bubbles });
+  };
+  useEffect(() => {
+    if (visit.current.screen !== here) {
+      // The screen changed under the tour: closed, not seen.
+      visit.current = { screen: here, offered: false };
+      setTour(null);
+    }
+    if (!toursWork || !startsAlone({ screen: here, ready, seen: toursSeen, offered: visit.current.offered })) return;
+    // The diver sees the screen first. Meanwhile, the "?" may have played the tour, or Apply been clicked.
+    const wait = setTimeout(() => {
+      if (!visit.current.offered && !writingNow.current) playTour();
+    }, TOUR_DELAY_MS);
+    return () => clearTimeout(wait);
+  }, [here, ready, toursSeen]);
+  const keepSeen = (seen: string[]) => {
+    setToursSeen(seen);
+    saveSeenTours(seen).catch((e: unknown) => console.error("tours seen not saved", e));
+  };
+  const closeTour = (seen: readonly TourScreen[]) => {
+    setTour(null);
+    const all = [...new Set([...toursSeen, ...seen])];
+    if (all.length > toursSeen.length) keepSeen(all);
+  };
+
   // A change of language shows every text again in the new one; the journey
   // is not mounted again, so that it keeps its step and its choices (spec F2).
   return (
     <div className="app">
       <Header
         key={`header-${lang}`}
+        onHelp={playTour}
+        helpDisabled={!toursWork || writing || journeyWriting || !here || (here !== "settings" && place!.empty)}
+        helpRef={helpButton}
         onSettings={() => (screen === "settings" ? closeSettings() : openSettings())}
         settingsDisabled={writing || journeyWriting}
         inSettings={screen === "settings"}
@@ -269,6 +322,7 @@ function App({ initialSettings }: { initialSettings: Settings }) {
             error={saveError}
             onChange={change}
             onForgotten={onForgotten}
+            onToursAgain={toursSeen.length > 0 ? () => keepSeen([]) : null}
             onBack={closeSettings}
           />
         )}
@@ -285,7 +339,7 @@ function App({ initialSettings }: { initialSettings: Settings }) {
         )}
         {/* Hidden, not unmounted, while Settings show, the log is read again or "Which diver?" shows. Choices survive Settings and a new read of the same log. */}
         {journeyLog && (
-          <div className="journey" hidden={screen === "settings" || state.status !== "ok" || state.log.chooseDiver}>
+          <div className="journey" hidden={!journeyShows}>
             <Journey
               log={journeyLog}
               lr={lr}
@@ -295,6 +349,7 @@ function App({ initialSettings }: { initialSettings: Settings }) {
               onDismissNotice={dismissNotice}
               onOpenSettings={openSettings}
               onWriting={setJourneyWriting}
+              onPlace={setPlace}
               menu={menu}
               logChanges={logChanges}
               forgotten={forgotten}
@@ -303,6 +358,16 @@ function App({ initialSettings }: { initialSettings: Settings }) {
         )}
       </div>
       <StatusBar key={`status-${lang}`} lr={lr} log={log} />
+      {tour && tour.screen === here && (
+        <Tour
+          key={here}
+          bubbles={tour.bubbles}
+          returnFocus={helpButton}
+          onSkip={() => closeTour(JOURNEY_TOURS)}
+          onDone={() => closeTour(here === "settings" ? [] : [here])}
+          onClosed={() => setTour(null)}
+        />
+      )}
     </div>
   );
 }

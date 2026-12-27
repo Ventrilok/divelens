@@ -21,6 +21,7 @@ The system as built, and the decisions that still constrain it. Update this page
 - Lightroom menus are shortcuts that open the app: "Open Dive Lens…" in Library › Plug-in Extras (the journey, step 1, with or without a selection) and "Dive Lens Settings…" in Help › Plug-in Extras. Choosing a menu while the app is open brings its window forward on the screen asked for.
 - Lightroom's Plug-in Manager shows the version, the link state, "Open Dive Lens", "Open Settings", and links to the website and to GitHub.
 - The app follows the Lightroom selection live. Nothing is written to the catalog before the diver clicks Apply. If the link is lost (Lightroom closed, plug-in reloaded), the app says so and disables Apply.
+- Guided tours: a tour of a few bubbles per screen (`app/src/tour/`). On the five steps it starts by itself the first time the step shows its content; in Settings, only with the "?" of the header. A bubble lights the element marked `data-tour` with its zone; a bubble whose zone is not on the screen is left out. It is the browser's modal dialog: a web view without one has no tour, and the "?" is greyed.
 - The link protocol number is raised on both sides together. A plug-in on an older protocol than the app shows as "Restart Lightroom", not as disconnected.
 
 ## Packaging, installation and releases
@@ -140,8 +141,9 @@ Altitude ("Copy depth to GPS altitude"):
 ## Settings
 
 - One readable JSON file with a version number, in the app's settings folder (decided by the app id). Each change is saved at once.
-- Export and import: the settings file itself. Import replaces the current settings after confirmation; a file without a version number is refused; unknown settings are ignored; a missing dive log keeps its path and is reported, never silently replaced. Not exported: remembered clock offsets, the surface margin, the fact that 0.x settings were taken over.
+- Export and import: the settings file itself. Import replaces the current settings after confirmation; a file without a version number is refused; unknown settings are ignored; a missing dive log keeps its path and is reported, never silently replaced. Not exported: remembered clock offsets, the surface margin, the guided tours seen, the fact that 0.x settings were taken over.
 - Remembered clock offsets: one file per dive application. Settings lists them and "Forget" removes one at once. A file is never half written; an unreadable one counts as empty.
+- Guided tours seen: `tours-seen.json`, a list of screens; "Skip" adds the five steps, "Show them again" in Settings empties it. Apart from the settings file, where an older stable version would drop the field on its next save and an import would replace it. An unreadable file counts as empty.
 - Changing the dive log in Settings resets the journey.
 
 ## Logs, reporting and privacy
