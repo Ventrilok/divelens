@@ -1,11 +1,11 @@
 // The links to the user guide: their address, a real section in each
-// language, and when the "?" opens the guide in place of a tour.
+// language, and which one the "?" opens.
 import { beforeEach, describe, expect, it } from "vitest";
 import de from "../../../docs/user/de.md?raw";
 import en from "../../../docs/user/en.md?raw";
 import fr from "../../../docs/user/fr.md?raw";
 import { setLanguage, t, type Lang } from "../i18n";
-import { guideInsteadOfTour, guideUrl, type GuidePlace } from "./guide";
+import { guidePlace, guideUrl, type GuidePlace } from "./guide";
 import { JOURNEY_TOURS } from "./tours";
 
 beforeEach(() => setLanguage("en"));
@@ -29,23 +29,17 @@ describe("guideUrl", () => {
   });
 });
 
-describe("guideInsteadOfTour: what the \"?\" opens", () => {
-  const step = { logFailed: false, chooseDiver: false, here: "dives" as const, toursWork: true };
-  it("the tour, where there is one", () => {
-    expect(guideInsteadOfTour(step)).toBeNull();
+describe("guidePlace: the section the \"?\" opens", () => {
+  it("that of the screen shown, Settings too when the dive log behind is in error", () => {
+    expect(guidePlace("dives", false, false)).toBe("dives");
+    expect(guidePlace("settings", true, false)).toBe("settings");
+    expect(guidePlace("settings", false, true)).toBe("settings");
   });
-  it("the guide, on a screen that blocks the journey", () => {
-    expect(guideInsteadOfTour({ ...step, here: null, logFailed: true })).toBe("troubleshooting");
-    expect(guideInsteadOfTour({ ...step, here: null, chooseDiver: true })).toBe("whichDiver");
+  it("the one that helps, on a screen that blocks the journey", () => {
+    expect(guidePlace(null, true, false)).toBe("troubleshooting");
+    expect(guidePlace(null, false, true)).toBe("whichDiver");
   });
-  it("the tour of Settings, whatever the dive log behind", () => {
-    expect(guideInsteadOfTour({ ...step, here: "settings", logFailed: true })).toBeNull();
-    expect(guideInsteadOfTour({ ...step, here: "settings", chooseDiver: true })).toBeNull();
-  });
-  it("the guide at the current screen, on a system that cannot show a tour", () => {
-    expect(guideInsteadOfTour({ ...step, toursWork: false })).toBe("dives");
-  });
-  it("nothing while the dive log is read", () => {
-    expect(guideInsteadOfTour({ ...step, here: null, toursWork: false })).toBeNull();
+  it("none while the dive log is read", () => {
+    expect(guidePlace(null, false, false)).toBeNull();
   });
 });

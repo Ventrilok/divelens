@@ -71,7 +71,7 @@ Enthält Ihr MacDive- oder BlueDive-Logbuch die Tauchgänge mehrerer Taucher, fr
 
 ### Das Fenster
 
-- **Oben**: links Dive Lens; rechts startet das **?** die Führung durch den Bildschirm, und das Zahnrad öffnet die **Einstellungen** (Abschnitt 9). Beide sind ausgegraut, während Dive Lens in Lightroom schreibt.
+- **Oben**: links Dive Lens; rechts startet der Kompass die Führung durch den Bildschirm, das **?** öffnet dieses Handbuch in Ihrem Browser, im Abschnitt zum Bildschirm, und das Zahnrad öffnet die **Einstellungen** (Abschnitt 9). Kompass und Zahnrad sind ausgegraut, während Dive Lens in Lightroom schreibt.
 - **Unten** die Statusleiste. Links Lightroom:
   - **Lightroom verbunden**, **Lightroom nicht verbunden** oder **Lightroom neu starten**;
   - **Katalog:** der Name des in Lightroom geöffneten Katalogs;
@@ -83,9 +83,9 @@ Meldet die Statusleiste **Lightroom nicht verbunden**, kann nichts geschrieben w
 
 ### Die Führungen
 
-Wenn Sie einen Schritt des Ablaufs zum ersten Mal erreichen, stellt ihn eine kurze Führung vor: Der Bildschirm wird dunkler, ein Bereich bleibt hell, und eine Sprechblase daneben sagt, was Sie dort tun können. **Weiter** und **Zurück** wechseln zwischen den Sprechblasen; **Fertig**, auf der letzten, schließt die Führung, und dieser Schritt zeigt sie nicht mehr von selbst. Die letzte Sprechblase enthält außerdem den Link **Das ganze Benutzerhandbuch auf GitHub**: Er öffnet dieses Handbuch in Ihrem Browser, im Abschnitt zum Bildschirm, und die Führung bleibt geöffnet. **Überspringen** oder die Taste **Esc** beendet die automatischen Führungen aller Schritte.
+Wenn Sie einen Schritt des Ablaufs zum ersten Mal erreichen, stellt ihn eine kurze Führung vor: Der Bildschirm wird dunkler, ein Bereich bleibt hell, und eine Sprechblase daneben sagt, was Sie dort tun können. **Weiter** und **Zurück** wechseln zwischen den Sprechblasen; **Fertig**, auf der letzten, schließt die Führung, und dieser Schritt zeigt sie nicht mehr von selbst. **Überspringen** oder die Taste **Esc** beendet die automatischen Führungen aller Schritte.
 
-Um eine Führung noch einmal zu sehen, klicken Sie oben auf das **?**, bei jedem Schritt oder in den Einstellungen, wo keine Führung von selbst startet. Die Führungen funktionieren ohne Internet, das Handbuch nicht. Ihre Auswahl ändert sich während einer Führung nicht. Das **?** ist ausgegraut, wenn es nichts zu zeigen gibt (während das Logbuch gelesen oder die Fotos gesucht werden) und während Dive Lens in Lightroom schreibt. Kann das Logbuch nicht gelesen werden, und bei „Welcher Taucher?“, gibt es keine Führung: Das **?** öffnet dieses Handbuch im passenden Abschnitt.
+Um eine Führung noch einmal zu sehen, klicken Sie oben auf den Kompass, bei jedem Schritt oder in den Einstellungen, wo keine Führung von selbst startet. Die Führungen funktionieren ohne Internet, das Handbuch nicht. Ihre Auswahl ändert sich während einer Führung nicht. Der Kompass ist ausgegraut, wenn es nichts zu zeigen gibt: während das Logbuch gelesen oder die Fotos gesucht werden, wenn das Logbuch nicht gelesen werden kann, und bei „Welcher Taucher?“. Auf diesen beiden Bildschirmen öffnet das **?** dieses Handbuch im passenden Abschnitt.
 
 ### Welcher Taucher?
 

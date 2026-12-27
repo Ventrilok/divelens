@@ -19,15 +19,9 @@ export async function openGuide(place: GuidePlace): Promise<void> {
   await openUrl(guideUrl(version, place));
 }
 
-/** Where the "?" opens the guide because the screen has no tour to play; null: it plays the tour, if any. */
-export function guideInsteadOfTour(o: {
-  /** The screen shown, when it has a tour. */
-  here: TourScreen | null;
-  logFailed: boolean;
-  chooseDiver: boolean;
-  toursWork: boolean;
-}): GuidePlace | null {
-  if (o.here) return o.toursWork ? null : o.here;
-  if (o.logFailed) return "troubleshooting";
-  return o.chooseDiver ? "whichDiver" : null;
+/** The section the "?" opens; `here`: the screen shown, when it has a tour. Null while the dive log is read. */
+export function guidePlace(here: TourScreen | null, logFailed: boolean, chooseDiver: boolean): GuidePlace | null {
+  if (here) return here;
+  if (logFailed) return "troubleshooting";
+  return chooseDiver ? "whichDiver" : null;
 }

@@ -452,20 +452,20 @@ This test writes nothing.
 1. **Library › Plug-in Extras › Open Dive Lens…**. Follow the tour of Scope with the keyboard alone (**Enter**, **Tab**), to **Done**.
 2. Choose **Entire catalog**, then **Next**. During the tour of Dives, in Lightroom, **Library › Plug-in Extras › Open Dive Lens…**.
 3. **Next**. Follow the tour of Dives to **Done**, tick dives 101 and 102, then **Next**. At Clocks, once the photos are found, press **Escape** in the first bubble.
-4. **Next**. At Review & Apply, click the **?** and follow the tour to **Done**. Then **Apply to 5 photos**.
-5. On the summary, click the **?** and follow the tour. Open Settings with the gear, click the **?** there, go to the last bubble and click **The whole guide on GitHub**. Back in Dive Lens, **Done**.
-6. Drag the window to its smallest size. [Selection path with dive 101](#shortcuts-used-in-the-steps), clicking the **?** on each step, in the light then the dark appearance. During one tour, make the window larger.
+4. **Next**. At Review & Apply, click the compass and follow the tour to **Done**. Then **Apply to 5 photos**.
+5. On the summary, click the compass and follow the tour. Open Settings with the gear, and click the compass there. Follow the tour, then click the **?**.
+6. Drag the window to its smallest size. [Selection path with dive 101](#shortcuts-used-in-the-steps), clicking the compass on each step, in the light then the dark appearance. During one tour, make the window larger.
 7. Quit Dive Lens and open it again.
 8. **Settings › Display › Guided tours**: click **Show them again**, then **Back**. Press **Escape**.
 9. Reset: make the window large again, then a [clean start](#clean-start).
 
 **Expected**
 
-- After step 1: the tour started by itself, with four bubbles; closed, the **?** has the focus.
+- After step 1: the tour started by itself, with four bubbles; closed, the compass has the focus.
 - After step 2: the tour of Dives closes and Scope shows, without a tour.
-- After step 3: the tour of Dives started again. At Clocks, the **?** is greyed while the photos are looked for, and the tour starts once the camera cards show. **Escape** closes it.
-- After step 4: no tour starts by itself at Review & Apply. The **?** and the gear are greyed during the write.
-- After step 5: no tour started by itself on the summary nor in Settings. In Settings, three bubbles: dive log, collections, remembered clock offsets. The last bubble of each tour has the link **The whole guide on GitHub**; it opens the browser on the guide of the installed version, in the app's language, at "Settings", and the tour stays open. (A version not published yet has no guide on GitHub: check the address only.)
+- After step 3: the tour of Dives started again. At Clocks, the compass is greyed while the photos are looked for, and the tour starts once the camera cards show. **Escape** closes it.
+- After step 4: no tour starts by itself at Review & Apply. The compass and the gear are greyed during the write; the **?** is not.
+- After step 5: no tour started by itself on the summary nor in Settings. In Settings, three bubbles: dive log, collections, remembered clock offsets. The **?** opens the browser on the guide of the installed version, in the app's language, at "Settings". (A version not published yet has no guide on GitHub: check the address only.)
 - After step 6: on Dives and Clocks, the bubbles speak of one dive, not several. On every bubble, the lit zone is in view, the bubble is whole inside the window and does not hide what it explains; both follow when the window changes size.
 - After step 7: no tour starts by itself.
 - After step 8: the button is greyed once clicked; back at Scope, its tour starts by itself.
@@ -1066,7 +1066,7 @@ This test writes nothing.
 
 **Expected**
 
-- After step 4: a screen "Subsurface dive log not found", with the copy's former path, the buttons **Choose a file…** and **Choose a folder…**, and no **Try again**. The **?** opens the browser on the user guide, at "Troubleshooting".
+- After step 4: a screen "Subsurface dive log not found", with the copy's former path, the buttons **Choose a file…** and **Choose a folder…**, and no **Try again**. The compass is greyed; the **?** opens the browser on the user guide, at "Troubleshooting".
 - After step 5: step 1 of the journey.
 
 #### SET-02 · Check for updates

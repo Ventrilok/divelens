@@ -2,7 +2,8 @@
 // exactly these keys, or the build fails.
 
 export const en = {
-  "nav.help": "Help on this screen",
+  "nav.tour": "Guided tour of this screen",
+  "nav.guide": "User guide, on GitHub",
   "nav.settings": "Settings",
   "lr.disconnected": "Lightroom not connected",
   "lr.disconnectedHint": "Open Lightroom Classic with the Dive Lens plug-in.",
@@ -363,7 +364,6 @@ export const en = {
   "tour.rank": "{n} of {total}",
   "tour.skip": "Skip",
   "tour.done": "Done",
-  "tour.guide": "The whole guide on GitHub",
   "tour.steps.title": "Five steps, no risk",
   "tour.steps.text": "Dive Lens writes nothing in Lightroom before step 4, when you click \"Apply\".",
   "tour.catalog.title": "For a trip",

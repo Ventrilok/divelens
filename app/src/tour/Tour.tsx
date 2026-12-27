@@ -44,7 +44,6 @@ export function BubbleCard({
   onBack,
   onNext,
   onDone,
-  onGuide,
 }: {
   bubble: Bubble;
   rank: number;
@@ -55,7 +54,6 @@ export function BubbleCard({
   onBack: () => void;
   onNext: () => void;
   onDone: () => void;
-  onGuide: () => void;
 }) {
   const last = rank === total;
   return (
@@ -64,11 +62,6 @@ export function BubbleCard({
         <h3 id="tour-title">{t(bubble.title)}</h3>
         <p id="tour-text">{t(bubble.text)}</p>
       </div>
-      {last && (
-        <button type="button" className="link tour-guide" onClick={onGuide}>
-          {t("tour.guide")}
-        </button>
-      )}
       <div className="tour-foot">
         <span id="tour-rank" className="cnt" aria-live="polite">{t("tour.rank", { n: rank, total })}</span>
         {!last && (
@@ -94,7 +87,6 @@ export function Tour({
   returnFocus,
   onSkip,
   onDone,
-  onGuide,
   onClosed,
 }: {
   /** Those on the screen when the tour starts, at least one. */
@@ -103,8 +95,6 @@ export function Tour({
   returnFocus: RefObject<HTMLButtonElement | null>;
   onSkip: () => void;
   onDone: () => void;
-  /** Opens the user guide; the tour stays open. */
-  onGuide: () => void;
   /** The lit zone is gone: closed, not seen. */
   onClosed: () => void;
 }) {
@@ -177,7 +167,6 @@ export function Tour({
           onBack={() => setI(i - 1)}
           onNext={() => setI(i + 1)}
           onDone={onDone}
-          onGuide={onGuide}
         />
       </div>
     </dialog>

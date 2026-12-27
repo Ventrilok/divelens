@@ -4,7 +4,8 @@
 import type { Key } from "./en";
 
 export const fr: Record<Key, string> = {
-  "nav.help": "Aide sur cet écran",
+  "nav.tour": "Visite guidée de cet écran",
+  "nav.guide": "Guide d'utilisation, sur GitHub",
   "nav.settings": "Réglages",
   "lr.disconnected": "Lightroom déconnecté",
   "lr.disconnectedHint": "Ouvrez Lightroom Classic avec le module Dive Lens.",
@@ -365,7 +366,6 @@ export const fr: Record<Key, string> = {
   "tour.rank": "{n} sur {total}",
   "tour.skip": "Passer",
   "tour.done": "Terminé",
-  "tour.guide": "Tout le guide sur GitHub",
   "tour.steps.title": "Cinq étapes, sans risque",
   "tour.steps.text": "Dive Lens n'écrit rien dans Lightroom avant l'étape 4, quand vous cliquez sur «\u00a0Appliquer\u00a0».",
   "tour.catalog.title": "Pour un voyage",

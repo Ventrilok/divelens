@@ -31,7 +31,7 @@ import type { TourPlace } from "./journey/shell";
 import { SettingsScreen, type LogState } from "./settings/SettingsScreen";
 import { SourceError } from "./settings/SourceError";
 import { WhichDiver } from "./settings/WhichDiver";
-import { guideInsteadOfTour, openGuide } from "./tour/guide";
+import { guidePlace, openGuide } from "./tour/guide";
 import { onScreen, Tour, toursWork } from "./tour/Tour";
 import { bubblesOf, JOURNEY_TOURS, startsAlone, type Bubble, type TourScreen } from "./tour/tours";
 import { UpdateBanner } from "./updates/UpdateBanner";
@@ -248,21 +248,15 @@ function App({ initialSettings, initialToursSeen }: { initialSettings: Settings;
   const log = state.status === "ok" ? journeyLog : null;
 
   // The guided tours. The screen shown: Settings, or the journey's step while
-  // the journey is not hidden; null for the others, which have no tour:
-  // there, the "?" opens the user guide.
+  // the journey is not hidden; null for the others, which have no tour.
   const journeyShows = screen === "journey" && state.status === "ok" && !state.log.chooseDiver;
   const [place, setPlace] = useState<TourPlace | null>(null);
   const here: TourScreen | null = screen === "settings" ? "settings" : journeyShows && place ? place.screen : null;
   const ready = place?.ready ?? false;
-  const guide = guideInsteadOfTour({
-    here,
-    logFailed: state.status === "error",
-    chooseDiver: state.status === "ok" && state.log.chooseDiver,
-    toursWork,
-  });
+  const guide = guidePlace(here, state.status === "error", state.status === "ok" && state.log.chooseDiver);
   const [toursSeen, setToursSeen] = useState(initialToursSeen);
   const [tour, setTour] = useState<{ screen: TourScreen; bubbles: Bubble[] } | null>(null);
-  const helpButton = useRef<HTMLButtonElement>(null);
+  const tourButton = useRef<HTMLButtonElement>(null);
   // The visit under way: a tour is offered once in it, whatever comes and goes on the screen.
   const visit = useRef<{ screen: TourScreen | null; offered: boolean }>({ screen: null, offered: false });
   const playTour = () => {
@@ -281,7 +275,7 @@ function App({ initialSettings, initialToursSeen }: { initialSettings: Settings;
       setTour(null);
     }
     if (!toursWork || !startsAlone({ screen: here, ready, seen: toursSeen, offered: visit.current.offered })) return;
-    // The diver sees the screen first. Meanwhile, the "?" may have played the tour, or Apply been clicked.
+    // The diver sees the screen first. Meanwhile, the header's button may have played the tour, or Apply been clicked.
     const wait = setTimeout(() => {
       if (!visit.current.offered && !writingNow.current) playTour();
     }, TOUR_DELAY_MS);
@@ -303,9 +297,10 @@ function App({ initialSettings, initialToursSeen }: { initialSettings: Settings;
     <div className="app">
       <Header
         key={`header-${lang}`}
-        onHelp={guide ? () => openGuide(guide) : playTour}
-        helpDisabled={writing || journeyWriting || (here ? here !== "settings" && place!.empty : !guide)}
-        helpRef={helpButton}
+        onTour={playTour}
+        tourDisabled={!toursWork || writing || journeyWriting || !here || (here !== "settings" && place!.empty)}
+        tourRef={tourButton}
+        onGuide={guide && (() => openGuide(guide))}
         onSettings={() => (screen === "settings" ? closeSettings() : openSettings())}
         settingsDisabled={writing || journeyWriting}
         inSettings={screen === "settings"}
@@ -370,10 +365,9 @@ function App({ initialSettings, initialToursSeen }: { initialSettings: Settings;
         <Tour
           key={here}
           bubbles={tour.bubbles}
-          returnFocus={helpButton}
+          returnFocus={tourButton}
           onSkip={() => closeTour(JOURNEY_TOURS)}
           onDone={() => closeTour(here === "settings" ? [] : [here])}
-          onGuide={() => openGuide(here)}
           onClosed={() => setTour(null)}
         />
       )}
