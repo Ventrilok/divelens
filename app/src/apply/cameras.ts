@@ -36,26 +36,57 @@ export function keepOffsets(shown: Record<string, number>, cameras: Camera[]): R
   return Object.fromEntries(cameras.map((c) => [c.key, shown[c.key] ?? c.remembered ?? 0]));
 }
 
-/** Offset as typed in its field: "+4:01", "0:00", "−0:30". */
+/** Offset as its field shows it: "+04:01", "+00:00", "−00:30". */
 export function offsetField(min: number): string {
-  const sign = min < 0 ? MINUS : min > 0 ? "+" : "";
-  const a = Math.abs(min);
-  return `${sign}${Math.floor(a / 60)}:${String(a % 60).padStart(2, "0")}`;
+  return entryText(startEntry(min));
 }
 
-/**
- * Offset typed by the user, in minutes, or null when unreadable:
- * "+4:01", "4:1", "-0:30", "−1:15", "4h01", "4 h", "+4" (hours).
- */
-export function parseOffset(text: string): number | null {
-  const m = text
-    .trim()
-    .replace(/\u2212/g, "-")
-    .match(/^([+-]?)\s*(\d{1,2})\s*(?:(?::|h)\s*(\d{1,2})?)?\s*(?:min)?$/i);
-  if (!m) return null;
-  const minutes = Number(m[3] ?? 0);
-  if (minutes > 59) return null;
-  const value = Number(m[2]) * 60 + minutes;
-  if (value > MAX_OFFSET_MIN) return null;
-  return m[1] === "-" ? -value : value;
+/** An offset being typed: up to two digits for the hours, then for the minutes. */
+export interface OffsetEntry {
+  negative: boolean;
+  hours: string;
+  minutes: string;
+  /** The next digit goes to the minutes. */
+  onMinutes: boolean;
+  /** Nothing typed yet: the next digit replaces the offset shown. */
+  fresh: boolean;
+}
+
+export function startEntry(min: number): OffsetEntry {
+  const a = Math.abs(min);
+  const two = (n: number) => String(n).padStart(2, "0");
+  return { negative: min < 0, hours: two(Math.floor(a / 60)), minutes: two(a % 60), onMinutes: false, fresh: true };
+}
+
+/** The entry once `char` is typed; the same entry when it is refused. */
+export function typeOffset(e: OffsetEntry, char: string): OffsetEntry {
+  if (char === "+") return { ...e, negative: false };
+  if (char === "-" || char === MINUS) return { ...e, negative: true };
+  if (char === ":") return { ...e, minutes: e.fresh ? "" : e.minutes, onMinutes: true, fresh: false };
+  if (!/^[0-9]$/.test(char)) return e;
+  const from = e.fresh ? { ...e, hours: "", minutes: "", onMinutes: false, fresh: false } : e;
+  const next =
+    from.onMinutes || from.hours.length === 2
+      ? { ...from, minutes: from.minutes + char, onMinutes: true }
+      : { ...from, hours: from.hours + char };
+  const refused = next.minutes.length > 2 || Number(next.minutes) > 59 || Math.abs(entryOffset(next)) > MAX_OFFSET_MIN;
+  return refused ? e : next;
+}
+
+/** Backspace: removes the last digit, or every digit when nothing is typed yet. */
+export function eraseOffset(e: OffsetEntry): OffsetEntry {
+  if (e.fresh) return { ...e, hours: "", minutes: "", onMinutes: false, fresh: false };
+  if (e.minutes) return { ...e, minutes: e.minutes.slice(0, -1) };
+  return { ...e, hours: e.hours.slice(0, -1), onMinutes: false };
+}
+
+export function entryText(e: OffsetEntry): string {
+  return `${e.negative ? MINUS : "+"}${e.hours}:${e.minutes}`;
+}
+
+/** The entry in minutes; a missing digit counts as zero. */
+export function entryOffset(e: OffsetEntry): number {
+  const min = Number(e.hours) * 60 + Number(e.minutes);
+  // 0 - min: never −0.
+  return e.negative ? 0 - min : min;
 }

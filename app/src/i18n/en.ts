@@ -172,7 +172,7 @@ export const en = {
   "coll.retry": "Try again",
   "coll.noPhotos": "No photo in the catalog over this period.",
   "coll.clock.title": "Camera clocks",
-  "coll.clock.text": "Difference between each camera's clock and the dive log's. Cameras sorted by name; those to check are in orange.",
+  "coll.clock.text": "Difference between each camera's clock and the dive log's. + if the camera is behind, − if it is ahead. Cameras sorted by name; those to check are in orange.",
   "coll.suggestAll": "Suggest for all",
   "coll.suggest": "Suggest",
   "coll.noSuggestion": "No offset puts a photo of this camera in the dives.",

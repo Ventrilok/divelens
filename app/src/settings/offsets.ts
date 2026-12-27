@@ -14,7 +14,7 @@ export interface OffsetLine {
   name: string;
   /** "no. A1": two bodies of the same model told apart; null without a serial number. */
   serial: string | null;
-  /** "+4:01", "0:00", "−0:30". */
+  /** "+04:01", "+00:00", "−00:30". */
   offset: string;
 }
 
