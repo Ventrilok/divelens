@@ -396,6 +396,7 @@ Jede Änderung wird sofort gespeichert.
 **Anzeige**
 - **Sprache**: standardmäßig die des Systems. Die Menüs und Felder in Lightroom folgen der Sprache von Lightroom.
 - **Erscheinungsbild**: Automatisch folgt dem hellen oder dunklen Modus des Systems; Hell und Dunkel legen ihn fest.
+- **Führungen**: Mit **Erneut zeigen** starten die Führungen der fünf Schritte wieder von selbst, wenn Sie den jeweiligen Schritt das nächste Mal erreichen. Die Schaltfläche ist ausgegraut, solange keine Führung gesehen wurde.
 - **Tiefe** und **Temperatur**: **Wie MacDive** / **Wie Subsurface** / **Wie BlueDive** (die in dieser Anwendung gewählten Einheiten) oder fest auf Meter / Fuß und °C / °F. Sie gelten in der App und für die in die Fotos geschriebenen Daten. Die GPS-Höhe ist immer in Metern (Abschnitt 6).
 
 **Sammlungen**

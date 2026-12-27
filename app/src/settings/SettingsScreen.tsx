@@ -659,6 +659,7 @@ export function SettingsScreen({
   error,
   onChange,
   onForgotten,
+  onToursAgain,
   onBack,
 }: {
   settings: Settings;
@@ -673,6 +674,8 @@ export function SettingsScreen({
   onChange: (patch: Patch) => void;
   /** A camera's remembered clock offset was forgotten (its key). */
   onForgotten: (key: string) => void;
+  /** The guided tours start by themselves again; null when none was seen. */
+  onToursAgain: (() => void) | null;
   /** Back to the screen Settings were opened from. */
   onBack: () => void;
 }) {
@@ -730,6 +733,11 @@ export function SettingsScreen({
               ]}
               onChange={(appearance) => onChange({ appearance })}
             />
+          </Row>
+          <Row title={t("settings.tours")} hint={t("settings.toursHint")}>
+            <button type="button" className="btn btn-s" disabled={!onToursAgain} onClick={() => onToursAgain?.()}>
+              {t("settings.toursAgain")}
+            </button>
           </Row>
           <Row title={t("settings.depth")} hint={t("settings.unitsHint")}>
             <Segmented

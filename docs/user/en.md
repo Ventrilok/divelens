@@ -396,6 +396,7 @@ Every change is saved at once.
 **Display**
 - **Language**: the system's by default. The menus and fields inside Lightroom follow Lightroom's language.
 - **Appearance**: Automatic follows the system's light or dark mode; Light and Dark override it.
+- **Guided tours**: **Show them again** makes the tours of the five steps start by themselves again, the next time you reach each step. The button is greyed while no tour has been seen.
 - **Depth** and **Temperature**: **As MacDive** / **As Subsurface** / **As BlueDive** (the units chosen in that application), or forced to metres / feet and °C / °F. They apply in the app and to the values written on photos. The GPS altitude is always in metres (section 6).
 
 **Collections**

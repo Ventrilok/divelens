@@ -396,6 +396,7 @@ Chaque modification est enregistrée immédiatement.
 **Affichage**
 - **Langue** : par défaut, celle du système. Les menus et les champs dans Lightroom suivent la langue de Lightroom.
 - **Apparence** : Automatique suit le mode clair ou sombre du système ; Clair et Sombre s'imposent.
+- **Visites guidées** : avec **Revoir les visites**, celles des cinq étapes redémarrent d'elles-mêmes, la prochaine fois que vous arrivez à chaque étape. Le bouton est grisé tant qu'aucune visite n'a été vue.
 - **Profondeur** et **Température** : **Comme MacDive** / **Comme Subsurface** / **Comme BlueDive** (les unités choisies dans cette application), ou forcées en mètres / pieds et °C / °F. Elles valent pour l'application et pour les valeurs écrites sur les photos. L'altitude GPS est toujours en mètres (section 6).
 
 **Collections**

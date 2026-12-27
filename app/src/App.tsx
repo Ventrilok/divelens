@@ -279,12 +279,14 @@ function App({ initialSettings, initialToursSeen }: { initialSettings: Settings;
     }, TOUR_DELAY_MS);
     return () => clearTimeout(wait);
   }, [here, ready, toursSeen]);
+  const keepSeen = (seen: string[]) => {
+    setToursSeen(seen);
+    saveSeenTours(seen).catch((e: unknown) => console.error("tours seen not saved", e));
+  };
   const closeTour = (seen: readonly TourScreen[]) => {
     setTour(null);
     const all = [...new Set([...toursSeen, ...seen])];
-    if (all.length === toursSeen.length) return;
-    setToursSeen(all);
-    saveSeenTours(all).catch((e: unknown) => console.error("tours seen not saved", e));
+    if (all.length > toursSeen.length) keepSeen(all);
   };
 
   // A change of language shows every text again in the new one; the journey
@@ -320,6 +322,7 @@ function App({ initialSettings, initialToursSeen }: { initialSettings: Settings;
             error={saveError}
             onChange={change}
             onForgotten={onForgotten}
+            onToursAgain={toursSeen.length > 0 ? () => keepSeen([]) : null}
             onBack={closeSettings}
           />
         )}

@@ -143,7 +143,7 @@ Altitude ("Copy depth to GPS altitude"):
 - One readable JSON file with a version number, in the app's settings folder (decided by the app id). Each change is saved at once.
 - Export and import: the settings file itself. Import replaces the current settings after confirmation; a file without a version number is refused; unknown settings are ignored; a missing dive log keeps its path and is reported, never silently replaced. Not exported: remembered clock offsets, the surface margin, the guided tours seen, the fact that 0.x settings were taken over.
 - Remembered clock offsets: one file per dive application. Settings lists them and "Forget" removes one at once. A file is never half written; an unreadable one counts as empty.
-- Guided tours seen: `tours-seen.json`, a list of screens; "Skip" adds the five steps. Apart from the settings file, where an older stable version would drop the field on its next save and an import would replace it. An unreadable file counts as empty.
+- Guided tours seen: `tours-seen.json`, a list of screens; "Skip" adds the five steps, "Show them again" in Settings empties it. Apart from the settings file, where an older stable version would drop the field on its next save and an import would replace it. An unreadable file counts as empty.
 - Changing the dive log in Settings resets the journey.
 
 ## Logs, reporting and privacy

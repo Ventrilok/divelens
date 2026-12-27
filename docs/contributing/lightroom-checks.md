@@ -456,7 +456,8 @@ This test writes nothing.
 5. On the summary, click the **?** and follow the tour. Open Settings with the gear, and click the **?** there.
 6. Drag the window to its smallest size. [Selection path with dive 101](#shortcuts-used-in-the-steps), clicking the **?** on each step, in the light then the dark appearance. During one tour, make the window larger.
 7. Quit Dive Lens and open it again.
-8. Reset: make the window large again, then a [clean start](#clean-start).
+8. **Settings › Display › Guided tours**: click **Show them again**, then **Back**. Press **Escape**.
+9. Reset: make the window large again, then a [clean start](#clean-start).
 
 **Expected**
 
@@ -467,6 +468,7 @@ This test writes nothing.
 - After step 5: no tour started by itself on the summary nor in Settings. In Settings, three bubbles: dive log, collections, remembered clock offsets.
 - After step 6: on Dives and Clocks, the bubbles speak of one dive, not several. On every bubble, the lit zone is in view, the bubble is whole inside the window and does not hide what it explains; both follow when the window changes size.
 - After step 7: no tour starts by itself.
+- After step 8: the button is greyed once clicked; back at Scope, its tour starts by itself.
 - Nothing ticked, typed or set changes during a tour.
 
 ### Catalog path
