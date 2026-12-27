@@ -88,7 +88,7 @@ export const de: Record<Key, string> = {
   "map.offline": "Karte ohne Internet nicht verfügbar.",
   "map.dataFrom": "Daten von",
   "detail.profileOk": "Tauchprofil vorhanden · Tiefe pro Foto möglich",
-  "detail.noProfile": "Kein Tauchprofil: Tauchgang von Hand eingetragen",
+  "detail.noProfile": "Kein Tauchprofil für diesen Tauchgang",
   "detail.noProfileHint": "Die Fotos erhalten die Tauchgangsdaten und den Ort. Tiefe, Temperatur und Zeit bleiben leer.",
   "detail.profileLoading": "Tauchprofil wird geladen…",
   "detail.profileError": "Das Tauchprofil konnte nicht gelesen werden.",

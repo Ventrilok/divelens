@@ -86,7 +86,7 @@ export const fr: Record<Key, string> = {
   "map.offline": "Carte indisponible sans Internet.",
   "map.dataFrom": "Données",
   "detail.profileOk": "Courbe disponible · profondeur par photo possible",
-  "detail.noProfile": "Pas de courbe : plongée saisie à la main",
+  "detail.noProfile": "Pas de courbe pour cette plongée",
   "detail.noProfileHint": "Les photos recevront les infos de plongée et le lieu. Profondeur, température et temps resteront vides.",
   "detail.profileLoading": "Chargement de la courbe…",
   "detail.profileError": "La courbe de cette plongée n'a pas pu être lue.",
