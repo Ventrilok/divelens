@@ -84,7 +84,7 @@ export const en = {
   "map.offline": "Map unavailable without Internet.",
   "map.dataFrom": "Data from",
   "detail.profileOk": "Profile available · depth per photo possible",
-  "detail.noProfile": "No profile: dive entered by hand",
+  "detail.noProfile": "No profile for this dive",
   "detail.noProfileHint": "Photos will get the dive data and the site. Depth, temperature and time will stay empty.",
   "detail.profileLoading": "Loading profile…",
   "detail.profileError": "The dive profile could not be read.",
