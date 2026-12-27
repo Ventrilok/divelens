@@ -71,7 +71,7 @@ If your MacDive or BlueDive log holds the dives of several divers, Dive Lens ask
 
 ### The window
 
-- **At the top**: Dive Lens on the left; on the right, the gear opens **Settings** (section 9). The gear is greyed while Dive Lens writes to Lightroom.
+- **At the top**: Dive Lens on the left; on the right, the **?** plays the guided tour of the screen, and the gear opens **Settings** (section 9). Both are greyed while Dive Lens writes to Lightroom.
 - **At the bottom**, the status bar. On the left, Lightroom:
   - **Lightroom connected**, **Lightroom not connected**, or **Restart Lightroom**;
   - **Catalog:** the name of the catalog open in Lightroom;
@@ -80,6 +80,12 @@ If your MacDive or BlueDive log holds the dives of several divers, Dive Lens ask
 - On the right of the status bar, your dive log: **Dive log app:** MacDive, Subsurface or BlueDive; **Diver:** the diver whose dives are shown (MacDive and BlueDive only; absent when the log has no diver); and **Dives logged:** how many dives are shown. While Dive Lens asks which diver, the diver and the number of dives are both absent.
 
 If the status bar says **Lightroom not connected**, nothing can be written: check that Lightroom is open and the plug-in is enabled in the Plug-in Manager. If it says **Restart Lightroom**, Dive Lens was updated while Lightroom was open: quit Lightroom and start it again.
+
+### The guided tours
+
+The first time you reach each step of the journey, a short tour shows you around: the screen darkens, one part of it stays lit, and a bubble next to it says what to do there. **Next** and **Back** move between the bubbles; **Done**, on the last one, closes the tour, and that step does not show it again by itself. **Skip**, or the **Escape** key, stops the automatic tours of every step.
+
+To see a tour again, click the **?** at the top, on any step or in Settings, where no tour starts by itself. It works without Internet. Your choices do not change during a tour. The **?** is greyed when there is nothing to show: while the dive log is being read or the photos are being looked for, on an error screen and on "Which diver?".
 
 ### Which diver?
 
@@ -405,7 +411,7 @@ Every change is saved at once.
 
 **Settings backup**
 - **Export or import**: to get your settings back on another computer, or after reinstalling.
-- **Export…** saves them in a file, named "Dive Lens settings.json" unless you choose another name. The file holds: the dive application, the log location and the chosen diver's name for each one, language, appearance, units, where the collections go, the automatic check for updates and the log level. The clock offsets remembered for each camera are not in it: they stay on this computer.
+- **Export…** saves them in a file, named "Dive Lens settings.json" unless you choose another name. The file holds: the dive application, the log location and the chosen diver's name for each one, language, appearance, units, where the collections go, the automatic check for updates and the log level. The clock offsets remembered for each camera and the guided tours already seen are not in it: they stay on this computer.
 - **Import…** asks before changing anything: **Replace** puts the file's settings in place of every setting on this screen, **Cancel** leaves them as they are.
 - If the file's dive log is not on this computer, Dive Lens says so and keeps its location until you choose the right one (**Choose…**, or **Choose a file…** / **Choose a folder…** for Subsurface). If the collection set chosen in **Place in** is not in this catalog, step 4 says so while **Create collections** is ticked: choose another place in Settings.
 - A file from a Mac that uses MacDive or BlueDive, imported on Windows: Dive Lens uses Subsurface, the application available there, and keeps the location of MacDive or BlueDive: these settings, exported again and imported on a Mac, still use the same application there.
