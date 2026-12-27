@@ -1,6 +1,6 @@
 # Lightroom checks
 
-The automatic tests cannot prove that Lightroom accepts what Dive Lens writes to its catalog, or that one **Undo** takes it all back, and they do not see the screens. These tests are played by hand in Lightroom Classic, on a test catalog, with fictional photos.
+The automatic tests cannot prove that Lightroom accepts what Dive Lens writes to its catalog, or that **Undo** takes it all back, and they do not see the screens. These tests are played by hand in Lightroom Classic, on a test catalog, with fictional photos.
 
 Play them before a release that touches the plug-in or the catalog writes, and after a large refactoring. Compare the result with the previous run: a difference is a finding, even if it looks harmless.
 
@@ -45,9 +45,9 @@ Every test is played on macOS. JRN-10 alone needs installed copies instead of th
 
 The installed version is enough: the reference, or a trial installer from a manual Release workflow run on a branch other than `main`.
 
-On Windows, **UNDO-01, UNDO-02, UNDO-03 and CAT-08 are required**: they check that one Undo takes back both catalog writes, GPS and altitude included. The other tests are welcome but optional.
+On Windows, **UNDO-01, UNDO-02, UNDO-03 and CAT-08 are required**: they check that Undo takes back both catalog writes, GPS and altitude included. The other tests are welcome but optional.
 
-If the reference shows on Windows that one Undo does not take back both writes, stop and report it: it is not fixed by a refactoring.
+On Windows, the two catalog writes are two Undo steps: this is expected. The first **Undo Dive Lens** takes back the GPS and altitude, the second the rest. With no GPS or altitude written, there is one step, as on macOS. Stop and report it if something is left after these steps.
 
 ### Test catalog and settings
 
@@ -159,12 +159,13 @@ Nobody has looked at the real window of the journey yet: JRN-01 and JRN-02 come 
   - Under "Metadata" / « Métadonnées »: "Dive details" ticked, "5 photos · 5 with depth" / « Détails de la plongée », « 5 photos · 5 avec profondeur »; under it "Copy depth to GPS altitude" unticked, "No" / « Profondeur dans l'altitude GPS », « Non »; "Site details" ticked, "5 photos · location and GPS" / « Détails du site », « 5 photos · lieu et GPS », with "Each dive's site" chosen or "Other site, the same for all photos…" / « Site de chaque plongée », « Autre site, le même pour toutes les photos… », then "Location" and "GPS" / « Lieu », « GPS ».
   - Under "Collections": "Create collections" ticked, its text ending "for example Dive Lens › 101 - Coral Garden.", "2 collections", and the link "Place in Settings" / « Créer les collections », « par exemple Dive Lens › 101 - Coral Garden. », « 2 collections », « Emplacement dans Réglages ».
   - "Good to know before applying" / « À savoir avant d'appliquer »: "1 photo outside the dives gets nothing: on land, on the boat…" and "Units: m, °C" / « 1 photo hors plongée ne reçoit rien : à terre, sur le bateau… », « Unités : m, °C ».
-  - The bar: "5 photos · 2 collections", "Undone in one step in Lightroom, GPS and altitude included", "Back", "Apply to 5 photos" / « 5 photos · 2 collections », « Annulable en une fois dans Lightroom, GPS et altitude compris », « Précédent », « Appliquer à 5 photos ».
+  - The bar: "5 photos · 2 collections", "Can be undone in Lightroom", "Back", "Apply to 5 photos" / « 5 photos · 2 collections », « Annulable dans Lightroom », « Précédent », « Appliquer à 5 photos ».
 - On the summary: "From 14 Jun 2025 to 14 Jun 2025 · 2 cameras · dive details, site details, collections" / « Du 14 juin 2025 au 14 juin 2025 · 2 appareils · détails de la plongée, détails du site, collections ».
   - "Written in Lightroom" / « Écrit dans Lightroom », with "Photos tagged" 5, "With depth" 5 and "Collections" 2 / « Photos taguées », « Avec profondeur », « Collections ».
   - Under "Dive Lens": "101 - Coral Garden", "3 photos · created" and "102 - Glacier Wall", "2 photos · created". The French run reads « complétée » instead.
   - "1 photo outside the dives got nothing." / « 1 photo hors plongée n'a rien reçu. ».
-  - "To undo: Edit › Undo in Lightroom, in one step, GPS and altitude included." / « Pour tout défaire : Édition › Annuler dans Lightroom, en une seule fois, GPS et altitude compris. ».
+  - On macOS: "To undo: Edit › Undo in Lightroom, in one step, GPS and altitude included." / « Pour tout défaire : Édition › Annuler dans Lightroom, en une seule fois, GPS et altitude compris. ».
+  - On Windows: "To undo everything: Edit › Undo in Lightroom, twice: the first takes back the GPS and altitude, the second the rest." / « Pour tout défaire : Édition › Annuler dans Lightroom, deux fois : la première défait le GPS et l'altitude, la seconde le reste. ».
   - "Back to scope selection" / « Retour au choix du périmètre ». A click on a step of the strip does nothing here.
 - After "Back to scope selection" (step 5): Scope, with **Entire catalog** still chosen. **Next** leads to Dives with no dive ticked.
 
@@ -581,7 +582,7 @@ This test writes nothing.
   - no "Dive Lens" set and no collection;
   - the summary reads "Collections" 0 and lists no collection.
 
-#### CAT-08 · GPS alone, taken back by one Undo
+#### CAT-08 · GPS alone, taken back by Undo
 
 Required on Windows.
 
@@ -593,7 +594,7 @@ Required on Windows.
 2. Untick **Dive details**, **Location** and **Create collections**: only **GPS** stays ticked.
 3. Click **Apply to 5 photos**.
 4. Open Lightroom's **Edit** menu, then choose **Undo Dive Lens**, once.
-5. Open the **Edit** menu again.
+5. Open the **Edit** menu again. On Windows, if it reads **Undo Dive Lens**, choose it, then open the menu once more.
 
 **Expected**
 
@@ -603,7 +604,8 @@ Required on Windows.
   - no Dive Lens field, no country, city or location, no collection.
 - After step 4: no GPS left on any of the five photos.
 - After step 5: the next Undo item is the one from before Apply (your clean start), not Dive Lens.
-- If the GPS stays after one Undo, or a second **Undo Dive Lens** is offered, write it down.
+- On Windows, the summary says "twice": write down whether step 5 offered a second **Undo Dive Lens**, which has nothing left to take back here.
+- If the GPS stays after step 4, or, on macOS, a second **Undo Dive Lens** is offered, write it down.
 
 #### CAT-09 · Another site for every photo
 
@@ -647,7 +649,8 @@ Required on Windows.
 - After step 2:
   - a "Dive Lens" set with "101 - Coral Garden" (A1, A2, A3) and "102 - Glacier Wall" (B1, B2);
   - no field, location or GPS on any photo;
-  - the summary reads "Photos tagged" 5, "With depth" 0, "Collections" 2, both "created".
+  - the summary reads "Photos tagged" 5, "With depth" 0, "Collections" 2, both "created";
+  - on Windows, the summary ends with "To undo everything: Edit › Undo in Lightroom, once." / « Pour tout défaire : Édition › Annuler dans Lightroom, une seule fois. ».
 - After step 3: the summary lists both collections "added to"; nothing changes in Lightroom.
 - After step 4: write down what one Undo changed: nothing (the second run was its own step), or the collections emptied or gone.
 
@@ -891,7 +894,7 @@ This test writes nothing.
 
 1. [Selection path with dive 109](#shortcuts-used-in-the-steps). Read the row of dive 109 at **Dives**, then **Review & Apply**.
 2. Click **Apply to 1 photo**.
-3. **Edit › Undo Dive Lens**.
+3. **Edit › Undo Dive Lens**, twice on Windows.
 
 **Expected**
 
@@ -1226,7 +1229,7 @@ This test writes nothing. Step 3 needs an installed copy.
 
 ### Undo
 
-#### UNDO-01 · Catalog path: one Undo takes everything back, GPS and altitude included
+#### UNDO-01 · Catalog path: Undo takes everything back, GPS and altitude included
 
 Required on Windows.
 
@@ -1236,7 +1239,7 @@ Required on Windows.
 
 1. [Catalog path to Review & Apply](#shortcuts-used-in-the-steps). Tick **Copy depth to GPS altitude**, then **Apply to 5 photos**.
 2. Look at the photos and at Lightroom's **Edit** menu.
-3. **Edit › Undo Dive Lens**, once.
+3. **Edit › Undo Dive Lens**, once on macOS, twice on Windows.
 4. Open the **Edit** menu. If it reads **Undo Dive Lens**, choose it; otherwise write down what it reads and do not undo.
 
 **Expected**
@@ -1244,13 +1247,14 @@ Required on Windows.
 - After step 2:
   - GPS altitude: A1 -18.0 m, A2 -15.0 m, A3 -10.0 m, B1 -12.0 m;
   - the Edit menu reads **Undo Dive Lens** (in a French Lightroom, **Édition › Annuler Dive Lens**).
+- On Windows, after the first Undo of step 3: the GPS and GPS altitude alone are gone.
 - After step 3:
   - on the five photos, the Dive Lens fields, country, city, location, GPS and GPS altitude are empty;
   - the two collections are gone;
   - write down whether the "Dive Lens" set is still there, empty, or gone too.
 - After step 4: if the set was still there, this Undo removes it. Either way, the next Undo item is then no longer Dive Lens's.
 
-#### UNDO-02 · Selection path: one Undo takes everything back, GPS and altitude included
+#### UNDO-02 · Selection path: Undo takes everything back, GPS and altitude included
 
 Required on Windows.
 
@@ -1259,7 +1263,7 @@ Required on Windows.
 **Steps**
 
 1. [Selection path with dive 101](#shortcuts-used-in-the-steps). At **Review & Apply**, tick **Copy depth to GPS altitude**, then **Apply to 3 photos**.
-2. **Edit › Undo Dive Lens**, once.
+2. **Edit › Undo Dive Lens**, once on macOS, twice on Windows.
 3. Open the **Edit** menu again.
 4. Reset: [clean start](#clean-start).
 
@@ -1269,6 +1273,7 @@ Required on Windows.
   - GPS altitude: A1 -18.0 m, A2 -15.0 m, A3 -10.0 m;
   - "101 - Coral Garden" created inside your "Dive Lens" set;
   - the Edit menu reads **Undo Dive Lens**.
+- On Windows, after the first Undo of step 2: the GPS and GPS altitude alone are gone.
 - After step 2:
   - on A1, A2, A3, the Dive Lens fields, location, GPS and GPS altitude are empty;
   - "101 - Coral Garden" is gone; your "Dive Lens" set stays.
@@ -1283,7 +1288,7 @@ Required on Windows.
 **Steps**
 
 1. [Selection path with dive 101](#shortcuts-used-in-the-steps), then **Apply to 1 photo**.
-2. **Edit › Undo Dive Lens**.
+2. **Edit › Undo Dive Lens**, once on macOS, twice on Windows.
 3. Open the **Edit** menu. If it reads **Undo Dive Lens**, choose it; otherwise write down what it reads and do not undo.
 
 **Expected**
@@ -1333,7 +1338,7 @@ Windows <version>, Lightroom Classic <version>
 | CAT-05 Dive details unticked | | |
 | CAT-06 Site details unticked | | |
 | CAT-07 Create collections unticked | | |
-| CAT-08 GPS alone, taken back by one Undo | | |
+| CAT-08 GPS alone, taken back by Undo | | |
 | CAT-09 Another site for every photo | | |
 | CAT-10 Collections alone | | |
 | CAT-11 A surface photo goes to the closer dive | | |
@@ -1363,8 +1368,8 @@ Windows <version>, Lightroom Classic <version>
 | SET-07 Forgetting an offset during a journey, selection path | | |
 | SET-08 A beta, then back to stable | | |
 | SET-09 Credits, and libdivecomputer's licence | | |
-| UNDO-01 Catalog path: one Undo takes everything back, GPS and altitude included | | |
-| UNDO-02 Selection path: one Undo takes everything back, GPS and altitude included | | |
+| UNDO-01 Catalog path: Undo takes everything back, GPS and altitude included | | |
+| UNDO-02 Selection path: Undo takes everything back, GPS and altitude included | | |
 | UNDO-03 Undo when Apply creates the "Dive Lens" set | | |
 ```
 
@@ -1383,7 +1388,7 @@ Until version 2.1.1, the tests named the two former screens, Tag Selection and C
 | TAG-07 The dive that covers the selection is marked | SEL-07 | |
 | TAG-08 Search and rating filters | SEL-08 | |
 | COL-01 Create collections for two dives | CAT-01 | |
-| COL-02 One Undo takes the collections back | UNDO-01 | With the depth copied to the altitude. The old check said the set needed a second Undo; the tester now writes down whether the set is still there after one Undo. |
+| COL-02 One Undo takes the collections back | UNDO-01 | With the depth copied to the altitude. The old check said the set needed a second Undo; the tester now writes down whether the set is still there after the Undo. |
 | COL-03 Running again duplicates nothing | CAT-02 | |
 | COL-04 Country and period filters | CAT-03 | |
 | CLK-01 Suggest a clock offset | CLK-01 | |

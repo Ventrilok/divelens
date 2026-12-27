@@ -91,17 +91,19 @@ end
 -- same Undo name as the first. Lightroom's Undo does not revert them when
 -- they are written with a location text field (spec section 3). On macOS,
 -- writes made in a row "without any intervening user interaction" form one
--- Undo step, so one Undo reverts both: the caller starts it right after the
+-- Undo step, so one Undo reverts both (on Windows they stay two steps, this
+-- write's first): the caller starts it right after the
 -- first, sending and yielding nothing in between, and it never yields or
 -- sends either (no progress), so Lightroom gets no chance to handle a click
 -- between or during the two writes.
--- Returns { written = true, cleared = n, refused = n } (altitudes cleared,
--- and altitudes Lightroom refused to clear), or { written = false, error =
--- message, or nil when Lightroom kept the catalog busy }
+-- Returns { written = true, gpsWritten = whether there was anything to write,
+-- cleared = n, refused = n } (altitudes cleared, and altitudes Lightroom
+-- refused to clear), or { written = false, error = message, or nil when
+-- Lightroom kept the catalog busy }
 -- (Tagging.secondWriteResult).
 function CatalogWrite.writeGpsLater(catalog, undoName, later)
     local cleared, refused = 0, 0
-    if #later == 0 then return { written = true, cleared = 0, refused = 0 } end
+    if #later == 0 then return { written = true, gpsWritten = false, cleared = 0, refused = 0 } end
     local ok, status = LrTasks.pcall(function()
         return catalog:withWriteAccessDo(undoName, function()
             for _, item in ipairs(later) do
@@ -133,6 +135,7 @@ end
 --              { later = the GPS changes for the second write, ... } plus
 --              whatever done and log need
 --   done       function(result) -> the message when everything was written
+--              (Tagging.applyReply adds `gpsWritten` to it)
 --   log        function(result, second): the log lines once the app has its
 --              answer; second.written is false when the GPS did not go
 function CatalogWrite.apply(s, id, job)

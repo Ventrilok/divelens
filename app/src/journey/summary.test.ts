@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { setLanguage } from "../i18n";
 import { reduce } from "./state";
 import type { Applied } from "./rules";
-import { collectionLine, emptyDives, separatelyLabel, summaryNotices, writtenCollections } from "./summary";
+import { collectionLine, emptyDives, separatelyLabel, summaryNotices, undoReminder, writtenCollections } from "./summary";
 import { after7, catalogAt4, d3, d4, log, run, selectionAt4 } from "./rules/fixtures";
 
 beforeEach(() => setLanguage("en"));
@@ -18,6 +18,7 @@ const catalogDone: Applied = {
     ],
     photos: 26,
     withDepth: 15,
+    gpsWritten: true,
     emptyDives: ["d3"],
   },
   outside: 9,
@@ -27,7 +28,7 @@ const catalogDone: Applied = {
 
 const selectionDone: Applied = {
   path: "selection",
-  result: { count: 3, withDepth: 2, collection: { collection: "12 - Blue Arch", count: 3, created: true } },
+  result: { count: 3, withDepth: 2, gpsWritten: true, collection: { collection: "12 - Blue Arch", count: 3, created: true } },
   outside: [after7],
   outsideMore: 0,
   perPhoto: true,
@@ -47,7 +48,7 @@ describe("writtenCollections", () => {
 
   it("selection path: the dive's collection, or none", () => {
     expect(writtenCollections(selectionDone)).toEqual([{ collection: "12 - Blue Arch", count: 3, created: true }]);
-    const none: Applied = { ...selectionDone, result: { count: 3, withDepth: 2, collection: null } };
+    const none: Applied = { ...selectionDone, result: { count: 3, withDepth: 2, gpsWritten: true, collection: null } };
     expect(writtenCollections(none)).toEqual([]);
   });
 });
@@ -96,5 +97,34 @@ describe("summaryNotices", () => {
     expect(summaryNotices({ journey: j, applied: selectionDone, dives: log.dives })).toEqual([
       { text: "1 photo without depth: taken after getting out of the water.", warn: false },
     ]);
+  });
+});
+
+describe("undoReminder", () => {
+  const done = [catalogDone, selectionDone];
+  const withoutGps = done.map((a) => ({ ...a, result: { ...a.result, gpsWritten: false } }) as Applied);
+  const reminders = (applied: Applied[], os: string) => applied.map((a) => undoReminder(a, os));
+  const both = (text: string) => [text, text];
+
+  it("Mac: one step, whatever was written", () => {
+    const once = both("To undo: Edit › Undo in Lightroom, in one step, GPS and altitude included.");
+    expect(reminders(done, "macos")).toEqual(once);
+    expect(reminders(withoutGps, "macos")).toEqual(once);
+  });
+
+  it("Windows, GPS or altitude written: twice, and what each takes back", () => {
+    expect(reminders(done, "windows")).toEqual(
+      both("To undo everything: Edit › Undo in Lightroom, twice: the first takes back the GPS and altitude, the second the rest."),
+    );
+    setLanguage("fr");
+    expect(reminders(done, "windows")).toEqual(
+      both("Pour tout défaire : Édition › Annuler dans Lightroom, deux fois : la première défait le GPS et l'altitude, la seconde le reste."),
+    );
+  });
+
+  it("Windows, no GPS or altitude written: once", () => {
+    expect(reminders(withoutGps, "windows")).toEqual(both("To undo everything: Edit › Undo in Lightroom, once."));
+    setLanguage("fr");
+    expect(reminders(withoutGps, "windows")).toEqual(both("Pour tout défaire : Édition › Annuler dans Lightroom, une seule fois."));
   });
 });

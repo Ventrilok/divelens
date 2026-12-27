@@ -1,7 +1,7 @@
 // Step 4 of the journey, "Review & Apply" (spec F5), one screen for both
 // paths: what Dive Lens writes (ReviewOptions), "Good to know before
-// applying", then the bar with "Apply to N photos". Apply writes in one
-// Lightroom Undo step: the photos found in the dives ticked (catalog path) or
+// applying", then the bar with "Apply to N photos". Apply writes in
+// Lightroom: the photos found in the dives ticked (catalog path) or
 // the photos selected at the moment of the click (selection path), with the
 // options ticked. Once written, the summary; refused, the reason here, and
 // the photos looked for or the selection described again as before.

@@ -20,8 +20,9 @@ local ApplyTags = {}
 -- Tags the photos selected in Lightroom now (not when the app last looked),
 -- in two catalog writes under one Undo name, the same as the catalog
 -- path's (CatalogWrite.UNDO_NAME), the GPS and altitude in the
--- second (Tagging.splitGps, CatalogWrite.writeGpsLater), so one Undo
--- reverts it all. A photo that carried another dive also loses that dive's
+-- second (Tagging.splitGps, CatalogWrite.writeGpsLater), so Undo
+-- reverts it all (one step on macOS, two on Windows).
+-- A photo that carried another dive also loses that dive's
 -- own values (Tagging.retagChanges), read from the photo inside the first
 -- write; its altitude, when cleared, in the second, and its altitude
 -- marker in the first, with the other Dive Lens fields. With per-photo

@@ -198,7 +198,7 @@ impl PhotoTags {
     }
 }
 
-/// Everything one Apply of the catalog path writes, in one Undo step.
+/// Everything one Apply of the catalog path writes.
 #[derive(Debug, Clone, PartialEq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CollectionsRequest {

@@ -1,6 +1,6 @@
 // Step 5 of the journey, "Summary" (spec F5), as the screen shows the rules of
-// rules/summary.ts: the collections written, the warnings, and the buttons of
-// the catalog path for the dives that got no photo. Pure, so that every text
+// rules/summary.ts: the collections written, the warnings, the Undo reminder,
+// and the buttons of the catalog path for the dives that got no photo. Pure, so that every text
 // is tested.
 
 import { t, tn } from "../i18n";
@@ -36,4 +36,10 @@ export function separatelyLabel(empty: Dive[]): string | null {
 export function summaryNotices(i: SummaryInput): { text: string; warn: boolean }[] {
   const empty = emptyDives(i.applied, i.dives).length;
   return summary(i).warnings.map((text, n) => ({ text, warn: n < empty }));
+}
+
+/** How to undo in Lightroom: on Windows, GPS and altitude are an Undo step of their own. */
+export function undoReminder(applied: Applied, os: string): string {
+  if (os !== "windows") return t("coll.undoHint");
+  return t(applied.result.gpsWritten ? "coll.undoHintTwice" : "coll.undoHintOnce");
 }

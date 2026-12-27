@@ -29,6 +29,7 @@ export function Journey({
   log,
   lr,
   settings,
+  os,
   notice,
   onDismissNotice,
   onOpenSettings,
@@ -41,6 +42,8 @@ export function Journey({
   log: DiveLog;
   lr: LightroomStatus;
   settings: Settings;
+  /** The computer's system (AppInfo.os). */
+  os: string;
   /** Why the journey started again (the dive log changed): shown at step 1, cleared once it is left. */
   notice: string | null;
   onDismissNotice: () => void;
@@ -154,6 +157,7 @@ export function Journey({
           journey={j}
           log={log}
           settings={settings}
+          os={os}
           onHandleSeparately={(ids) => dispatch({ type: "handleSeparately", ids })}
           onDone={() => dispatch({ type: "done" })}
         />

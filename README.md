@@ -61,7 +61,7 @@ Choose what gets written: dive details, site details, collections, and if you wi
 
 ### 5. Done
 
-A summary of what was written. Changed your mind? One **Edit › Undo** in Lightroom takes it all back.
+A summary of what was written. Changed your mind? **Edit › Undo** in Lightroom takes it all back: once on Mac; on Windows, twice when GPS or altitude were written.
 
 <img src="docs/images/step-summary.png" alt="Step 5: photos tagged, photos with depth and collections created" width="800">
 

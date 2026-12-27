@@ -170,7 +170,7 @@ Dans le chemin **Les photos sélectionnées dans Lightroom** :
 
 **À savoir avant d'appliquer** liste ce qui ne reçoit rien ou moins : les plongées sans photo et les photos hors plongée (**Tout le catalogue**), les photos qui n'auront pas de profondeur (**Les photos sélectionnées dans Lightroom**), et les unités utilisées.
 
-La barre du bas résume ce qui sera écrit (« N photos · N collections ») et rappelle qu'un seul « Annuler » défait tout. Cliquez sur **Appliquer à N photos**. Dans le chemin **Tout le catalogue**, N compte toutes les photos trouvées dans les plongées cochées. Dans le chemin **Les photos sélectionnées dans Lightroom**, ce sont les photos sélectionnées dans Lightroom **au moment du clic** qui sont écrites.
+La barre du bas résume ce qui sera écrit (« N photos · N collections ») et rappelle que l'écriture est annulable dans Lightroom. Cliquez sur **Appliquer à N photos**. Dans le chemin **Tout le catalogue**, N compte toutes les photos trouvées dans les plongées cochées. Dans le chemin **Les photos sélectionnées dans Lightroom**, ce sont les photos sélectionnées dans Lightroom **au moment du clic** qui sont écrites.
 
 **Appliquer** reste grisé, avec la raison dans la barre, tant que rien ne peut être écrit, par exemple :
 
@@ -289,7 +289,7 @@ Dans le chemin **Tout le catalogue**, **GPS** seul (ou **Lieu** seul) n'est pas 
 
 **Des photos hors de l'horaire de la plongée, dans le chemin des photos sélectionnées.** Elles sont quand même rattachées à la plongée choisie : elles reçoivent ses infos, son site et sa collection, mais ni profondeur, ni température, ni temps, ni décalage d'horloge. L'étape 3 les liste sous **Hors de l'horaire de la plongée**, l'étape 4 sous **À savoir avant d'appliquer**, et le récapitulatif les compte parmi les photos sans profondeur. Elles n'ont rien à faire dans cette plongée ? Retirez-les de la sélection dans Lightroom avant **Appliquer**. Dans le chemin **Tout le catalogue**, **Inclure les photos prises en surface** fait de même pour les photos prises juste avant ou juste après une plongée : elles reçoivent les infos de plongée, le site, le décalage d'horloge et la collection, sans profondeur.
 
-**Annuler.** Quelles que soient les options, un **Appliquer** est une seule étape dans Lightroom : **Édition › Annuler Dive Lens** défait tout ce qu'il a écrit, GPS et altitude compris ([section 8](#8-annuler)).
+**Annuler.** Quelles que soient les options, **Édition › Annuler Dive Lens** dans Lightroom défait tout ce qu'un **Appliquer** a écrit, GPS et altitude compris : une fois sur Mac ; sous Windows, deux fois quand le GPS ou l'altitude ont été écrits, une seule sinon ([section 8](#8-annuler)).
 
 ---
 
@@ -365,7 +365,7 @@ Avec **Aucune plongée — lieu seulement**, l'étape 3 est sautée. À l'étape
 
 ## 8. Annuler
 
-**Édition › Annuler** dans Lightroom défait tout ce qu'un **Appliquer** a écrit, en une seule fois, GPS et altitude compris, dans les deux chemins. Le menu Édition de Lightroom l'appelle **Annuler Dive Lens**.
+**Édition › Annuler** dans Lightroom défait tout ce qu'un **Appliquer** a écrit, GPS et altitude compris, dans les deux chemins. Le menu Édition de Lightroom l'appelle **Annuler Dive Lens**. Sur Mac, choisissez-le une fois. Sous Windows, choisissez-le deux fois quand le GPS ou l'altitude ont été écrits (la première défait le GPS et l'altitude, la seconde le reste), une seule sinon : le Récapitulatif vous le dit.
 
 - Une collection créée par **Appliquer** disparaît avec lui ; les photos ajoutées à une collection existante en ressortent.
 - **La première fois**, quand l'ensemble de collections (**Dive Lens** par défaut) n'existe pas encore, Dive Lens le crée juste avant d'écrire. S'il reste là, vide, après « Annuler », un second **Annuler Dive Lens** le retire, ou supprimez-le dans Lightroom. Si l'écriture est refusée après la création de l'ensemble, l'ensemble vide reste : annulez-le, ou supprimez-le dans Lightroom.
