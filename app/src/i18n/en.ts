@@ -22,10 +22,6 @@ export const en = {
 
   "dives.loading": "Loading dives…",
   "dives.shown": "{shown} of {total}",
-  "sort.label": "Sort",
-  "sort.recent": "Newest first",
-  "sort.oldest": "Oldest first",
-  "sort.depth": "Max depth",
 
   "filter.search": "No., site, location, country…",
   "filter.searchLabel": "Search dives",

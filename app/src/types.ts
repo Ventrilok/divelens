@@ -376,8 +376,6 @@ export interface CollectionsResult {
 
 export type Appearance = Settings["appearance"];
 
-export type Sort = "recent" | "oldest" | "depth";
-
 export interface Settings {
   version: number;
   /** Application chosen, and for each, by id: the location chosen (none: its standard location) and the diver chosen (none: no choice). */
@@ -389,7 +387,8 @@ export interface Settings {
   /** Where "Create collections" (step 4 of the journey) puts the collections. */
   collections: { parent: string[]; group: string };
   logLevel: "normal" | "detailed";
-  diveSort: Sort | null;
+  /** No longer used: kept in the file for older versions, which remembered the dive list's order. */
+  diveSort: "recent" | "oldest" | "depth" | null;
   legacyImported: boolean;
   /** Look for a new version at launch, at most once a day (spec F13). */
   checkUpdates: boolean;

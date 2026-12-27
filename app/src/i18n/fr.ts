@@ -24,10 +24,6 @@ export const fr: Record<Key, string> = {
 
   "dives.loading": "Chargement des plongées…",
   "dives.shown": "{shown} sur {total}",
-  "sort.label": "Trier",
-  "sort.recent": "Plus récentes d'abord",
-  "sort.oldest": "Plus anciennes d'abord",
-  "sort.depth": "Profondeur max",
 
   "filter.search": "N°, site, lieu, pays…",
   "filter.searchLabel": "Rechercher une plongée",

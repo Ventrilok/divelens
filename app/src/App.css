@@ -208,7 +208,6 @@ input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; accent-
 .screen { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px; padding: 24px 28px; }
 .screen-center { align-items: center; justify-content: center; }
 .screen-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
-.sort { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
 
 /* The journey: the five steps, joined by a line like a checkout */
 .flow { display: flex; align-items: center; width: 100%; list-style: none; margin: 0; padding: 14px 20px; font-size: 13px; }
@@ -226,7 +225,6 @@ button.flow-link:focus-visible { outline: 2px solid var(--accent-strong); outlin
 .flow-done { color: var(--text-3); }
 .flow-done .flow-n { border-color: var(--accent-strong); color: var(--accent-strong); }
 .flow-skipped { opacity: 0.45; }
-.sort .inp { min-width: 190px; }
 
 /* Filters */
 .filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -260,6 +258,11 @@ button.flow-link:focus-visible { outline: 2px solid var(--accent-strong); outlin
 .list-empty-under { padding: 32px 16px; }
 .tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
 .tbl th { position: sticky; top: 0; z-index: 1; background: var(--bg-head); text-align: left; font-weight: 600; font-size: 12px; color: var(--muted); padding: 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+/* A title that sorts. Its arrow sits in the heading's side padding: the columns keep their width. */
+.sort-title { position: relative; padding: 0; background: none; border: 0; color: inherit; cursor: pointer; }
+.sort-title:hover { color: var(--text); }
+.sort-title:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; border-radius: 2px; }
+.sort-arrow { position: absolute; left: 100%; top: 50%; transform: translateY(-50%); font-size: 8px; line-height: 1; margin-left: 1px; }
 .tbl td { padding: 0 10px; height: 44px; border-bottom: 1px solid var(--line-soft); white-space: nowrap; color: var(--text-2); cursor: default; }
 .tbl tbody tr:not(.grp):hover td { background: var(--row-hover); }
 .tbl tr.grp td { height: 34px; background: var(--bg); color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; }

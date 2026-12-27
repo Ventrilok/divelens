@@ -11,7 +11,6 @@
 
 import { useEffect, useReducer, useRef, useState } from "react";
 import { refreshCatalogSize } from "../api";
-import type { Sort } from "../dives/filters";
 import { Steps } from "../ui/Steps";
 import type { DiveLog, LightroomStatus, Settings } from "../types";
 import { ClocksStep } from "./ClocksStep";
@@ -31,8 +30,6 @@ export function Journey({
   lr,
   settings,
   os,
-  sort,
-  onSort,
   notice,
   onDismissNotice,
   onOpenSettings,
@@ -47,9 +44,6 @@ export function Journey({
   settings: Settings;
   /** The computer's system (AppInfo.os). */
   os: string;
-  /** The dive list's order, remembered between launches. */
-  sort: Sort;
-  onSort: (s: Sort) => void;
   /** Why the journey started again (the dive log changed): shown at step 1, cleared once it is left. */
   notice: string | null;
   onDismissNotice: () => void;
@@ -126,8 +120,6 @@ export function Journey({
           dispatch={dispatch}
           log={log}
           lr={lr}
-          sort={sort}
-          onSort={onSort}
           selection={selection}
         />
       )}
