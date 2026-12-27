@@ -176,7 +176,7 @@ export const de: Record<Key, string> = {
   "coll.retry": "Erneut versuchen",
   "coll.noPhotos": "Kein Foto im Katalog in diesem Zeitraum.",
   "coll.clock.title": "Kamerazeit",
-  "coll.clock.text": "Abweichung zwischen der Kamerazeit und der des Logbuchs. Kameras nach Namen sortiert; die zu prüfenden sind orange.",
+  "coll.clock.text": "Abweichung zwischen der Kamerazeit und der des Logbuchs. + wenn die Kamera nachgeht, − wenn sie vorgeht. Kameras nach Namen sortiert; die zu prüfenden sind orange.",
   "coll.suggestAll": "Für alle vorschlagen",
   "coll.suggest": "Vorschlagen",
   "coll.noSuggestion": "Kein Zeitversatz bringt ein Foto dieser Kamera in die Tauchgänge.",

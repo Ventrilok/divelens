@@ -174,7 +174,7 @@ export const fr: Record<Key, string> = {
   "coll.retry": "Réessayer",
   "coll.noPhotos": "Aucune photo dans le catalogue sur cette période.",
   "coll.clock.title": "Horloge des appareils",
-  "coll.clock.text": "Écart entre l'heure de chaque appareil et celle du carnet de plongée. Appareils classés par nom ; ceux à vérifier sont en orange.",
+  "coll.clock.text": "Écart entre l'heure de chaque appareil et celle du carnet de plongée. + si l'appareil retarde, − s'il avance. Appareils classés par nom ; ceux à vérifier sont en orange.",
   "coll.suggestAll": "Suggérer pour tous",
   "coll.suggest": "Suggérer",
   "coll.noSuggestion": "Aucun décalage ne place de photo de cet appareil dans les plongées.",
