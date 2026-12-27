@@ -39,7 +39,7 @@ use crate::settings::{Legacy, LogLevel};
 /// Name of the link file, written by the plugin in the app's settings folder.
 pub const LINK_FILE: &str = "lightroom-link.json";
 /// Version of the message set; both sides must agree.
-pub const PROTOCOL: u32 = 7;
+pub const PROTOCOL: u32 = 8;
 
 /// Every reason the plug-in gives in an `applyFailed` message.
 pub const APPLY_REASONS: &[&str] = &[
@@ -172,8 +172,18 @@ pub struct PhotoSearch {
 pub struct TagWritten {
     /// The number of photos written.
     pub count: usize,
+    /// GPS or altitude were written: on Windows, a second Undo step.
+    pub gps_written: bool,
     /// The collection the selection went in, when the request asked for one.
     pub collection: Option<WrittenCollection>,
+}
+
+/// What a write of the catalog path answers once the plugin applied it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct CollectionsWritten {
+    pub groups: Vec<WrittenCollection>,
+    /// GPS or altitude were written: on Windows, a second Undo step.
+    pub gps_written: bool,
 }
 
 /// One collection written on the catalog path or the selection path.
@@ -240,10 +250,10 @@ pub enum Command {
     DescribeSelection {
         reply: Sender<Result<PhotoSearch, ApplyOutcome>>,
     },
-    /// Write collections, dive data and per-photo values in one Undo step.
+    /// Write collections, dive data and per-photo values.
     ApplyCollections {
         request: CollectionsRequest,
-        reply: Sender<Result<Vec<WrittenCollection>, ApplyOutcome>>,
+        reply: Sender<Result<CollectionsWritten, ApplyOutcome>>,
     },
     /// The catalog's collection sets, as a tree.
     ListSets {
@@ -262,7 +272,7 @@ pub enum Command {
 enum Pending {
     Apply(Sender<Result<TagWritten, ApplyOutcome>>),
     Find(Sender<Result<PhotoSearch, ApplyOutcome>>, Vec<FoundPhoto>),
-    Collections(Sender<Result<Vec<WrittenCollection>, ApplyOutcome>>),
+    Collections(Sender<Result<CollectionsWritten, ApplyOutcome>>),
     Sets(Sender<Result<Vec<CollectionSet>, ApplyOutcome>>),
     /// A catalog size request; `None` when the app asked by itself.
     Count(Option<Sender<Result<u64, ApplyOutcome>>>),
@@ -352,6 +362,8 @@ enum FromPlugin {
     Applied {
         id: u64,
         count: usize,
+        #[serde(rename = "gpsWritten")]
+        gps_written: bool,
         #[serde(default)]
         collection: Option<WrittenCollection>,
     },
@@ -369,6 +381,8 @@ enum FromPlugin {
     CollectionsApplied {
         id: u64,
         groups: Vec<WrittenCollection>,
+        #[serde(rename = "gpsWritten")]
+        gps_written: bool,
     },
     Sets {
         id: u64,
@@ -627,10 +641,15 @@ fn session(
                     FromPlugin::Applied {
                         id,
                         count,
+                        gps_written,
                         collection,
                     } => match pending.remove(&id) {
                         Some(Pending::Apply(reply)) => {
-                            let _ = reply.send(Ok(TagWritten { count, collection }));
+                            let _ = reply.send(Ok(TagWritten {
+                                count,
+                                gps_written,
+                                collection,
+                            }));
                         }
                         Some(other) => other.fail(ApplyOutcome::Failed {
                             reason: "error".into(),
@@ -654,9 +673,16 @@ fn session(
                             }));
                         }
                     }
-                    FromPlugin::CollectionsApplied { id, groups } => {
+                    FromPlugin::CollectionsApplied {
+                        id,
+                        groups,
+                        gps_written,
+                    } => {
                         if let Some(Pending::Collections(reply)) = pending.remove(&id) {
-                            let _ = reply.send(Ok(groups));
+                            let _ = reply.send(Ok(CollectionsWritten {
+                                groups,
+                                gps_written,
+                            }));
                         }
                     }
                     FromPlugin::Sets { id, sets } => {

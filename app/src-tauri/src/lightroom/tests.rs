@@ -61,7 +61,7 @@ fn write(stream: &mut TcpStream, text: &str) {
 }
 
 const HELLO: &str =
-    r#"{"catalog":"Dives 2026","lightroom":"16.0","plugin":"0.1.0","protocol":7,"type":"hello"}"#;
+    r#"{"catalog":"Dives 2026","lightroom":"16.0","plugin":"0.1.0","protocol":8,"type":"hello"}"#;
 
 #[test]
 fn dropped_requests_stop_their_callers_waiting() {
@@ -258,7 +258,7 @@ fn a_plugin_that_never_answers_leaves_the_size_unknown() {
         let id = apply["id"].as_u64().unwrap();
         write(
             to_app,
-            &format!("{{\"type\":\"applied\",\"id\":{id},\"count\":2}}\n"),
+            &format!("{{\"type\":\"applied\",\"id\":{id},\"count\":2,\"gpsWritten\":false}}\n"),
         );
         outcome_tx.send(outcome.recv().unwrap()).unwrap();
         write(to_app, "{\"type\":\"bye\"}\n");
@@ -319,7 +319,7 @@ fn refreshing_the_size_does_not_wait_for_the_plugin() {
         let id = apply["id"].as_u64().unwrap();
         write(
             to_app,
-            &format!("{{\"type\":\"applied\",\"id\":{id},\"count\":1}}\n"),
+            &format!("{{\"type\":\"applied\",\"id\":{id},\"count\":1,\"gpsWritten\":false}}\n"),
         );
         outcome_tx.send(outcome.recv().unwrap()).unwrap();
         write(to_app, "{\"type\":\"bye\"}\n");
@@ -609,7 +609,7 @@ fn apply_is_answered_and_survives_a_long_write() {
         thread::sleep(Duration::from_millis(2500));
         write(
             to_app,
-            &format!("{{\"type\":\"applied\",\"id\":{id},\"count\":120}}\n"),
+            &format!("{{\"type\":\"applied\",\"id\":{id},\"count\":120,\"gpsWritten\":false}}\n"),
         );
         outcome_tx.send(outcome.recv().unwrap()).unwrap();
         write(to_app, "{\"type\":\"bye\"}\n");
@@ -623,6 +623,7 @@ fn apply_is_answered_and_survives_a_long_write() {
         outcome,
         Ok(TagWritten {
             count: 120,
+            gps_written: false,
             collection: None
         })
     );
@@ -724,7 +725,7 @@ fn apply_answer_carries_the_collection_when_there_is_one() {
         write(
             to_app,
             &format!(
-                "{{\"type\":\"applied\",\"id\":{id},\"count\":5,\"collection\":{{\"collection\":\"101 - Three Arches Reef\",\"count\":5,\"created\":true}}}}\n"
+                "{{\"type\":\"applied\",\"id\":{id},\"count\":5,\"gpsWritten\":true,\"collection\":{{\"collection\":\"101 - Three Arches Reef\",\"count\":5,\"created\":true}}}}\n"
             ),
         );
         outcome_tx.send(outcome.recv().unwrap()).unwrap();
@@ -737,6 +738,7 @@ fn apply_answer_carries_the_collection_when_there_is_one() {
         outcome_rx.recv().unwrap(),
         Ok(TagWritten {
             count: 5,
+            gps_written: true,
             collection: Some(WrittenCollection {
                 collection: Some("101 - Three Arches Reef".into()),
                 count: 5,
@@ -830,7 +832,7 @@ fn finds_photos_in_chunks_then_writes_collections() {
         write(
             to_app,
             &format!(
-                "{{\"type\":\"collectionsApplied\",\"id\":{id},\"groups\":[{{\"collection\":\"700 - Coral Garden\",\"count\":1,\"created\":true}}]}}\n"
+                "{{\"type\":\"collectionsApplied\",\"id\":{id},\"gpsWritten\":true,\"groups\":[{{\"collection\":\"700 - Coral Garden\",\"count\":1,\"created\":true}}]}}\n"
             ),
         );
         result_tx.send((search, written.recv().unwrap())).unwrap();
@@ -859,11 +861,14 @@ fn finds_photos_in_chunks_then_writes_collections() {
     );
     assert_eq!(
         written,
-        Ok(vec![WrittenCollection {
-            collection: Some("700 - Coral Garden".into()),
-            count: 1,
-            created: true,
-        }])
+        Ok(CollectionsWritten {
+            groups: vec![WrittenCollection {
+                collection: Some("700 - Coral Garden".into()),
+                count: 1,
+                created: true,
+            }],
+            gps_written: true,
+        })
     );
 }
 
@@ -896,7 +901,7 @@ fn a_group_written_without_a_collection_is_read_without_a_name() {
         write(
             to_app,
             &format!(
-                "{{\"type\":\"collectionsApplied\",\"id\":{id},\"groups\":[{{\"count\":2,\"created\":false}},{{\"collection\":\"701 - Lantern Wall\",\"count\":1,\"created\":true}}]}}\n"
+                "{{\"type\":\"collectionsApplied\",\"id\":{id},\"gpsWritten\":false,\"groups\":[{{\"count\":2,\"created\":false}},{{\"collection\":\"701 - Lantern Wall\",\"count\":1,\"created\":true}}]}}\n"
             ),
         );
         result_tx.send(written.recv().unwrap()).unwrap();
@@ -907,18 +912,21 @@ fn a_group_written_without_a_collection_is_read_without_a_name() {
     assert_eq!(end, End::Bye);
     assert_eq!(
         result_rx.recv().unwrap(),
-        Ok(vec![
-            WrittenCollection {
-                collection: None,
-                count: 2,
-                created: false,
-            },
-            WrittenCollection {
-                collection: Some("701 - Lantern Wall".into()),
-                count: 1,
-                created: true,
-            },
-        ])
+        Ok(CollectionsWritten {
+            groups: vec![
+                WrittenCollection {
+                    collection: None,
+                    count: 2,
+                    created: false,
+                },
+                WrittenCollection {
+                    collection: Some("701 - Lantern Wall".into()),
+                    count: 1,
+                    created: true,
+                },
+            ],
+            gps_written: false,
+        })
     );
 }
 
@@ -930,7 +938,7 @@ fn passes_legacy_settings_log_level_and_collection_sets() {
         lines.next().unwrap();
         write(
             to_app,
-            r#"{"catalog":"C","lightroom":"16.0","plugin":"0.1.0","protocol":7,"type":"hello","legacy":{"macDivePath":"~/MacDive.sqlite","displayLogOrder":"asc"}}"#,
+            r#"{"catalog":"C","lightroom":"16.0","plugin":"0.1.0","protocol":8,"type":"hello","legacy":{"macDivePath":"~/MacDive.sqlite","displayLogOrder":"asc"}}"#,
         );
         write(to_app, "\n");
         lines.next().unwrap(); // first ping: the app is connected
@@ -1008,7 +1016,7 @@ fn a_plugin_with_an_older_protocol_is_refused() {
         lines.next().unwrap();
         write(
             to_app,
-            &format!("{}\n", HELLO.replace("\"protocol\":7", "\"protocol\":6")),
+            &format!("{}\n", HELLO.replace("\"protocol\":8", "\"protocol\":7")),
         );
         // Nothing more is sent to it, though a request is waiting.
         assert_eq!(lines.next(), None);
@@ -1016,7 +1024,7 @@ fn a_plugin_with_an_older_protocol_is_refused() {
     let mut events = Vec::new();
     let end = run_session(&link, "0.1.0", fast(), &inbox, &mut |e| events.push(e));
     plugin.join().unwrap();
-    assert_eq!(end, End::Protocol(6));
+    assert_eq!(end, End::Protocol(7));
     // Never connected (and the plug-in saw no line after its hello).
     assert!(
         events

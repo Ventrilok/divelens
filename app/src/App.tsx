@@ -293,6 +293,7 @@ function App({ initialSettings }: { initialSettings: Settings }) {
               log={journeyLog}
               lr={lr}
               settings={settings}
+              os={info?.os ?? ""}
               sort={sort}
               onSort={onSort}
               notice={notice}

@@ -170,7 +170,7 @@ On the **Lightroom selection** path:
 
 **Good to know before applying** lists what gets nothing or less: the dives without photo and the photos outside the dives (**Entire catalog**), the photos that will get no depth (**Lightroom selection**), and the units used.
 
-The bar at the bottom sums up what will be written ("N photos · N collections") and reminds you that one Undo takes it all back. Click **Apply to N photos**. On the **Entire catalog** path, N is every photo found in the dives ticked. On the **Lightroom selection** path, the photos selected in Lightroom **at the moment you click** are written.
+The bar at the bottom sums up what will be written ("N photos · N collections") and reminds you that it can be undone in Lightroom. Click **Apply to N photos**. On the **Entire catalog** path, N is every photo found in the dives ticked. On the **Lightroom selection** path, the photos selected in Lightroom **at the moment you click** are written.
 
 **Apply** stays greyed, with the reason in the bar, until something can be written, for example:
 
@@ -289,7 +289,7 @@ On the **Entire catalog** path, **GPS** alone (or **Location** alone) is not ref
 
 **Photos outside the dive's times, on the Lightroom selection path.** They are attached to the chosen dive anyway: they get its data, its site and its collection, but no depth, temperature, time or clock offset. Step 3 lists them under **Outside the dive's times**, step 4 under **Good to know before applying**, and the summary counts them as photos without depth. Not meant for that dive? Remove them from the selection in Lightroom before **Apply**. On the **Entire catalog** path, **Include photos taken at the surface** does the same for photos taken just before or just after a dive: they get the dive data, the site, the clock offset and the collection, without depth.
 
-**Undo.** Whatever the options, one **Apply** is one step in Lightroom: **Edit › Undo Dive Lens** takes back everything it wrote, GPS and altitude included ([section 8](#8-undo)).
+**Undo.** Whatever the options, **Edit › Undo Dive Lens** in Lightroom takes back everything one **Apply** wrote, GPS and altitude included: once on Mac; on Windows, twice when GPS or altitude were written, once otherwise ([section 8](#8-undo)).
 
 ---
 
@@ -365,7 +365,7 @@ With **No dive — location only**, step 3 is skipped. At step 4, only **Site de
 
 ## 8. Undo
 
-**Edit › Undo** in Lightroom reverts everything one **Apply** wrote, in one step, GPS and altitude included, on both paths. Lightroom's Edit menu names it **Undo Dive Lens**.
+**Edit › Undo** in Lightroom reverts everything one **Apply** wrote, GPS and altitude included, on both paths. Lightroom's Edit menu names it **Undo Dive Lens**. On Mac, choose it once. On Windows, choose it twice when GPS or altitude were written (the first takes back the GPS and altitude, the second the rest), once otherwise: the Summary says which.
 
 - A collection created by **Apply** goes away with it; photos added to an existing collection leave it.
 - **The first time**, when the collection set (**Dive Lens** by default) does not exist yet, Dive Lens creates it just before writing. If it is still there, empty, after the Undo, a second **Undo Dive Lens** removes it, or delete it in Lightroom. If the write is refused after the set was created, the empty set stays: undo it, or delete it in Lightroom.

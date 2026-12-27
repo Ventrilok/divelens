@@ -146,12 +146,14 @@ pub(crate) struct CollectionsResult {
     collections: Vec<WrittenCollection>,
     photos: usize,
     with_depth: usize,
+    /// GPS or altitude were written: on Windows, a second Undo step.
+    gps_written: bool,
     /// Chosen dives that got no photo (no collection).
     empty_dives: Vec<String>,
 }
 
-/// Writes the collections, dive data and per-photo values in one Lightroom
-/// Undo step, then remembers each camera's offset (also when only the GPS
+/// Writes the collections, dive data and per-photo values in Lightroom,
+/// then remembers each camera's offset (also when only the GPS
 /// and altitude could not be written: the offsets are on the photos).
 /// Writes the dives and profiles read with photo search `search`, the one
 /// the screen shows; refused when it is no longer kept, or when `log`, the
@@ -213,8 +215,9 @@ pub(crate) async fn apply_collections(
                 log::warn!("collections not written: {e:?}");
             }
         })?;
-        let photos: usize = written.iter().map(|c| c.count).sum();
+        let photos: usize = written.groups.iter().map(|c| c.count).sum();
         let collections: Vec<WrittenCollection> = written
+            .groups
             .into_iter()
             .filter(|c| c.collection.is_some())
             .collect();
@@ -226,6 +229,7 @@ pub(crate) async fn apply_collections(
             photos,
             collections,
             with_depth,
+            gps_written: written.gps_written,
             empty_dives,
         })
     })

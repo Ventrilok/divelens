@@ -55,8 +55,9 @@ end
 -- if needed), its data and location on its photos, and each photo's own
 -- values. Two catalog writes under one Undo name, the same as the
 -- selection path's (CatalogWrite.UNDO_NAME), the GPS and altitude in the second
--- (Tagging.splitGps, CatalogWrite.writeGpsLater), so one Undo reverts it
--- all. Which groups make or complete their collection is decided by
+-- (Tagging.splitGps, CatalogWrite.writeGpsLater), so Undo reverts it
+-- all (one step on macOS, two on Windows).
+-- Which groups make or complete their collection is decided by
 -- Tagging.collectionWrites. What each photo carries is read inside the
 -- first write, as on the selection path: an altitude Dive Lens wrote from a
 -- depth now cleared, or from another dive's, is cleared in the second

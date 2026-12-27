@@ -16,13 +16,14 @@ import type { DiveLog, Settings } from "../types";
 import { summary, type Applied } from "./rules";
 import type { Journey } from "./state";
 import { StepLayout } from "./StepLayout";
-import { collectionLine, emptyDives, separatelyLabel, summaryNotices, writtenCollections } from "./summary";
+import { collectionLine, emptyDives, separatelyLabel, summaryNotices, undoReminder, writtenCollections } from "./summary";
 
 export function SummaryStep({
   applied,
   journey,
   log,
   settings,
+  os,
   onHandleSeparately,
   onDone,
 }: {
@@ -30,6 +31,8 @@ export function SummaryStep({
   journey: Journey;
   log: DiveLog;
   settings: Settings;
+  /** The computer's system (AppInfo.os). */
+  os: string;
   /** Catalog path: to step 3 with only these dives ticked, the photos looked for again. */
   onHandleSeparately: (ids: string[]) => void;
   /** Both paths: a new run at step 1, the path kept, nothing ticked or chosen. */
@@ -45,7 +48,7 @@ export function SummaryStep({
       bar={
         <>
           <div className="selection-text">
-            <span className="muted small">{t("coll.undoHint")}</span>
+            <span className="muted small">{undoReminder(applied, os)}</span>
           </div>
           <div className="selection-actions">
             {applied.path === "catalog" ? (

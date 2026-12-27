@@ -64,13 +64,15 @@ pub(crate) struct TagChoice {
 }
 
 /// What Apply wrote on the selection path: the number of photos tagged, of which
-/// with per-photo values and a depth (0 with the dive details unticked), and
-/// the collection the selection was put in, if one was written.
+/// with per-photo values and a depth (0 with the dive details unticked),
+/// whether GPS or altitude were written, and the collection the selection was
+/// put in, if one was written.
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub(crate) struct TagApplied {
     count: usize,
     with_depth: usize,
+    gps_written: bool,
     collection: Option<WrittenCollection>,
 }
 
@@ -79,6 +81,7 @@ impl From<usize> for TagApplied {
         Self {
             count,
             with_depth: 0,
+            gps_written: false,
             collection: None,
         }
     }
@@ -154,7 +157,7 @@ fn tag_request(
 }
 
 /// Tags the photos selected in Lightroom (at the moment Lightroom gets the
-/// request) with a dive's data and/or a location, in one undoable step.
+/// request) with a dive's data and/or a location, undoable in Lightroom.
 /// `log` is the dive log the screen shows: refused when it changed. When
 /// the dive has a profile, the photos taken during it also get their
 /// per-photo values and clock offset, computed for the selection the
@@ -188,6 +191,7 @@ pub(crate) async fn tag_selection(
         Ok(TagApplied {
             count,
             with_depth,
+            gps_written: written.gps_written,
             collection: written.collection,
         })
     })

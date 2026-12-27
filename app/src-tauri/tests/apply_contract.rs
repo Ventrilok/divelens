@@ -137,6 +137,8 @@ fn the_undo_names_match() {
             "DiveLens",
             "tag.err.gpsNotWrittenDetail",
         ),
+        ("CatalogWrite.lua", "DiveLens", "tag.err.linkLost"),
+        ("CatalogWrite.lua", "DiveLens", "coll.err.linkLost"),
     ] {
         let (english, french, german) = undo_names(&plugin_file(source), key);
         assert!(

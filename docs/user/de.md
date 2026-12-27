@@ -170,7 +170,7 @@ Auf dem Weg **Lightroom-Auswahl**:
 
 **Gut zu wissen vor dem Anwenden** listet auf, was nichts oder weniger erhält: die Tauchgänge ohne Foto und die Fotos außerhalb der Tauchgänge (**Gesamter Katalog**), die Fotos, die keine Tiefe erhalten (**Lightroom-Auswahl**), und die verwendeten Einheiten.
 
-Die Leiste unten fasst zusammen, was geschrieben wird („N Fotos · N Sammlungen“), und erinnert daran, dass ein einziges Rückgängig alles zurücknimmt. Klicken Sie auf **Auf N Fotos anwenden**. Auf dem Weg **Gesamter Katalog** ist N jedes in den angekreuzten Tauchgängen gefundene Foto. Auf dem Weg **Lightroom-Auswahl** werden die Fotos geschrieben, die **im Moment des Klicks** in Lightroom ausgewählt sind.
+Die Leiste unten fasst zusammen, was geschrieben wird („N Fotos · N Sammlungen“), und erinnert daran, dass es in Lightroom rückgängig gemacht werden kann. Klicken Sie auf **Auf N Fotos anwenden**. Auf dem Weg **Gesamter Katalog** ist N jedes in den angekreuzten Tauchgängen gefundene Foto. Auf dem Weg **Lightroom-Auswahl** werden die Fotos geschrieben, die **im Moment des Klicks** in Lightroom ausgewählt sind.
 
 **Anwenden** bleibt ausgegraut, mit dem Grund in der Leiste, bis etwas geschrieben werden kann, zum Beispiel:
 
@@ -289,7 +289,7 @@ Auf dem Weg **Gesamter Katalog** wird **GPS** allein (oder **Ort** allein) nicht
 
 **Fotos außerhalb der Tauchgangszeit, auf dem Weg Lightroom-Auswahl.** Sie werden dem gewählten Tauchgang trotzdem zugeordnet: Sie erhalten seine Daten, seinen Tauchplatz und seine Sammlung, aber keine Tiefe, Temperatur, Zeit und keinen Zeitversatz. Schritt 3 listet sie unter **Außerhalb der Tauchgangszeit** auf, Schritt 4 unter **Gut zu wissen vor dem Anwenden**, und die Zusammenfassung zählt sie als Fotos ohne Tiefe. Nicht für diesen Tauchgang gedacht? Entfernen Sie sie vor **Anwenden** in Lightroom aus der Auswahl. Auf dem Weg **Gesamter Katalog** tut **An der Oberfläche aufgenommene Fotos einbeziehen** dasselbe für Fotos, die kurz vor oder kurz nach einem Tauchgang aufgenommen wurden: Sie erhalten die Tauchgangsdaten, den Tauchplatz, den Zeitversatz und die Sammlung, ohne Tiefe.
 
-**Rückgängig.** Unabhängig von den Optionen ist ein **Anwenden** ein Schritt in Lightroom: **Bearbeiten › Rückgängig: Dive Lens** nimmt alles zurück, was es geschrieben hat, GPS und Höhe inbegriffen ([Abschnitt 8](#8-rückgängig)).
+**Rückgängig.** Unabhängig von den Optionen nimmt **Bearbeiten › Rückgängig: Dive Lens** in Lightroom alles zurück, was ein **Anwenden** geschrieben hat, GPS und Höhe inbegriffen: auf dem Mac einmal; unter Windows zweimal, wenn GPS-Koordinaten oder Höhe geschrieben wurden, sonst einmal ([Abschnitt 8](#8-rückgängig)).
 
 ---
 
@@ -365,7 +365,7 @@ Mit **Kein Tauchgang — nur Ort** wird Schritt 3 übersprungen. In Schritt 4 wi
 
 ## 8. Rückgängig
 
-**Bearbeiten › Rückgängig** in Lightroom nimmt alles zurück, was ein **Anwenden** geschrieben hat, in einem Schritt, GPS-Koordinaten und Höhe inbegriffen, auf beiden Wegen. Im Menü Bearbeiten von Lightroom heißt es **Rückgängig: Dive Lens**.
+**Bearbeiten › Rückgängig** in Lightroom nimmt alles zurück, was ein **Anwenden** geschrieben hat, GPS-Koordinaten und Höhe inbegriffen, auf beiden Wegen. Im Menü Bearbeiten von Lightroom heißt es **Rückgängig: Dive Lens**. Auf dem Mac wählen Sie es einmal. Unter Windows wählen Sie es zweimal, wenn GPS-Koordinaten oder Höhe geschrieben wurden (das erste Mal macht GPS-Koordinaten und Höhe rückgängig, das zweite Mal den Rest), sonst einmal: Die Zusammenfassung sagt es Ihnen.
 
 - Eine von **Anwenden** erstellte Sammlung verschwindet damit; Fotos, die einer vorhandenen Sammlung hinzugefügt wurden, verlassen sie.
 - **Beim ersten Mal**, wenn der Sammlungssatz (standardmäßig **Dive Lens**) noch nicht existiert, erstellt Dive Lens ihn kurz vor dem Schreiben. Ist er nach dem Rückgängig noch da, leer, entfernt ihn ein zweites **Rückgängig: Dive Lens**, oder löschen Sie ihn in Lightroom. Wird das Schreiben abgelehnt, nachdem der Satz erstellt wurde, bleibt der leere Satz: Machen Sie es rückgängig oder löschen Sie ihn in Lightroom.

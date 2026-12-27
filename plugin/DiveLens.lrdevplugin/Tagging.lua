@@ -313,13 +313,13 @@ end
 
 --- What the second write of an "Apply" did, from `ok` and `status` (as for
 --- writeFailure), and `cleared` and `refused` (altitudes cleared, and
---- altitudes Lightroom refused to clear): { written = true, cleared,
---- refused }, or { written = false, error = message, or nil when Lightroom
---- kept the catalog busy }.
+--- altitudes Lightroom refused to clear): { written = true, gpsWritten =
+--- true, cleared, refused }, or { written = false, error = message, or nil
+--- when Lightroom kept the catalog busy }.
 function Tagging.secondWriteResult(ok, status, cleared, refused)
     if not ok then return { written = false, error = tostring(status) } end
     if status ~= "executed" then return { written = false } end
-    return { written = true, cleared = cleared, refused = refused }
+    return { written = true, gpsWritten = true, cleared = cleared, refused = refused }
 end
 
 --- The answer to the "Apply" `id`, once both writes are over. `outcome`:
@@ -327,7 +327,9 @@ end
 --- `second`, the second write's result (secondWriteResult), false when the
 --- first wrote nothing. Nothing written: "applyFailed", "error" or "busy";
 --- the first write only (dive data and location text, no GPS):
---- "applyFailed", "gpsNotWritten"; both: `done`, as it is.
+--- "applyFailed", "gpsNotWritten"; both: `done`, with `gpsWritten`, false when
+--- there was no GPS or altitude to write: the app tells the diver how many
+--- Undo steps there are (two on Windows when true).
 function Tagging.applyReply(id, outcome, done)
     local reason, detail = Tagging.writeFailure(outcome.ok, outcome.status)
     if reason then return { type = "applyFailed", id = id, reason = reason, detail = detail } end
@@ -335,6 +337,7 @@ function Tagging.applyReply(id, outcome, done)
     if not second.written then
         return { type = "applyFailed", id = id, reason = "gpsNotWritten", detail = second.error }
     end
+    done.gpsWritten = second.gpsWritten
     return done
 end
 
@@ -366,8 +369,9 @@ end
 -- section 3). Never the marker in the second write: Lightroom's Undo of a
 -- GPS or an altitude has only been checked written alone. If the second
 -- write does not happen, the marker and the altitude disagree, and
--- altitudeClears then leaves the altitude: the safe side. One Undo reverts
--- both writes, marker included.
+-- altitudeClears then leaves the altitude: the safe side. Undo reverts both
+-- writes, marker included: one step on macOS, two on Windows, the altitude
+-- first.
 local function photoChanges(photo)
     if type(photo) ~= "table" or not text(photo.id) or not text(photo.clockOffset) then
         return nil, "bad photo"

@@ -261,6 +261,8 @@ export interface TagApplied {
   count: number;
   /** Of which with per-photo values and a depth; 0 with the dive details unticked. */
   withDepth: number;
+  /** GPS or altitude were written: on Windows, a second Undo step. */
+  gpsWritten: boolean;
   /** The collection the selection was put in; null when none was written. */
   collection: WrittenCollection | null;
 }
@@ -365,6 +367,8 @@ export interface CollectionsResult {
   collections: WrittenCollection[];
   photos: number;
   withDepth: number;
+  /** GPS or altitude were written: on Windows, a second Undo step. */
+  gpsWritten: boolean;
   emptyDives: string[];
 }
 
@@ -428,6 +432,7 @@ export interface CollectionSet {
 
 export interface AppInfo {
   version: string;
+  /** "macos" or "windows". */
   os: string;
   /** The app's log file, next to the plugin's. */
   logPath: string | null;
