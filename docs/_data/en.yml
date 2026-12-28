@@ -165,3 +165,6 @@ questions:
       a: Dive Lens checks whether a new version exists. You choose when to install it, and you can turn the check off.
     - q: What is the licence, and where do I find help?
       a: Dive Lens is free and distributed under the GPL v3 licence. For help, see the user guide or open an issue on GitHub.
+guide:
+  contents: Contents
+  table: Table

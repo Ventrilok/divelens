@@ -166,7 +166,7 @@ Dans le chemin **Les photos sélectionnées dans Lightroom** :
   - **Profondeur dans l'altitude GPS**, en dessous, grisée quand **Détails de la plongée** est décochée : écrit aussi la profondeur dans l'altitude GPS, en valeur négative, en mètres, sur les photos qui ont une profondeur (section 6).
 - **Détails du site** : le lieu et le GPS du site de la plongée, ou d'un autre site de votre carnet.
   - **Tout le catalogue** : **Site de chaque plongée**, ou **Autre site, le même pour toutes les photos…**.
-  - **Les photos sélectionnées dans Lightroom** : **Site de la plongée : <nom>**, ou **Autre site…**.
+  - **Les photos sélectionnées dans Lightroom** : **Site de la plongée : \<nom>**, ou **Autre site…**.
   - **Autre site** : choisi par pays › lieu › site parmi les sites de votre carnet. Son GPS est modifiable avant d'appliquer, en degrés décimaux (par exemple `12.5000` et `-45.2500`). Les collections gardent le nom du site de leur plongée. BlueDive n'a pas de liste de sites : Dive Lens la construit à partir des plongées.
   - **Lieu** : pays, ville et lieu. **GPS** : la position. Décochez l'un pour n'écrire que l'autre. Un site sans GPS laisse en place le GPS déjà présent sur la photo.
 
@@ -269,7 +269,7 @@ Dans les tableaux, « Gardé » veut dire que Dive Lens ne touche pas au champ :
 | Les options cochées ne laissent rien à écrire sur aucune photo : par exemple **GPS** seul sur un site sans GPS, ou **Lieu** seul sur un site sans nom, ni pays, ni ville | « Rien à écrire avec ces options. » |
 | **Tout le catalogue** : aucune photo ne tombe dans les plongées cochées | « Aucune photo ne tombe dans les plongées : ajustez les décalages d'horloge. » |
 | **Les photos sélectionnées dans Lightroom** : aucune photo sélectionnée | « Sélectionnez des photos dans Lightroom » |
-| **Créer les collections** cochée, et l'ensemble de collections choisi dans les réglages n'est plus dans le catalogue | « L'ensemble choisi dans les réglages (<emplacement>) n'est plus dans le catalogue. Choisissez un autre emplacement dans les réglages. », avec **Ouvrir les réglages** |
+| **Créer les collections** cochée, et l'ensemble de collections choisi dans les réglages n'est plus dans le catalogue | « L'ensemble choisi dans les réglages (\<emplacement>) n'est plus dans le catalogue. Choisissez un autre emplacement dans les réglages. », avec **Ouvrir les réglages** |
 
 Dans le chemin **Tout le catalogue**, **GPS** seul (ou **Lieu** seul) n'est pas refusé quand seuls certains sites des plongées le donnent : seules les photos de ces plongées le reçoivent. L'effet affiché à droite de **Détails du site** compte les photos qui reçoivent vraiment quelque chose, tandis que **Appliquer à N photos** compte toujours toutes les photos trouvées.
 
@@ -405,7 +405,7 @@ Chaque modification est enregistrée immédiatement.
 - Si l'ensemble choisi dans **Placer dans** n'est plus dans le catalogue, l'étape 4 le signale tant que **Créer les collections** est cochée, et **Appliquer** reste grisé jusqu'à ce que vous choisissiez un autre emplacement ici.
 
 **Décalages d'horloge mémorisés**
-- Sous le titre, « Gardés pour chaque appareil après « Appliquer » et proposés à nouveau à l'étape Horloges, pour <application>. » La liste montre les appareils dont le décalage est mémorisé pour l'application de plongée choisie plus haut, classés par nom comme à l'étape 3. Chaque ligne donne le nom de l'appareil comme sur sa carte de l'étape 3 (son modèle, ou « Appareil inconnu »), avec dessous « n° <numéro de série> » quand les photos le donnent ; à droite, son décalage comme sur la carte (par exemple « +04:00 », « +00:00 » ou « −00:30 »), et **Oublier**. Sans aucun : « Aucun décalage d'horloge mémorisé. »
+- Sous le titre, « Gardés pour chaque appareil après « Appliquer » et proposés à nouveau à l'étape Horloges, pour \<application>. » La liste montre les appareils dont le décalage est mémorisé pour l'application de plongée choisie plus haut, classés par nom comme à l'étape 3. Chaque ligne donne le nom de l'appareil comme sur sa carte de l'étape 3 (son modèle, ou « Appareil inconnu »), avec dessous « n° \<numéro de série> » quand les photos le donnent ; à droite, son décalage comme sur la carte (par exemple « +04:00 », « +00:00 » ou « −00:30 »), et **Oublier**. Sans aucun : « Aucun décalage d'horloge mémorisé. »
 - **Oublier** retire aussitôt le décalage de cet appareil, sans demander de confirmation, et sa ligne disparaît. La fois suivante, l'étape 3 part de +00:00 sur sa carte, sans **décalage mémorisé** ; **Suggérer** retrouve le décalage. Les autres appareils, et les décalages gardés pour les autres applications de plongée, restent.
 - Rien ne change dans Lightroom : le décalage d'horloge déjà écrit sur les photos reste.
 - Oublié pendant un parcours, dans l'un ou l'autre chemin : au retour des Réglages, l'appareil n'est plus présenté comme mémorisé. Si sa carte de l'étape 3 portait encore l'étiquette **décalage mémorisé**, elle repart de +00:00, comme une nouvelle recherche la montrerait ; un décalage réglé à la main reste tel quel, de même qu'un décalage trouvé par **Suggérer**, sauf s'il est égal au décalage mémorisé (la carte porte alors encore l'étiquette). L'étiquette disparaît, de même que « avec le décalage mémorisé de… » sous **Couvre la sélection** à l'étape 2. Les compteurs et **Couvre la sélection** suivent le décalage que la carte montre désormais, et **Appliquer** n'écrit et ne mémorise que ce que montrent les cartes.
@@ -421,7 +421,7 @@ Chaque modification est enregistrée immédiatement.
 
 **Mises à jour**
 - **Vérifier automatiquement** (activé par défaut) : au lancement de Dive Lens, au plus une fois par jour, Dive Lens regarde sur GitHub s'il existe une nouvelle version. Rien ne s'installe sans votre accord.
-- **Vérifier maintenant** le fait tout de suite. Sous **Dive Lens <version>**, la ligne dit si votre version est à jour et quand la dernière vérification a eu lieu.
+- **Vérifier maintenant** le fait tout de suite. Sous **Dive Lens \<version>**, la ligne dit si votre version est à jour et quand la dernière vérification a eu lieu.
 - Quand une nouvelle version existe, un bandeau le signale en haut de l'écran : **Voir** ouvre cette section, **×** ferme le bandeau jusqu'à la version suivante. Ici, **Nouveautés** ouvre la page de la version sur GitHub, et **Installer** l'installe.
 - **Installer** télécharge la nouvelle version, vérifie qu'elle vient bien de Dive Lens (signature), remplace l'application et la partie Lightroom, puis Dive Lens redémarre. Pas pendant une écriture dans Lightroom.
 - Ensuite, **redémarrez Lightroom** : il ne charge la nouvelle partie Dive Lens qu'à son démarrage. Jusque-là, Dive Lens affiche « Redémarrez Lightroom pour terminer la mise à jour de Dive Lens. », et la barre d'état **Redémarrez Lightroom**.

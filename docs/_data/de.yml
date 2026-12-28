@@ -166,3 +166,6 @@ questions:
       a: Dive Lens prüft, ob es eine neue Version gibt. Sie entscheiden, wann Sie sie installieren, und können diese Suche ausschalten.
     - q: Welche Lizenz gilt und wo finde ich Hilfe?
       a: Dive Lens ist kostenlos und steht unter der Lizenz GPL v3. Hilfe finden Sie im Benutzerhandbuch oder über ein Issue auf GitHub.
+guide:
+  contents: Inhalt
+  table: Tabelle

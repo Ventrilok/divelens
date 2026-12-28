@@ -197,3 +197,40 @@ figcaption { margin-top: 14px; text-align: center; }
 .footer { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; padding: 18px 0 30px; border-top: 1px solid var(--line); color: var(--mu); font-size: 14px; }
 .footer .by { margin-right: auto; }
 .footer a { display: inline-flex; align-items: center; min-height: 44px; }
+
+.nav [aria-current] { color: var(--tx); }
+.guide { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 48px; padding: 40px 0 64px; }
+/* 100px: below the header, which stays in view. */
+.contents { position: sticky; top: 100px; align-self: start; max-height: calc(100dvh - 120px); overflow-y: auto; font-size: 15px; }
+.contents p { font-weight: 700; }
+.guide li a { color: var(--mu); text-decoration: none; }
+.guide article li a { color: var(--lk); text-decoration: underline; }
+.guide li a:hover { color: var(--tx); }
+.contents a, .contents-small a { display: block; padding: 7px 0; }
+.contents-small { display: none; padding: 0 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.contents-small summary { padding: 14px 0; font-weight: 600; }
+.contents-small ul { padding-bottom: 12px; }
+.contents-small a { padding: 11px 0; }
+@media (max-width: 900px) {
+  .guide { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 28px; }
+  .contents { display: none; }
+  .contents-small { display: block; }
+}
+article { max-width: 760px; line-height: 1.65; overflow-wrap: break-word; }
+article h1 { margin-top: 0; font-size: clamp(32px, 4.5vw, 46px); line-height: 1.1; }
+article h2 { margin-top: 56px; font-size: 28px; }
+article h3 { margin-top: 36px; font-size: 21px; }
+article p, article ul, article ol, article blockquote, .scroll { margin: 16px 0 0; }
+article ul { list-style: disc; }
+article ul, article ol { padding-left: 24px; }
+article li { margin-top: 8px; }
+article li > ul, article li > ol { margin-top: 0; }
+article hr { display: none; }
+article blockquote { padding: 2px 0 2px 18px; border-left: 3px solid var(--ac); color: var(--mu); }
+article blockquote p { margin: 0; }
+article code { padding: 2px 5px; border-radius: 5px; background: var(--alt); font-size: .88em; }
+article pre { overflow-x: auto; }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+.scroll table { border-collapse: collapse; background: var(--card); font-size: 14px; line-height: 1.45; }
+.scroll th, .scroll td { min-width: 110px; padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.scroll tr:last-child td { border-bottom: 0; }

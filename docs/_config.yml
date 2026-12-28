@@ -10,7 +10,32 @@ exclude:
   - architecture.md
   - archive
   - contributing
-  - user
   - check-site.mjs
   - Gemfile
   - Gemfile.lock
+# The user guide: the "?" of the app opens the same files on GitHub, so they hold no front matter.
+defaults:
+  - scope: { path: user/en.md }
+    values:
+      layout: guide
+      lang: en
+      ref: guide/
+      permalink: /guide/
+      title: "Dive Lens user guide: dive logs in Lightroom Classic"
+      description: "How to install and use Dive Lens in Lightroom Classic: choose your photos and dives, set the camera clocks, check, apply and undo. With settings and troubleshooting."
+  - scope: { path: user/fr.md }
+    values:
+      layout: guide
+      lang: fr
+      ref: guide/
+      permalink: /fr/guide/
+      title: "Guide de Dive Lens : carnet de plongée et Lightroom Classic"
+      description: "Installer et utiliser Dive Lens dans Lightroom Classic : choisir les photos et les plongées, régler l’horloge des appareils, vérifier, appliquer et annuler. Avec les réglages et le dépannage."
+  - scope: { path: user/de.md }
+    values:
+      layout: guide
+      lang: de
+      ref: guide/
+      permalink: /de/guide/
+      title: "Dive Lens Benutzerhandbuch: Logbuch und Lightroom Classic"
+      description: "Dive Lens in Lightroom Classic installieren und verwenden: Fotos und Tauchgänge wählen, Kamerazeit abgleichen, prüfen, anwenden und rückgängig machen. Mit Einstellungen und Problembehebung."
