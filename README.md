@@ -11,6 +11,7 @@
 ![Lightroom Classic 14+](https://img.shields.io/badge/Lightroom%20Classic-14%2B-31a8ff)
 [![License: GPL v3](https://img.shields.io/badge/license-GPL%20v3-green)](LICENSE)
 
+[**Website**](https://divelens.querton.com) ·
 [**Download**](https://github.com/Ventrilok/divelens/releases/latest) ·
 User guide: [English](docs/user/en.md) · [Français](docs/user/fr.md) · [Deutsch](docs/user/de.md) ·
 [Report a problem](https://github.com/Ventrilok/divelens/issues/new/choose)

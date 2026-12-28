@@ -12,7 +12,7 @@ local LrHttp = import "LrHttp"
 local Launch = require "Launch"
 local Link = require "Link"
 
-local WEBSITE = "www.querton.com/divelens"
+local WEBSITE = "divelens.querton.com"
 local GITHUB = "github.com/Ventrilok/divelens"
 
 -- An address as shown, with a button opening it in the browser.
