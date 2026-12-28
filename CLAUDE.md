@@ -12,6 +12,7 @@ Dive Lens links underwater photos in Adobe Lightroom Classic with dive-log data.
 - `docs/architecture.md` describes the system as built and the decisions that still constrain it. Update it when a story changes one of them.
 - `docs/archive/` holds the former French spec and dated designs: history only, never updated.
 - `docs/user/` is the user guide, in English, French and German.
+- `docs/` is also the source of the website https://divelens.querton.com (`docs/architecture.md`, "Website").
 
 ## Issues
 
@@ -61,6 +62,11 @@ From `app/`:
 - Dev window: `npm run tauri dev` (connects to Lightroom by itself)
 - Build the app Lightroom launches in development: `npm run tauri build -- --bundles app` (macOS), `npm run tauri build -- --no-bundle` (Windows)
 
+Website, from the repository root:
+
+- Preview on http://localhost:4000 (needs Docker, restart it after a change of `_config.yml`): `docker run --rm -p 4000:4000 -v "$PWD/docs":/srv -v /tmp/divelens-site:/site -w /srv -e BUNDLE_PATH=/site/gems -e JEKYLL_ENV=production ruby:3.3 sh -c "bundle install && bundle exec jekyll serve --host 0.0.0.0 -d /site/html"`
+- Check the pages it built: `node docs/check-site.mjs /tmp/divelens-site/html`
+
 ## Checks before committing
 
 CI runs every check on macOS and Windows for each push to a pull request, except when only documentation changed (`docs/`, Markdown files, `LICENSE`). Run the checks for what changed and fix failures; never skip, disable or loosen a test.
@@ -68,6 +74,7 @@ CI runs every check on macOS and Windows for each push to a pull request, except
 - Always: the format check.
 - `core/` or `libdivecomputer-sys/`: core lint and core tests; the app checks too when what the core exposes to the app changed.
 - App, front end or plug-in: `npm test`, `npm run build`, app lint, app tests.
+- Website: build it and run `docs/check-site.mjs`; its own workflow does the same on a pull request that touches `docs/`.
 
 ## Architecture
 
@@ -84,7 +91,7 @@ CI runs every check on macOS and Windows for each push to a pull request, except
 
 ## Visible text
 
-Every visible text exists in English, French and German. The places: `app/src/i18n/en.ts`, `fr.ts` and `de.ts` (English defines the keys); the plug-in's `LOC` strings, `TranslatedStrings_fr.txt` and `TranslatedStrings_de.txt`; each application's description in `core/`; the installers (`packaging/macos/resources/*.lproj`, the `[Messages]` section of `packaging/windows/divelens.iss`); the user guide in `docs/user/`.
+Every visible text exists in English, French and German. The places: `app/src/i18n/en.ts`, `fr.ts` and `de.ts` (English defines the keys); the plug-in's `LOC` strings, `TranslatedStrings_fr.txt` and `TranslatedStrings_de.txt`; each application's description in `core/`; the installers (`packaging/macos/resources/*.lproj`, the `[Messages]` section of `packaging/windows/divelens.iss`); the user guide in `docs/user/`; the website (`docs/_data/en.yml`, `fr.yml` and `de.yml`, and the title and description in each page's front matter).
 
 Visible text says "Dive Lens", two words. Identifiers keep "DiveLens" / "divelens".
 
@@ -115,7 +122,7 @@ Also never:
 ## Git & GitHub
 
 - Never work on `main` or on a correction branch `release/<major>.<minor>`: both change only through pull requests. Branches are `<type>/<short-kebab-slug>`, with the issue number when there is one (`fix/12-empty-profile`).
-- Commits follow Conventional Commits: `<type>(<scope>): <description>`, imperative, lower-case, no trailing period, at most 72 characters. Types: `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `style`, `revert`. Scopes: `core`, `macdive`, `subsurface`, `bluedive`, `app`, `plugin`, `link`, `deps`, and one per new dive application.
+- Commits follow Conventional Commits: `<type>(<scope>): <description>`, imperative, lower-case, no trailing period, at most 72 characters. Types: `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `style`, `revert`. Scopes: `core`, `macdive`, `subsurface`, `bluedive`, `app`, `plugin`, `link`, `site`, `deps`, and one per new dive application.
 - Pull requests are squash-merged: the title follows the commit format. Fill in `.github/pull_request_template.md`, including "Visible choices".
 - Never switch the branch of a working tree: parallel work goes in a separate worktree, on its own branch.
 - Commit and push on the work's branch without asking, and open the pull request when the work is ready for review. Never merge: I merge pull requests myself.

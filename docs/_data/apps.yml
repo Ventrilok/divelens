@@ -1,0 +1,4 @@
+# The dive applications, in the order used everywhere on the site.
+- { id: bluedive, name: BlueDive, url: "https://www.bluedive.app", address: bluedive.app }
+- { id: subsurface, name: Subsurface, url: "https://subsurface-divelog.org", address: subsurface-divelog.org }
+- { id: macdive, name: MacDive, url: "https://www.mac-dive.com", address: mac-dive.com }

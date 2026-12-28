@@ -1,0 +1,46 @@
+name: Website
+
+# The website https://divelens.querton.com is built from docs/ by GitHub Pages
+# itself, at each push to main. This workflow:
+#
+# - checks a pull request that touches docs/: same build, then docs/check-site.mjs;
+# - asks for a new build when a stable version is published, so the version and
+#   the download links on the site follow. GitHub runs the workflow as it is at
+#   the release's tag: a tag older than this file asks for nothing.
+
+on:
+  pull_request:
+    paths:
+      - docs/**
+      - .github/workflows/site.yml
+  release:
+    types: [released]
+
+permissions: {}
+
+jobs:
+  check:
+    name: Check the website
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
+        with:
+          source: ./docs
+          destination: ./_site
+      - run: node docs/check-site.mjs _site
+
+  rebuild:
+    name: Rebuild the website
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: gh api -X POST "repos/$REPO/pages/builds"

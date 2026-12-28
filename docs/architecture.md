@@ -14,6 +14,7 @@ The system as built, and the decisions that still constrain it. Update this page
 | Licence | Free and open source (GPL v3); no licence key, no trial |
 | Distribution | GitHub Releases: a zip and an installer per system; automatic updates from the app |
 | Documentation | `docs/user/`, one Markdown file per language |
+| Website | https://divelens.querton.com, built from `docs/` by GitHub Pages |
 
 ## Plug-in and app
 
@@ -138,6 +139,16 @@ Altitude ("Copy depth to GPS altitude"):
 - No release notes in the app, only a link to the release page: no text comes from the server.
 - Betas: offered only to divers who tick "Get beta versions" (off by default). Ticked: the newest published version, beta or stable; unticked: the latest stable. On a beta, when the latest stable is older, "Go back to the stable version" installs it and unticks the box.
 - A beta never changes the settings or offsets files in a way the previous stable version cannot read: the stable version reads newer files and ignores what it does not know. What a beta wrote in the catalog stays after going back. Before publishing a beta that adds or changes a Dive Lens field, check in Lightroom that going back keeps the values.
+
+## Website
+
+- https://divelens.querton.com is a static site: GitHub Pages builds `docs/` of `main` with its own Jekyll, without a workflow of ours. `docs/_config.yml` leaves out what is not a page of the site. Ruled out: WordPress (the guide would be copied by hand), a front-end framework.
+- Each page has one address per language: English at `/`, French under `/fr/`, German under `/de/`, the same path after that. No language is chosen from the browser. The section ids (`result`, `steps`, `compatibility`, `download`, `questions`) are the same in the three languages.
+- Texts are in `docs/_data/<language>.yml`, layouts hold none; a page's title and description are in its front matter. The dive applications come from `docs/_data/apps.yml`, in the order BlueDive, Subsurface, MacDive.
+- No cookie, nothing loaded from another host (fonts included). The theme is the device's until the theme button is used; that choice stays in the browser (`localStorage`). Every text is readable without scripts.
+- Screenshots: `docs/images/site/<language>/`, one set per language, also used by the README; the app's five steps in the light and the dark theme, the page shows those of its own. They show some of the owner's dives, by the owner's choice (an exception to the rule on real dive logs), without the diver's name, the camera's serial number and the catalog's name. The three values at the top of the page are those of `lightroom.jpg`.
+- The version and the download links are those of the latest stable release when the site is built. `.github/workflows/site.yml` asks for a new build when a stable version is published. GitHub runs that workflow from the release's tag: a version tagged on a correction branch started before the workflow existed needs a new build by hand (`gh api -X POST repos/Ventrilok/divelens/pages/builds`).
+- `docs/check-site.mjs` checks the built pages (three languages, titles, links and passages, images, no outside request, structured data), on each pull request that touches `docs/`.
 
 ## Settings
 

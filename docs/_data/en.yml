@@ -1,0 +1,167 @@
+# Visible texts of the site in English. Same keys in en.yml, fr.yml and de.yml.
+# Quotation marks inside a text are typographic: a text may end up in an HTML attribute.
+locale: en_GB
+cta: Download for free
+nav:
+  label: Sections
+  result: Result
+  steps: How it works
+  compatibility: Compatibility
+  questions: FAQ
+  guide: Guide
+header:
+  menu: Menu
+  languages: Language
+  light: Light theme
+  dark: Dark theme
+  code: Source code on GitHub
+footer:
+  by: Dive Lens, by Pierre-Benoît Querton
+  guide: User guide
+  code: Source code
+  contact: Contact
+hero:
+  eyebrow: Plug-in for Lightroom Classic
+  title: Every photo, matched to its dive.
+  text: Link your underwater photos to your BlueDive, Subsurface or MacDive dive log. Rediscover the dive site, depth, water temperature and elapsed time at the moment of capture, right in Lightroom Classic, wherever the data is available.
+  result: See the result
+  versions: Lightroom Classic 14 or later, on macOS and Windows
+  free: Free, open source, no subscription
+  # The three values and the alt text are those of lightroom.jpg.
+  alt: "Lightroom Classic after Dive Lens: one collection per dive on the left, the photos of a dive in the middle, the dive metadata on the right"
+  values:
+    - { value: "23.0 m", label: Depth }
+    - { value: "29 °C", label: Water temperature }
+    - { value: "07:09", label: Elapsed time }
+  caption: Metadata of the photo shown
+logs:
+  title: Dive Lens reads your dive log
+  text: Directly, with nothing to export first and no change to your log.
+apps:
+  bluedive: { systems: On macOS, short: macOS }
+  subsurface: { systems: On macOS and Windows, short: macOS and Windows }
+  macdive: { systems: On macOS. No longer maintained by its publisher., short: macOS }
+benefits:
+  - title: The depth of each photo
+    text: With the water temperature and the elapsed time when you took the shot, if the dive profile holds this data.
+  - title: One collection per dive
+    text: Your photos grouped in Lightroom by dive number and site name.
+  - title: Dive site and GPS coordinates
+    text: "Site, city, country and position from your log go into Lightroom’s location fields, so maps and exports pick them up."
+result:
+  title: The result in your Lightroom catalog
+  text: "Your collections on one side, the dive details of the selected photo on the other: everything sits where you already work."
+  metadata:
+    width: 533
+    height: 1068
+    alt: The Metadata panel of Lightroom, filled in by Dive Lens
+    title: Your dive data at your fingertips
+    items:
+      - title: Photo
+        text: Depth, water temperature and elapsed time at the moment of the shot, if the dive profile holds this data.
+      - title: Dive
+        text: Number, start and end times, duration, max depth, temperatures and rating.
+      - title: Site
+        text: Site name, city, country and GPS position in Lightroom’s location fields, when your log has them.
+      - title: Origin
+        text: The clock offset applied, and the dive log the data comes from.
+  collections:
+    alt: "The Collections panel of Lightroom: a Dive Lens set with one collection per dive"
+    title: Your dives, arranged in collections
+    items:
+      - title: A “Dive Lens” set
+        text: All your dives in one place. Your other collections stay as they are.
+      - title: One collection per dive
+        text: Named after the dive number and the site.
+      - title: Every photo in one click
+        text: Whichever folder it is stored in.
+steps:
+  title: From dive log to photos in five steps
+  text: You check everything before you apply, and you can undo it in Lightroom.
+  label: The five steps
+  previous: Previous step
+  next: Next step
+  rank: "[n] of [total]"
+  items:
+    - image: scope
+      label: Scope
+      title: Choose your photos
+      text: The entire catalog, or only the photos selected in Lightroom. Start with a single trip.
+      alt: "The Scope step of Dive Lens: the entire catalog or the Lightroom selection"
+    - image: dives
+      label: Dives
+      title: Select your dives
+      text: Find the dives of your trip, then check the site, the profile and the map before you go on.
+      alt: "The Dives step of Dive Lens: the list of dives, with the profile and the map of one of them"
+    - image: clocks
+      label: Clocks
+      title: Synchronize your camera clocks
+      text: Dive Lens suggests a clock offset for each camera and remembers it for next time.
+      alt: "The Clocks step of Dive Lens: the offset of each camera and the preview by dive"
+    - image: review
+      label: Review
+      title: Check and confirm the changes
+      text: Dive data, location and collections. Nothing changes until you click Apply.
+      alt: "The Review & Apply step of Dive Lens: the options for what will be written in Lightroom"
+    - image: summary
+      label: Summary
+      title: See your results
+      text: What was written in the catalog. You can undo the changes with Edit › Undo in Lightroom.
+      alt: "The summary of Dive Lens: the photos and collections written in Lightroom"
+features:
+  title: Built for your workflow
+  items:
+    - icon: clock
+      title: One clock offset per camera
+      text: Suggested by Dive Lens, and kept for next time.
+    - icon: photos
+      title: A whole trip or a few photos
+      text: The entire catalog, matched by capture time, or your selection attached to one dive.
+    - icon: surface
+      title: Even photos taken at the surface
+      text: "On the boat, just before or after: they get the dive data, without a depth."
+    - icon: undo
+      title: Apply with confidence
+      text: Check the changes before you apply them. You can still undo them in Lightroom afterwards.
+    - icon: tour
+      title: A guided tour of each screen
+      text: The first time, Dive Lens shows you what to do at each step.
+    - icon: units
+      title: Metres or feet, °C or °F
+      text: The units of your dive log, or the ones you choose.
+compatibility:
+  title: Compatibility
+  versions: Lightroom Classic 14 or later
+  systems: Systems
+  systems_text: macOS and Windows
+  logs: Dive logs
+  languages: Languages
+  languages_text: English, French, German
+privacy:
+  title: Your data stays with you
+  items:
+    - Your dive log is opened read-only.
+    - "Dive Lens does not send your dive log anywhere. It goes online only for updates and for the site map: the map service receives only the area shown."
+    - Nothing is written in Lightroom Classic before you click “Apply”.
+download:
+  title: Bring your dives into the picture.
+  text: No subscription. No licence key. Just your photos and your dives.
+  mac: Download for macOS
+  windows: Download for Windows
+  code: See the code on GitHub
+  version: Version [version], free and open source
+questions:
+  title: Frequently asked questions
+  items:
+    - q: How do I install Dive Lens?
+      a: Quit Lightroom Classic, run the installer, start Lightroom again, then open Dive Lens from the Library menu. The guide also explains how to install it by hand.
+    - q: Do I have to export my dive log?
+      a: No. Dive Lens reads your BlueDive, Subsurface or MacDive log directly, without changing it.
+    - q: What if a dive has no profile?
+      a: Its photos can still be linked to the dive, its site and its collection. Depth, water temperature and elapsed time at the moment of the shot need a dive profile that holds this data.
+    - q: Is the metadata included in exported photos?
+      a: The fields specific to Dive Lens stay in the Lightroom catalog. Location and GPS coordinates are included in the export according to your settings. If you choose to copy the depth to the GPS altitude, its export depends on those settings too.
+    - q: How do I get updates?
+      a: Dive Lens checks whether a new version exists. You choose when to install it, and you can turn the check off.
+    - q: What is the licence, and where do I find help?
+      a: Dive Lens is free and distributed under the GPL v3 licence. For help, see the user guide or open an issue on GitHub.

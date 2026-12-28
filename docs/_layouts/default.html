@@ -1,0 +1,71 @@
+{%- comment -%}
+Every page gives lang, ref (its address after the language prefix, "" for the home page), title and
+description. The address of a page in a language is that language's prefix, then ref.
+{%- endcomment -%}
+{%- assign t = site.data[page.lang] -%}
+{%- if page.lang == "en" %}{% assign prefix = "/" %}{% else %}{% assign prefix = "/" | append: page.lang | append: "/" %}{% endif -%}
+{%- assign address = site.url | append: prefix | append: page.ref -%}
+{%- assign code = "https://github.com/" | append: site.repository -%}
+{%- assign guide = code | append: "/blob/main/docs/user/" | append: page.lang | append: ".md" -%}
+<!doctype html>
+<html lang="{{ page.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.description }}">
+<link rel="canonical" href="{{ address }}">
+<link rel="alternate" hreflang="en" href="{{ site.url }}/{{ page.ref }}">
+<link rel="alternate" hreflang="fr" href="{{ site.url }}/fr/{{ page.ref }}">
+<link rel="alternate" hreflang="de" href="{{ site.url }}/de/{{ page.ref }}">
+<link rel="alternate" hreflang="x-default" href="{{ site.url }}/{{ page.ref }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dive Lens">
+<meta property="og:title" content="{{ page.title }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:url" content="{{ address }}">
+<meta property="og:locale" content="{{ t.locale }}">
+<meta property="og:image" content="{{ site.url }}/images/site/{{ page.lang }}/lightroom.jpg">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<script>
+// Before the page is drawn: the theme chosen with the button. Without one, the device's (site.css).
+try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; } catch {}
+</script>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<div class="page">
+<header class="header">
+<a class="brand" href="{{ prefix }}"><img src="/assets/logo.svg" alt="" width="30" height="46">Dive Lens</a>
+<button class="square" id="menu" type="button" aria-expanded="false" aria-label="{{ t.header.menu }}"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="cross" d="M6 6l12 12M18 6L6 18"/></svg></button>
+<nav class="nav" aria-label="{{ t.nav.label }}">
+<a href="{{ prefix }}#result">{{ t.nav.result }}</a>
+<a href="{{ prefix }}#steps">{{ t.nav.steps }}</a>
+<a href="{{ prefix }}#compatibility">{{ t.nav.compatibility }}</a>
+<a href="{{ prefix }}#questions">{{ t.nav.questions }}</a>
+<a href="{{ guide }}">{{ t.nav.guide }}</a>
+</nav>
+<nav class="languages" aria-label="{{ t.header.languages }}">
+<a href="/fr/{{ page.ref }}" lang="fr" hreflang="fr" aria-label="Français"{% if page.lang == "fr" %} aria-current="true"{% endif %}>FR</a>
+<a href="/{{ page.ref }}" lang="en" hreflang="en" aria-label="English"{% if page.lang == "en" %} aria-current="true"{% endif %}>EN</a>
+<a href="/de/{{ page.ref }}" lang="de" hreflang="de" aria-label="Deutsch"{% if page.lang == "de" %} aria-current="true"{% endif %}>DE</a>
+</nav>
+<button class="square" id="theme" type="button" data-light="{{ t.header.light }}" data-dark="{{ t.header.dark }}" hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg></button>
+<a class="square" href="{{ code }}" target="_blank" rel="noopener" aria-label="{{ t.header.code }}" title="{{ t.header.code }}">{% include github.html %}</a>
+<a class="button header-cta" href="{{ prefix }}#download">{{ t.cta }}</a>
+</header>
+<main>
+{{ content }}
+</main>
+<footer class="footer">
+<span class="by">{{ t.footer.by }}</span>
+<a href="{{ guide }}">{{ t.footer.guide }}</a>
+<a href="{{ code }}">{{ t.footer.code }}</a>
+<a href="mailto:divelens@querton.com">{{ t.footer.contact }}</a>
+<a href="https://www.querton.com">www.querton.com</a>
+<span class="footer-languages"><a href="/{{ page.ref }}" lang="en" hreflang="en">English</a> · <a href="/fr/{{ page.ref }}" lang="fr" hreflang="fr">Français</a> · <a href="/de/{{ page.ref }}" lang="de" hreflang="de">Deutsch</a></span>
+</footer>
+</div>
+<script src="/assets/site.js"></script>
+</body>
+</html>

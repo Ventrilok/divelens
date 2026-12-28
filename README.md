@@ -15,7 +15,7 @@
 User guide: [English](docs/user/en.md) · [Français](docs/user/fr.md) · [Deutsch](docs/user/de.md) ·
 [Report a problem](https://github.com/Ventrilok/divelens/issues/new/choose)
 
-<img src="docs/images/lightroom.jpg" alt="Lightroom Classic showing a diver photo with its depth, water temperature, dive and site, and one collection per dive" width="900">
+<img src="docs/images/site/en/lightroom.jpg" alt="Lightroom Classic showing a diver photo with its depth, water temperature, dive and site, and one collection per dive" width="900">
 
 </div>
 
@@ -41,19 +41,19 @@ In Lightroom, choose **Library › Plug-in Extras › Open Dive Lens…**. The D
 
 The entire catalog, or the photos selected in Lightroom.
 
-<img src="docs/images/step-scope.png" alt="Step 1: entire catalog or Lightroom selection" width="800">
+<img src="docs/images/site/en/scope-dark.jpg" alt="Step 1: entire catalog or Lightroom selection" width="800">
 
 ### 2. Pick your dives
 
 Search and filter your log, with the profile, site and map of each dive.
 
-<img src="docs/images/step-dives.png" alt="Step 2: the list of dives, with the profile and map of the selected one" width="800">
+<img src="docs/images/site/en/dives-dark.jpg" alt="Step 2: the list of dives, with the profile and map of the selected one" width="800">
 
 ### 3. Set the camera clocks
 
 A camera is rarely on time with the dive computer, and is often still on the time of home. **Suggest** finds the offset for each camera, and a preview shows how many photos fall in each dive.
 
-<img src="docs/images/step-clocks.png" alt="Step 3: the clock offset of each camera and the number of photos per dive" width="800">
+<img src="docs/images/site/en/clocks-dark.jpg" alt="Step 3: the clock offset of each camera and the number of photos per dive" width="800">
 
 ### 4. Review and apply
 
@@ -63,7 +63,7 @@ Choose what gets written: dive details, site details, collections, and if you wi
 
 A summary of what was written. Changed your mind? **Edit › Undo** in Lightroom takes it all back: once on Mac; on Windows, twice when GPS or altitude were written.
 
-<img src="docs/images/step-summary.png" alt="Step 5: photos tagged, photos with depth and collections created" width="800">
+<img src="docs/images/site/en/summary-dark.jpg" alt="Step 5: photos tagged, photos with depth and collections created" width="800">
 
 ## Install
 
