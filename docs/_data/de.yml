@@ -153,19 +153,38 @@ download:
   version: Version [version], kostenlos und Open Source
 questions:
   title: Häufige Fragen
+  all: "Alle Fragen und Antworten"
+  more: "Mehr dazu im Handbuch"
+  # guide: the passage of the guide with more detail. The home page shows the first six.
   items:
     - q: Wie installiere ich Dive Lens?
       a: Beenden Sie Lightroom Classic, starten Sie das Installationsprogramm, öffnen Sie Lightroom wieder und dann Dive Lens über das Menü „Bibliothek“. Das Handbuch beschreibt auch die Installation von Hand.
+      guide: 1-installieren
     - q: Muss ich mein Logbuch exportieren?
       a: Nein. Dive Lens liest Ihr Logbuch aus BlueDive, Subsurface oder MacDive direkt, ohne es zu verändern.
+      guide: 12-datenschutz
     - q: Und wenn ein Tauchgang kein Tauchprofil hat?
       a: Die Fotos lassen sich trotzdem dem Tauchgang, seinem Tauchplatz und seiner Sammlung zuordnen. Tiefe, Wassertemperatur und verstrichene Zeit im Moment der Aufnahme erfordern ein Tauchprofil, das diese Daten enthält.
+      guide: 5-was-geschrieben-wird
     - q: Sind die Metadaten in exportierten Fotos enthalten?
       a: Die eigenen Felder von Dive Lens bleiben im Lightroom-Katalog. Ortsangaben und GPS-Koordinaten werden je nach Ihren Einstellungen mit exportiert. Wenn Sie die Tiefe in die GPS-Höhe kopieren, hängt auch ihr Export von diesen Einstellungen ab.
+      guide: 10-die-dive-lens-felder-in-lightroom
     - q: Wie erhalte ich Updates?
       a: Dive Lens prüft, ob es eine neue Version gibt. Sie entscheiden, wann Sie sie installieren, und können diese Suche ausschalten.
+      guide: 9-einstellungen
     - q: Welche Lizenz gilt und wo finde ich Hilfe?
       a: Dive Lens ist kostenlos und steht unter der Lizenz GPL v3. Hilfe finden Sie im Benutzerhandbuch oder über ein Issue auf GitHub.
+      guide: 11-problembehebung
+    - q: "Mit welchen Logbüchern funktioniert Dive Lens?"
+      a: "Mit BlueDive, Subsurface und MacDive. Unter macOS mit allen dreien, unter Windows mit Subsurface."
+      guide: 1-installieren
+    - q: "Warum zeigt Windows bei der Installation eine Warnung?"
+      a: "Weil das Installationsprogramm für Windows noch nicht signiert ist. Zeigt Windows „Der Computer wurde durch Windows geschützt“, klicken Sie auf „Weitere Informationen“, dann auf „Trotzdem ausführen“."
+      guide: mit-dem-installationsprogramm
+    - q: "Funktioniert Dive Lens mit Lightroom (Cloud) oder Lightroom auf dem Smartphone?"
+      a: "Nein. Dive Lens funktioniert nur mit Lightroom Classic, Version 14 oder neuer, unter macOS und Windows."
+    - q: "Ist Dive Lens kostenlos?"
+      a: "Ja. Dive Lens ist kostenlos und Open Source, ohne Abo und ohne Lizenzschlüssel."
 guide:
   contents: Inhalt
   table: Tabelle

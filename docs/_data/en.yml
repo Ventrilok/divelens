@@ -152,19 +152,38 @@ download:
   version: Version [version], free and open source
 questions:
   title: Frequently asked questions
+  all: "All questions and answers"
+  more: "Read more in the guide"
+  # guide: the passage of the guide with more detail. The home page shows the first six.
   items:
     - q: How do I install Dive Lens?
       a: Quit Lightroom Classic, run the installer, start Lightroom again, then open Dive Lens from the Library menu. The guide also explains how to install it by hand.
+      guide: 1-install
     - q: Do I have to export my dive log?
       a: No. Dive Lens reads your BlueDive, Subsurface or MacDive log directly, without changing it.
+      guide: 12-privacy
     - q: What if a dive has no profile?
       a: Its photos can still be linked to the dive, its site and its collection. Depth, water temperature and elapsed time at the moment of the shot need a dive profile that holds this data.
+      guide: 5-what-is-written
     - q: Is the metadata included in exported photos?
       a: The fields specific to Dive Lens stay in the Lightroom catalog. Location and GPS coordinates are included in the export according to your settings. If you choose to copy the depth to the GPS altitude, its export depends on those settings too.
+      guide: 10-the-dive-lens-fields-in-lightroom
     - q: How do I get updates?
       a: Dive Lens checks whether a new version exists. You choose when to install it, and you can turn the check off.
+      guide: 9-settings
     - q: What is the licence, and where do I find help?
       a: Dive Lens is free and distributed under the GPL v3 licence. For help, see the user guide or open an issue on GitHub.
+      guide: 11-troubleshooting
+    - q: "Which dive logs does Dive Lens work with?"
+      a: "BlueDive, Subsurface and MacDive. On macOS, all three. On Windows, Subsurface."
+      guide: 1-install
+    - q: "Why does Windows warn me when I install Dive Lens?"
+      a: "Because the Windows installer is not signed yet. If Windows shows “Windows protected your PC”, click “More info”, then “Run anyway”."
+      guide: with-the-installer
+    - q: "Does Dive Lens work with Lightroom (cloud) or Lightroom on a phone?"
+      a: "No. Dive Lens works only with Lightroom Classic, version 14 or later, on macOS and Windows."
+    - q: "Is Dive Lens free?"
+      a: "Yes. Dive Lens is free and open source, with no subscription and no licence key."
 guide:
   contents: Contents
   table: Table

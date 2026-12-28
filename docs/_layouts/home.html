@@ -163,7 +163,8 @@ layout: default
 </section>
 <section class="questions" id="questions">
 <h2>{{ t.questions.title }}</h2>
-{%- for item in t.questions.items %}
+{%- for item in t.questions.items limit: 6 %}
 <details><summary>{{ item.q }}</summary><p>{{ item.a }}</p></details>
 {%- endfor %}
+<a class="all" href="{% unless page.lang == "en" %}/{{ page.lang }}{% endunless %}/faq/">{{ t.questions.all }}</a>
 </section>

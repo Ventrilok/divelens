@@ -1,0 +1,17 @@
+---
+layout: default
+---
+{%- assign t = site.data[page.lang].questions -%}
+{%- if page.lang == "en" %}{% assign guide = "/guide/" %}{% else %}{% assign guide = "/" | append: page.lang | append: "/guide/" %}{% endif -%}
+<div class="answers">
+<h1>{{ t.title }}</h1>
+{%- for item in t.items %}
+<section>
+<h2>{{ item.q }}</h2>
+<p>{{ item.a }}</p>
+{%- if item.guide %}
+<a href="{{ guide }}#{{ item.guide }}" aria-label="{{ t.more }}: {{ item.q }}">{{ t.more }}</a>
+{%- endif %}
+</section>
+{%- endfor %}
+</div>
