@@ -187,3 +187,63 @@ questions:
 guide:
   contents: Contents
   table: Table
+# The pages of the dive applications.
+application:
+  eyebrow: "For Lightroom Classic"
+  download: "Download for free"
+  guide: "Read the guide"
+  reads: "What Dive Lens reads"
+  writes: "What you get in Lightroom Classic"
+  specific: "With [app]"
+  systems: "Works on"
+  site: "[app]’s website"
+  start: "Getting started"
+  others: "Also works with"
+  install: "Install Dive Lens"
+  trouble: "Troubleshooting"
+  install_anchor: "1-install"
+  trouble_anchor: "11-troubleshooting"
+  writes_items:
+    - "On each photo: depth, water temperature and elapsed time at the moment of the shot, if the dive profile holds this data."
+    - "The dive: number, start and end times, duration, max depth, temperatures and rating."
+    - "The site: name, city, country and GPS position, in Lightroom’s location fields."
+    - "One collection per dive, named after the dive number and the site."
+  bluedive:
+    link: "Link BlueDive to Lightroom Classic"
+    lead: "Dive Lens reads your BlueDive log directly on your Mac and matches each underwater photo to its dive in Lightroom Classic. Nothing to export, and BlueDive’s data is never modified."
+    reads: "Your dives as BlueDive keeps them on this Mac: number, times, depths, temperatures, rating, site with its GPS position, and dive profile."
+    items:
+      - title: "Dives imported on the iPhone"
+        text: "They appear in Dive Lens once BlueDive is up to date on the Mac."
+      - title: "Access to allow on macOS 27"
+        text: "macOS first refuses access to BlueDive without asking. Turn on the two BlueDive lines under Dive Lens in System Settings, then reopen Dive Lens. The guide shows where."
+      - title: "Dives without a time zone"
+        text: "Dive Lens uses the time zone BlueDive keeps for each dive. Older dives may have none: Dive Lens leaves them out and tells you how many. You can give them one in BlueDive."
+      - title: "Several divers in one log"
+        text: "Choose whose dives to show. You can change it in Settings."
+  subsurface:
+    link: "Link Subsurface to Lightroom Classic"
+    lead: "Dive Lens reads your Subsurface log directly, on macOS and Windows, and matches each underwater photo to its dive in Lightroom Classic. Nothing to export, and your log is never modified."
+    reads: "The dives of your log: number, times, depths, temperatures, rating, site with its GPS position, and dive profile."
+    items:
+      - title: "A file or the cloud storage"
+        text: "Dive Lens reads a Subsurface file (.xml or .ssrf), or the copy of the cloud storage that Subsurface keeps on your computer."
+      - title: "On Windows too"
+        text: "Subsurface is the dive log Dive Lens reads on Windows. It works the same way on macOS."
+      - title: "Logs in an old format"
+        text: "If your file comes from an old version, open it in Subsurface and save it again."
+      - title: "Several dive computers on one dive"
+        text: "Dive Lens uses the first one, the one Subsurface shows."
+  macdive:
+    link: "Link MacDive to Lightroom Classic"
+    lead: "Dive Lens reads your MacDive log directly on your Mac and matches each underwater photo to its dive in Lightroom Classic. Nothing to export, and your log is never modified."
+    reads: "The dives of your log: number, times, depths, temperatures, rating, site with its GPS position, and the dive profile downloaded from your dive computer."
+    items:
+      - title: "No longer maintained by its publisher"
+        text: "Dive Lens reads the log already on your Mac. If you move to BlueDive or Subsurface, Dive Lens reads those too."
+      - title: "Dives without a profile"
+        text: "A dive typed in by hand, or whose computer download MacDive did not keep, has no profile. Its photos still get the dive and the site, without depth, temperature or elapsed time."
+      - title: "A log kept in iCloud"
+        text: "Choose its location in Dive Lens, and check that it is downloaded on this Mac."
+      - title: "Several divers in one log"
+        text: "Choose whose dives to show. You can change it in Settings."
