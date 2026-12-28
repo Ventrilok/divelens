@@ -228,7 +228,7 @@ This test writes nothing.
 2. Choose **Open Dive Lens…**.
 3. In the app, go to **Dives** (**Entire catalog**, **Next**). Then, in Lightroom, choose **Library › Plug-in Extras › Open Dive Lens…** again.
 4. Choose **Help › Plug-in Extras › Dive Lens Settings…**.
-5. **File › Plug-in Manager…**, choose Dive Lens: click **Open Dive Lens**, then **Open Settings**.
+5. **File › Plug-in Manager…**, choose Dive Lens: click **Open Dive Lens**, then **Open Settings**, then **Open Website**.
 
 **Expected**
 
@@ -236,7 +236,7 @@ This test writes nothing.
 - After step 2: the app opens at Scope; the selection card is greyed.
 - After step 3: the app's window comes to the front at Scope, with **Entire catalog** still chosen.
 - After step 4: the app shows Settings.
-- After step 5: **Open Dive Lens** shows Scope; **Open Settings** shows Settings.
+- After step 5: **Open Dive Lens** shows Scope; **Open Settings** shows Settings; the website line shows `divelens.querton.com`, and **Open Website** opens it in the browser.
 - In a French Lightroom, the two items read « Ouvrir Dive Lens… » and « Réglages de Dive Lens… » (optional).
 
 #### JRN-04 · The Scope step follows the Lightroom selection live
