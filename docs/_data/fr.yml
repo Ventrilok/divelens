@@ -1,0 +1,167 @@
+# Visible texts of the site in French. Same keys in en.yml, fr.yml and de.yml.
+# Quotation marks inside a text are typographic: a text may end up in an HTML attribute.
+locale: fr_FR
+cta: Télécharger gratuitement
+nav:
+  label: Sections
+  result: Résultat
+  steps: Fonctionnement
+  compatibility: Compatibilité
+  questions: FAQ
+  guide: Guide
+header:
+  menu: Menu
+  languages: Langue
+  light: Thème clair
+  dark: Thème sombre
+  code: Code source sur GitHub
+footer:
+  by: Dive Lens, par Pierre-Benoît Querton
+  guide: Guide d’utilisation
+  code: Code source
+  contact: Contact
+hero:
+  eyebrow: Module externe pour Lightroom Classic
+  title: Chaque photo retrouve sa plongée.
+  text: Reliez vos photos sous-marines à votre carnet BlueDive, Subsurface ou MacDive. Retrouvez dans Lightroom Classic le site de plongée, la profondeur, la température de l’eau et le temps écoulé au moment de la prise de vue, selon les données disponibles.
+  result: Voir le résultat
+  versions: Lightroom Classic 14 ou version ultérieure, sur macOS et Windows
+  free: Gratuit, open source, sans abonnement
+  # The three values and the alt text are those of lightroom.jpg.
+  alt: "Lightroom Classic après Dive Lens : les collections par plongée à gauche, les photos d’une plongée au centre, les métadonnées de plongée à droite"
+  values:
+    - { value: "23,0 m", label: Profondeur }
+    - { value: "29 °C", label: Température de l’eau }
+    - { value: "07:09", label: Temps écoulé }
+  caption: Métadonnées associées à la photo affichée
+logs:
+  title: Dive Lens lit votre carnet de plongée
+  text: Directement, sans export préalable et sans modifier votre carnet.
+apps:
+  bluedive: { systems: Sur macOS, short: macOS }
+  subsurface: { systems: Sur macOS et Windows, short: macOS et Windows }
+  macdive: { systems: Sur macOS. N’est plus maintenu par son éditeur., short: macOS }
+benefits:
+  - title: La profondeur de chaque photo
+    text: Avec la température de l’eau et le temps écoulé au moment de la prise de vue, si le profil de plongée contient ces données.
+  - title: Une collection par plongée
+    text: Vos photos regroupées dans Lightroom par numéro de plongée et nom du site.
+  - title: Le site et ses coordonnées GPS
+    text: "Site, ville, pays et position de votre carnet, dans les champs de lieu de Lightroom : la carte et l’export les reprennent."
+result:
+  title: Le résultat dans votre catalogue Lightroom
+  text: "Vos collections d’un côté, les informations de plongée de l’image sélectionnée de l’autre : tout est dans votre environnement de travail habituel."
+  metadata:
+    width: 584
+    height: 1068
+    alt: Le panneau Métadonnées de Lightroom rempli par Dive Lens
+    title: Vos données de plongée à portée de main
+    items:
+      - title: Photo
+        text: Profondeur, température de l’eau et temps écoulé au moment de la prise de vue, si le profil de plongée contient ces données.
+      - title: Plongée
+        text: Numéro, heures de début et de fin, durée, profondeur maximale, températures et note.
+      - title: Site
+        text: Nom du site, ville, pays et coordonnées GPS dans les champs de lieu de Lightroom, si disponibles.
+      - title: Traçabilité
+        text: Décalage d’horloge appliqué et carnet à l’origine des données.
+  collections:
+    alt: "Le panneau Collections de Lightroom : un ensemble Dive Lens et une collection par plongée"
+    title: Vos plongées organisées en collections
+    items:
+      - title: Un ensemble « Dive Lens »
+        text: Toutes vos plongées regroupées, sans modifier vos autres collections.
+      - title: Une collection par plongée
+        text: Identifiée par le numéro et le nom du site.
+      - title: Toutes les photos en un clic
+        text: Quel que soit le dossier dans lequel elles sont stockées.
+steps:
+  title: De votre carnet à vos photos en cinq étapes
+  text: Vous vérifiez tout avant d’appliquer, et vous pouvez annuler dans Lightroom.
+  label: Les cinq étapes
+  previous: Étape précédente
+  next: Étape suivante
+  rank: "[n] sur [total]"
+  items:
+    - image: scope
+      label: Périmètre
+      title: Choisissez vos photos
+      text: Tout le catalogue, ou seulement les photos sélectionnées dans Lightroom. Commencez par un seul voyage.
+      alt: "L’étape Périmètre de Dive Lens : tout le catalogue ou les photos sélectionnées dans Lightroom"
+    - image: dives
+      label: Plongées
+      title: Sélectionnez vos plongées
+      text: "Repérez les plongées du voyage ; vérifiez le site, le profil et la carte avant de continuer."
+      alt: "L’étape Plongées de Dive Lens : la liste des plongées, avec le profil et la carte de l’une d’elles"
+    - image: clocks
+      label: Horloges
+      title: Synchronisez les horloges de vos appareils
+      text: Dive Lens suggère un décalage d’horloge pour chaque appareil photo et le mémorise pour les prochaines utilisations.
+      alt: "L’étape Horloges de Dive Lens : le décalage de chaque appareil photo et l’aperçu par plongée"
+    - image: review
+      label: Vérifier
+      title: Vérifiez et validez les modifications
+      text: Données de plongée, informations de localisation et collections. Rien ne change tant que vous n’avez pas cliqué sur Appliquer.
+      alt: "L’étape Vérifier et appliquer de Dive Lens : les options de ce qui sera écrit dans Lightroom"
+    - image: summary
+      label: Récapitulatif
+      title: Consultez le récapitulatif
+      text: Ce qui a été écrit dans le catalogue. Vous pouvez annuler les modifications depuis le menu Édition › Annuler de Lightroom.
+      alt: "Le récapitulatif de Dive Lens : les photos et les collections écrites dans Lightroom"
+features:
+  title: Conçu pour votre flux de travail
+  items:
+    - icon: clock
+      title: Un décalage d’horloge par appareil
+      text: Suggéré par Dive Lens, et retenu pour la fois suivante.
+    - icon: photos
+      title: Un voyage entier ou quelques photos
+      text: Tout le catalogue par l’heure de prise de vue, ou la sélection rattachée à une plongée.
+    - icon: surface
+      title: Même les photos prises en surface
+      text: "Sur le bateau, juste avant ou après : elles reçoivent les données de la plongée, sans profondeur."
+    - icon: undo
+      title: Appliquer en confiance
+      text: Vérifiez les modifications avant de les appliquer. Vous pouvez ensuite les annuler dans Lightroom.
+    - icon: tour
+      title: Une visite guidée de chaque écran
+      text: La première fois, Dive Lens vous montre quoi faire à chaque étape.
+    - icon: units
+      title: Mètres ou pieds, °C ou °F
+      text: Les unités de votre carnet, ou celles que vous choisissez.
+compatibility:
+  title: Compatibilité
+  versions: Lightroom Classic 14 ou version ultérieure
+  systems: Systèmes
+  systems_text: macOS et Windows
+  logs: Carnets
+  languages: Langues
+  languages_text: Français, anglais, allemand
+privacy:
+  title: Vos données restent chez vous
+  items:
+    - Votre carnet de plongée est consulté en lecture seule.
+    - "Dive Lens n’envoie pas votre carnet. Internet ne sert qu’aux mises à jour et à la carte du site : le service de cartes reçoit seulement la zone affichée."
+    - Rien n’est écrit dans Lightroom Classic avant « Appliquer ».
+download:
+  title: Ramenez vos plongées dans l’image.
+  text: Sans abonnement. Sans clé de licence. Juste vos photos et vos plongées.
+  mac: Télécharger pour macOS
+  windows: Télécharger pour Windows
+  code: Voir le code sur GitHub
+  version: Version [version], gratuite et open source
+questions:
+  title: Questions fréquentes
+  items:
+    - q: Comment installer Dive Lens ?
+      a: Quittez Lightroom Classic, lancez l’installateur, rouvrez Lightroom, puis ouvrez Dive Lens depuis le menu Bibliothèque. Le guide décrit aussi l’installation à la main.
+    - q: Dois-je exporter mon carnet de plongée ?
+      a: Non. Dive Lens lit directement votre carnet BlueDive, Subsurface ou MacDive, sans le modifier.
+    - q: Et si une plongée n’a pas de profil ?
+      a: Les photos peuvent tout de même être associées à la plongée, au site et à sa collection. La profondeur, la température de l’eau et le temps écoulé au moment de la prise de vue nécessitent un profil de plongée contenant ces données.
+    - q: Les métadonnées sont-elles incluses dans les photos exportées ?
+      a: Les champs spécifiques à Dive Lens restent dans le catalogue Lightroom. Les informations de localisation et les coordonnées GPS sont incluses dans l’export selon vos réglages. Si vous choisissez de reporter la profondeur dans le champ Altitude GPS, son export dépend également de ces réglages.
+    - q: Comment recevoir les mises à jour ?
+      a: Dive Lens vérifie s’il existe une nouvelle version. Vous choisissez quand l’installer, et pouvez couper cette vérification.
+    - q: Quelle est la licence et où trouver de l’aide ?
+      a: Dive Lens est gratuit et distribué sous licence GPL v3. Pour obtenir de l’aide, consultez le guide d’utilisation ou ouvrez un ticket sur GitHub.

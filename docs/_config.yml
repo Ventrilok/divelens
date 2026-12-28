@@ -1,0 +1,16 @@
+# The website https://divelens.querton.com, built by GitHub Pages from this folder.
+url: https://divelens.querton.com
+repository: Ventrilok/divelens
+theme: null
+plugins: [jekyll-sitemap]
+optional_front_matter:
+  remove_originals: true
+# Everything here that is not a page of the site.
+exclude:
+  - architecture.md
+  - archive
+  - contributing
+  - user
+  - check-site.mjs
+  - Gemfile
+  - Gemfile.lock

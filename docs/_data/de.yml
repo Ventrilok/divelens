@@ -1,0 +1,168 @@
+# Visible texts of the site in German. Same keys in en.yml, fr.yml and de.yml.
+# \u00AD marks where a long word may break in a narrow box.
+# Quotation marks inside a text are typographic: a text may end up in an HTML attribute.
+locale: de_DE
+cta: Kostenlos herunterladen
+nav:
+  label: Abschnitte
+  result: Ergebnis
+  steps: So funktioniert’s
+  compatibility: Kompatibilität
+  questions: FAQ
+  guide: Handbuch
+header:
+  menu: Menü
+  languages: Sprache
+  light: Helles Erscheinungsbild
+  dark: Dunkles Erscheinungsbild
+  code: Quellcode auf GitHub
+footer:
+  by: Dive Lens, von Pierre-Benoît Querton
+  guide: Benutzerhandbuch
+  code: Quellcode
+  contact: Kontakt
+hero:
+  eyebrow: Zusatzmodul für Lightroom Classic
+  title: Zu jedem Foto der passende Tauchgang.
+  text: Verknüpfen Sie Ihre Unterwasserfotos mit Ihrem Tauchlogbuch aus BlueDive, Subsurface oder MacDive. Entdecken Sie direkt in Lightroom Classic den Tauchplatz, die Tiefe, die Wassertemperatur und die verstrichene Zeit zum Aufnahmezeitpunkt, sofern die Daten verfügbar sind.
+  result: Ergebnis ansehen
+  versions: Lightroom Classic 14 oder neuer, unter macOS und Windows
+  free: Kostenlos, Open Source, kein Abo
+  # The three values and the alt text are those of lightroom.jpg.
+  alt: "Lightroom Classic nach Dive Lens: links eine Sammlung pro Tauchgang, in der Mitte die Fotos eines Tauchgangs, rechts die Metadaten des Tauchgangs"
+  values:
+    - { value: "23,0 m", label: Tiefe }
+    - { value: "29 °C", label: "Wasser\u00ADtemperatur" }
+    - { value: "07:09", label: Verstrichene Zeit }
+  caption: Metadaten des gezeigten Fotos
+logs:
+  title: Dive Lens liest Ihr Logbuch
+  text: Direkt, ohne vorherigen Export und ohne Ihr Logbuch zu verändern.
+apps:
+  bluedive: { systems: Für macOS, short: macOS }
+  subsurface: { systems: Für macOS und Windows, short: macOS und Windows }
+  macdive: { systems: Für macOS. Wird vom Herausgeber nicht mehr gepflegt., short: macOS }
+benefits:
+  - title: Die Tiefe jedes Fotos
+    text: Dazu die Wassertemperatur und die verstrichene Zeit im Moment der Aufnahme, sofern das Tauchprofil diese Daten enthält.
+  - title: Eine Sammlung pro Tauchgang
+    text: Ihre Fotos in Lightroom gruppiert, nach Tauchgangsnummer und Name des Tauchplatzes.
+  - title: Der Tauchplatz und seine GPS-Koordinaten
+    text: "Tauchplatz, Stadt, Land und Position aus Ihrem Logbuch stehen in den Ortsfeldern von Lightroom: Karte und Export übernehmen sie."
+result:
+  title: Das Ergebnis direkt in Ihrem Lightroom-Katalog
+  text: "Auf der einen Seite Ihre Sammlungen, auf der anderen die Tauchgangsdaten des ausgewählten Fotos: alles in Ihrer gewohnten Arbeitsumgebung."
+  metadata:
+    width: 673
+    height: 1037
+    alt: Das Bedienfeld „Metadaten“ in Lightroom, von Dive Lens ausgefüllt
+    title: Die Tauchgangsdaten, immer griffbereit
+    items:
+      - title: Foto
+        text: Tiefe, Wassertemperatur und verstrichene Zeit im Moment der Aufnahme, sofern das Tauchprofil diese Daten enthält.
+      - title: Tauchgang
+        text: Nummer, Beginn und Ende, Dauer, maximale Tiefe, Temperaturen und Bewertung.
+      - title: Tauchplatz
+        text: Name, Stadt, Land und GPS-Koordinaten in den Ortsfeldern von Lightroom, sofern vorhanden.
+      - title: Herkunft
+        text: Der angewendete Zeitversatz und das Logbuch, aus dem die Daten stammen.
+  collections:
+    alt: "Das Bedienfeld „Sammlungen“ in Lightroom: ein Sammlungssatz „Dive Lens“ mit einer Sammlung pro Tauchgang"
+    title: Ihre Tauchgänge, in Sammlungen geordnet
+    items:
+      - title: Ein Sammlungssatz „Dive Lens“
+        text: Alle Ihre Tauchgänge an einem Ort. Ihre anderen Sammlungen bleiben unverändert.
+      - title: Eine Sammlung pro Tauchgang
+        text: Benannt nach Nummer und Tauchplatz.
+      - title: Alle Fotos mit einem Klick
+        text: Egal, in welchem Ordner sie liegen.
+steps:
+  title: Vom Tauchlogbuch zum Foto in fünf Schritten
+  text: Sie prüfen alles vor dem Anwenden und können es in Lightroom rückgängig machen.
+  label: Die fünf Schritte
+  previous: Vorheriger Schritt
+  next: Nächster Schritt
+  rank: "[n] von [total]"
+  items:
+    - image: scope
+      label: Umfang
+      title: Wählen Sie Ihre Fotos
+      text: Der gesamte Katalog oder nur die in Lightroom ausgewählten Fotos. Beginnen Sie mit einer einzigen Reise.
+      alt: "Der Schritt „Umfang“ in Dive Lens: gesamter Katalog oder Lightroom-Auswahl"
+    - image: dives
+      label: Tauchgänge
+      title: Wählen Sie Ihre Tauchgänge
+      text: Finden Sie die Tauchgänge Ihrer Reise und prüfen Sie Tauchplatz, Tauchprofil und Karte, bevor Sie weitergehen.
+      alt: "Der Schritt „Tauchgänge“ in Dive Lens: die Liste der Tauchgänge, mit Tauchprofil und Karte eines Tauchgangs"
+    - image: clocks
+      label: Kamerazeit
+      title: Gleichen Sie die Kamerazeit ab
+      text: Dive Lens schlägt für jede Kamera einen Zeitversatz vor und merkt ihn sich für das nächste Mal.
+      alt: "Der Schritt „Kamerazeit“ in Dive Lens: der Zeitversatz jeder Kamera und die Vorschau nach Tauchgang"
+    - image: review
+      label: Prüfen
+      title: Prüfen und bestätigen Sie die Änderungen
+      text: Tauchgangsdaten, Ortsangaben und Sammlungen. Nichts ändert sich, bevor Sie auf „Anwenden“ klicken.
+      alt: "Der Schritt „Prüfen und anwenden“ in Dive Lens: die Optionen für das, was in Lightroom geschrieben wird"
+    - image: summary
+      label: "Zusammen\u00ADfassung"
+      title: Ergebnisse ansehen
+      text: Was in den Katalog geschrieben wurde. Über das Menü Bearbeiten › Rückgängig in Lightroom können Sie die Änderungen zurücknehmen.
+      alt: "Die Zusammenfassung in Dive Lens: die in Lightroom geschriebenen Fotos und Sammlungen"
+features:
+  title: Für Ihren Workflow gemacht
+  items:
+    - icon: clock
+      title: Ein Zeitversatz pro Kamera
+      text: Von Dive Lens vorgeschlagen und für das nächste Mal gemerkt.
+    - icon: photos
+      title: Eine ganze Reise oder wenige Fotos
+      text: Der gesamte Katalog anhand der Aufnahmezeit, oder die Auswahl, einem Tauchgang zugeordnet.
+    - icon: surface
+      title: Auch Fotos an der Oberfläche
+      text: "Auf dem Boot, kurz vor dem Abtauchen oder nach dem Auftauchen: Sie erhalten die Tauchgangsdaten, ohne Tiefe."
+    - icon: undo
+      title: Änderungen sicher übernehmen
+      text: Prüfen Sie die Änderungen, bevor Sie sie anwenden. Danach können Sie sie in Lightroom rückgängig machen.
+    - icon: tour
+      title: Geführter Einstieg
+      text: Beim ersten Mal zeigt Ihnen Dive Lens bei jedem Schritt, was zu tun ist.
+    - icon: units
+      title: Meter oder Fuß, °C oder °F
+      text: Die Einheiten Ihres Logbuchs oder die, die Sie wählen.
+compatibility:
+  title: Kompatibilität
+  versions: Lightroom Classic 14 oder neuer
+  systems: Systeme
+  systems_text: macOS und Windows
+  logs: Logbücher
+  languages: Sprachen
+  languages_text: Deutsch, Englisch, Französisch
+privacy:
+  title: Ihre Daten bleiben bei Ihnen
+  items:
+    - Ihr Logbuch wird schreibgeschützt geöffnet.
+    - "Dive Lens versendet Ihr Logbuch nicht. Das Internet dient nur den Updates und der Karte des Tauchplatzes: Der Kartendienst erhält nur den angezeigten Ausschnitt."
+    - In Lightroom Classic wird nichts geschrieben, bevor Sie auf „Anwenden“ klicken.
+download:
+  title: Holen Sie Ihre Tauchgänge ins Bild.
+  text: Kein Abo. Kein Lizenzschlüssel. Nur Ihre Fotos und Ihre Tauchgänge.
+  mac: Für macOS herunterladen
+  windows: Für Windows herunterladen
+  code: Code auf GitHub ansehen
+  version: Version [version], kostenlos und Open Source
+questions:
+  title: Häufige Fragen
+  items:
+    - q: Wie installiere ich Dive Lens?
+      a: Beenden Sie Lightroom Classic, starten Sie das Installationsprogramm, öffnen Sie Lightroom wieder und dann Dive Lens über das Menü „Bibliothek“. Das Handbuch beschreibt auch die Installation von Hand.
+    - q: Muss ich mein Logbuch exportieren?
+      a: Nein. Dive Lens liest Ihr Logbuch aus BlueDive, Subsurface oder MacDive direkt, ohne es zu verändern.
+    - q: Und wenn ein Tauchgang kein Tauchprofil hat?
+      a: Die Fotos lassen sich trotzdem dem Tauchgang, seinem Tauchplatz und seiner Sammlung zuordnen. Tiefe, Wassertemperatur und verstrichene Zeit im Moment der Aufnahme erfordern ein Tauchprofil, das diese Daten enthält.
+    - q: Sind die Metadaten in exportierten Fotos enthalten?
+      a: Die eigenen Felder von Dive Lens bleiben im Lightroom-Katalog. Ortsangaben und GPS-Koordinaten werden je nach Ihren Einstellungen mit exportiert. Wenn Sie die Tiefe in die GPS-Höhe kopieren, hängt auch ihr Export von diesen Einstellungen ab.
+    - q: Wie erhalte ich Updates?
+      a: Dive Lens prüft, ob es eine neue Version gibt. Sie entscheiden, wann Sie sie installieren, und können diese Suche ausschalten.
+    - q: Welche Lizenz gilt und wo finde ich Hilfe?
+      a: Dive Lens ist kostenlos und steht unter der Lizenz GPL v3. Hilfe finden Sie im Benutzerhandbuch oder über ein Issue auf GitHub.

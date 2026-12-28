@@ -37,3 +37,6 @@ app/src-tauri/gen/
 
 # Personal dev tooling
 divelens-session.sh
+
+# Written by the local preview of the website
+docs/Gemfile.lock

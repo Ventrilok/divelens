@@ -1,0 +1,169 @@
+---
+layout: default
+---
+{%- assign t = site.data[page.lang] -%}
+{%- assign shots = "/images/site/" | append: page.lang -%}
+{%- assign code = "https://github.com/" | append: site.repository -%}
+{%- assign release = site.github.latest_release -%}
+{%- assign version = release.tag_name | remove: "v" -%}
+{%- for asset in release.assets -%}
+{%- if asset.name contains "-macOS.pkg" %}{% assign mac = asset.browser_download_url %}{% endif -%}
+{%- if asset.name contains "-Windows-Setup.exe" %}{% assign windows = asset.browser_download_url %}{% endif -%}
+{%- endfor -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Dive Lens",
+  "description": {{ page.description | jsonify }},
+  "url": {{ site.url | append: page.url | jsonify }},
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "macOS, Windows",
+  "softwareRequirements": {{ t.compatibility.versions | jsonify }},
+  "softwareVersion": {{ version | jsonify }},
+  "downloadUrl": [{{ mac | jsonify }}, {{ windows | jsonify }}],
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "offers": { "@type": "Offer", "price": 0, "priceCurrency": "EUR" }
+}
+</script>
+<section class="hero">
+<div class="hero-text">
+<p class="eyebrow">{{ t.hero.eyebrow }}</p>
+<h1>{{ t.hero.title }}</h1>
+<p class="lead">{{ t.hero.text }}</p>
+<div class="hero-buttons">
+<a class="button" href="#download">{{ t.cta }}</a>
+<a class="button plain" href="#result">{{ t.hero.result }}</a>
+</div>
+<p class="small">{{ t.hero.versions }}<br>{{ t.hero.free }}</p>
+</div>
+<figure>
+<div class="hero-shot">
+<img class="shot" src="{{ shots }}/lightroom.jpg" alt="{{ t.hero.alt }}" width="1600" height="1004">
+<dl class="values card">
+{%- for value in t.hero.values %}
+<div><dt>{{ value.label }}</dt><dd>{{ value.value }}</dd></div>
+{%- endfor %}
+</dl>
+</div>
+<figcaption class="small">{{ t.hero.caption }}</figcaption>
+</figure>
+</section>
+<div class="band">
+<section class="logs">
+<h2>{{ t.logs.title }}</h2>
+<p>{{ t.logs.text }}</p>
+<div class="grid">
+{%- for app in site.data.apps %}
+<div class="card app">
+<img src="/assets/{{ app.id }}.png" alt="" width="64" height="64">
+<div>
+<h3>{{ app.name }}</h3>
+<p>{{ t.apps[app.id].systems }}</p>
+<a href="{{ app.url }}" target="_blank" rel="noopener">{{ app.address }}<svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><path d="M5 11L11 5M6 5h5v5"/></svg></a>
+</div>
+</div>
+{%- endfor %}
+</div>
+</section>
+<div class="grid benefits">
+{%- for benefit in t.benefits %}
+<div class="card"><h3>{{ benefit.title }}</h3><p>{{ benefit.text }}</p></div>
+{%- endfor %}
+</div>
+</div>
+<section class="section" id="result">
+<h2>{{ t.result.title }}</h2>
+<p class="intro">{{ t.result.text }}</p>
+<div class="panels">
+<div class="card panel metadata">
+<img src="{{ shots }}/metadata.jpg" alt="{{ t.result.metadata.alt }}" width="{{ t.result.metadata.width }}" height="{{ t.result.metadata.height }}" loading="lazy">
+<div>
+<h3>{{ t.result.metadata.title }}</h3>
+<ul>
+{%- for item in t.result.metadata.items %}
+<li><strong>{{ item.title }}</strong><br>{{ item.text }}</li>
+{%- endfor %}
+</ul>
+</div>
+</div>
+<div class="card panel collections">
+<img src="{{ shots }}/collections.jpg" alt="{{ t.result.collections.alt }}" width="722" height="590" loading="lazy">
+<div>
+<h3>{{ t.result.collections.title }}</h3>
+<ul>
+{%- for item in t.result.collections.items %}
+<li><strong>{{ item.title }}</strong><br>{{ item.text }}</li>
+{%- endfor %}
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section class="band section-band" id="steps">
+<h2>{{ t.steps.title }}</h2>
+<p>{{ t.steps.text }}</p>
+<div class="profile" aria-hidden="true">
+<svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="0,0 100,0 100,6 90,14 70,52 50,78 30,52 10,14 0,6"/><polyline points="0,6 10,14 30,52 50,78 70,52 90,14 100,6"/></svg>
+<div class="dots">{% for step in t.steps.items %}<span></span>{% endfor %}</div>
+</div>
+<div class="step-cards" role="group" aria-label="{{ t.steps.label }}">
+{%- for step in t.steps.items %}
+<a href="#step-{{ step.image }}" id="card-{{ step.image }}"><span>{{ forloop.index }}</span>{{ step.label }}</a>
+{%- endfor %}
+</div>
+{%- for step in t.steps.items %}
+<div class="step" id="step-{{ step.image }}">
+<div class="step-text">
+<h3>{{ step.title }}</h3>
+<p>{{ step.text }}</p>
+<div class="step-arrows" hidden><button type="button" data-move="-1" aria-label="{{ t.steps.previous }}">‹</button><span>{{ t.steps.rank | replace: "[n]", forloop.index | replace: "[total]", forloop.length }}</span><button type="button" data-move="1" aria-label="{{ t.steps.next }}">›</button></div>
+</div>
+<img class="shot in-light" src="{{ shots }}/{{ step.image }}-light.jpg" alt="{{ step.alt }}" width="1600" height="1004" loading="lazy">
+<img class="shot in-dark" src="{{ shots }}/{{ step.image }}-dark.jpg" alt="{{ step.alt }}" width="1600" height="1004" loading="lazy">
+</div>
+{%- endfor %}
+</section>
+<section class="section features-section">
+<h2>{{ t.features.title }}</h2>
+<div class="features">
+{%- for feature in t.features.items %}
+<div><svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28">{{ site.data.icons[feature.icon] }}</svg><h3>{{ feature.title }}</h3><p>{{ feature.text }}</p></div>
+{%- endfor %}
+</div>
+</section>
+<section class="band section-band compatibility" id="compatibility">
+<div class="card">
+<h2>{{ t.compatibility.title }}</h2>
+<dl>
+<div><dt>Lightroom</dt><dd>{{ t.compatibility.versions }}</dd></div>
+<div><dt>{{ t.compatibility.systems }}</dt><dd>{{ t.compatibility.systems_text }}</dd></div>
+<div><dt>{{ t.compatibility.logs }}</dt><dd>{% for app in site.data.apps %}<a href="{{ app.url }}">{{ app.name }}</a> ({{ t.apps[app.id].short }}){% unless forloop.last %}, {% endunless %}{% endfor %}</dd></div>
+<div><dt>{{ t.compatibility.languages }}</dt><dd>{{ t.compatibility.languages_text }}</dd></div>
+</dl>
+</div>
+<div class="card">
+<h2>{{ t.privacy.title }}</h2>
+<ul>
+{%- for item in t.privacy.items %}
+<li>{{ item }}</li>
+{%- endfor %}
+</ul>
+</div>
+</section>
+<section class="download" id="download">
+<h2>{{ t.download.title }}</h2>
+<p>{{ t.download.text }}</p>
+<div>
+<a class="button" href="{{ mac }}">{{ t.download.mac }}</a>
+<a class="button" href="{{ windows }}">{{ t.download.windows }}</a>
+<a class="button outlined" href="{{ code }}" target="_blank" rel="noopener">{% include github.html %}{{ t.download.code }}</a>
+</div>
+<p class="version">{{ t.download.version | replace: "[version]", version }}</p>
+</section>
+<section class="questions" id="questions">
+<h2>{{ t.questions.title }}</h2>
+{%- for item in t.questions.items %}
+<details><summary>{{ item.q }}</summary><p>{{ item.a }}</p></details>
+{%- endfor %}
+</section>
