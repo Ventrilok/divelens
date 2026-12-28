@@ -169,3 +169,63 @@ questions:
 guide:
   contents: Inhalt
   table: Tabelle
+# The pages of the dive applications.
+application:
+  eyebrow: "Für Lightroom Classic"
+  download: "Kostenlos herunterladen"
+  guide: "Handbuch lesen"
+  reads: "Was Dive Lens liest"
+  writes: "Was Sie in Lightroom Classic erhalten"
+  specific: "Mit [app]"
+  systems: "Läuft unter"
+  site: "Website von [app]"
+  start: "Erste Schritte"
+  others: "Funktioniert auch mit"
+  install: "Dive Lens installieren"
+  trouble: "Problembehebung"
+  install_anchor: "1-installieren"
+  trouble_anchor: "11-problembehebung"
+  writes_items:
+    - "Auf jedem Foto: Tiefe, Wassertemperatur und verstrichene Zeit im Moment der Aufnahme, sofern das Tauchprofil diese Daten enthält."
+    - "Der Tauchgang: Nummer, Beginn und Ende, Dauer, maximale Tiefe, Temperaturen und Bewertung."
+    - "Der Tauchplatz: Name, Stadt, Land und GPS-Position, in den Ortsfeldern von Lightroom."
+    - "Eine Sammlung pro Tauchgang, benannt nach Nummer und Tauchplatz."
+  bluedive:
+    link: "BlueDive mit Lightroom Classic verknüpfen"
+    lead: "Dive Lens liest Ihr BlueDive-Logbuch direkt auf Ihrem Mac und findet in Lightroom Classic zu jedem Unterwasserfoto den passenden Tauchgang. Nichts zu exportieren, und die Daten von BlueDive werden nie verändert."
+    reads: "Ihre Tauchgänge, wie BlueDive sie auf diesem Mac speichert: Nummer, Uhrzeiten, Tiefen, Temperaturen, Bewertung, Tauchplatz mit GPS-Position und Tauchprofil."
+    items:
+      - title: "Auf dem iPhone importierte Tauchgänge"
+        text: "Sie erscheinen in Dive Lens, sobald BlueDive auf dem Mac aktuell ist."
+      - title: "Zugriff unter macOS 27 erlauben"
+        text: "macOS verweigert den Zugriff auf BlueDive zunächst, ohne zu fragen. Aktivieren Sie in den Systemeinstellungen die beiden BlueDive-Zeilen unter Dive Lens und öffnen Sie Dive Lens erneut. Das Handbuch zeigt, wo."
+      - title: "Tauchgänge ohne Zeitzone"
+        text: "Dive Lens verwendet die Zeitzone, die BlueDive für jeden Tauchgang speichert. Ältere Tauchgänge haben möglicherweise keine: Dive Lens lässt sie weg und nennt ihre Anzahl. In BlueDive können Sie ihnen eine geben."
+      - title: "Mehrere Taucher im Logbuch"
+        text: "Wählen Sie, wessen Tauchgänge angezeigt werden. In den Einstellungen können Sie das ändern."
+  subsurface:
+    link: "Subsurface mit Lightroom Classic verknüpfen"
+    lead: "Dive Lens liest Ihr Subsurface-Logbuch direkt, unter macOS und Windows, und findet in Lightroom Classic zu jedem Unterwasserfoto den passenden Tauchgang. Nichts zu exportieren, und Ihr Logbuch wird nie verändert."
+    reads: "Die Tauchgänge Ihres Logbuchs: Nummer, Uhrzeiten, Tiefen, Temperaturen, Bewertung, Tauchplatz mit GPS-Position und Tauchprofil."
+    items:
+      - title: "Eine Datei oder der Cloud-Speicher"
+        text: "Dive Lens liest eine Subsurface-Datei (.xml oder .ssrf) oder die Kopie des Cloud-Speichers, die Subsurface auf Ihrem Computer hält."
+      - title: "Auch unter Windows"
+        text: "Subsurface ist das Logbuch, das Dive Lens unter Windows liest. Unter macOS funktioniert es genauso."
+      - title: "Logbücher in einem alten Format"
+        text: "Stammt Ihre Datei aus einer alten Version, öffnen Sie sie in Subsurface und speichern Sie sie erneut."
+      - title: "Mehrere Tauchcomputer pro Tauchgang"
+        text: "Dive Lens verwendet den ersten, den Subsurface anzeigt."
+  macdive:
+    link: "MacDive mit Lightroom Classic verknüpfen"
+    lead: "Dive Lens liest Ihr MacDive-Logbuch direkt auf Ihrem Mac und findet in Lightroom Classic zu jedem Unterwasserfoto den passenden Tauchgang. Nichts zu exportieren, und Ihr Logbuch wird nie verändert."
+    reads: "Die Tauchgänge Ihres Logbuchs: Nummer, Uhrzeiten, Tiefen, Temperaturen, Bewertung, Tauchplatz mit GPS-Position und das von Ihrem Tauchcomputer geladene Tauchprofil."
+    items:
+      - title: "Wird vom Herausgeber nicht mehr gepflegt"
+        text: "Dive Lens liest das Logbuch, das bereits auf Ihrem Mac liegt. Wechseln Sie zu BlueDive oder Subsurface, liest Dive Lens auch diese."
+      - title: "Tauchgänge ohne Tauchprofil"
+        text: "Ein von Hand eingegebener Tauchgang, oder einer, dessen Download MacDive nicht behalten hat, hat kein Tauchprofil. Seine Fotos erhalten trotzdem Tauchgang und Tauchplatz, aber keine Tiefe, Temperatur oder verstrichene Zeit."
+      - title: "Ein Logbuch in iCloud"
+        text: "Geben Sie seinen Speicherort in Dive Lens an und prüfen Sie, ob es auf diesen Mac heruntergeladen ist."
+      - title: "Mehrere Taucher im Logbuch"
+        text: "Wählen Sie, wessen Tauchgänge angezeigt werden. In den Einstellungen können Sie das ändern."

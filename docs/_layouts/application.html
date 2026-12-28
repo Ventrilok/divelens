@@ -1,0 +1,66 @@
+---
+layout: default
+---
+{%- comment -%}The page of one dive application: page.app is its id in apps.yml.{%- endcomment -%}
+{%- assign t = site.data[page.lang] -%}
+{%- assign common = t.application -%}
+{%- assign text = common[page.app] -%}
+{%- assign app = site.data.apps | where: "id", page.app | first -%}
+{%- if page.lang == "en" %}{% assign prefix = "/" %}{% else %}{% assign prefix = "/" | append: page.lang | append: "/" %}{% endif -%}
+<section class="application">
+<img src="/assets/{{ app.id }}.png" alt="" width="88" height="88">
+<div>
+<p class="eyebrow">{{ common.eyebrow }}</p>
+<h1>{{ text.link }}</h1>
+<p class="lead">{{ text.lead }}</p>
+<div class="hero-buttons">
+<a class="button" href="{{ prefix }}#download">{{ common.download }}</a>
+<a class="button plain" href="{{ prefix }}guide/">{{ common.guide }}</a>
+</div>
+</div>
+</section>
+<section class="band compatibility">
+<div class="card">
+<h2>{{ common.reads }}</h2>
+<p>{{ text.reads }}</p>
+<dl>
+<div><dt>{{ common.systems }}</dt><dd>{{ t.apps[app.id].short }}</dd></div>
+<div><dt>{{ app.name }}</dt><dd><a href="{{ app.url }}">{{ common.site | replace: "[app]", app.name }}</a></dd></div>
+</dl>
+</div>
+<div class="card">
+<h2>{{ common.writes }}</h2>
+<ul>
+{%- for item in common.writes_items %}
+<li>{{ item }}</li>
+{%- endfor %}
+</ul>
+</div>
+</section>
+<section class="section features-section">
+<h2>{{ common.specific | replace: "[app]", app.name }}</h2>
+<div class="features two">
+{%- for item in text.items %}
+<div><h3>{{ item.title }}</h3><p>{{ item.text }}</p></div>
+{%- endfor %}
+</div>
+</section>
+<section class="section next">
+<div>
+<h2>{{ common.start }}</h2>
+<ul>
+<li><a href="{{ prefix }}guide/#{{ common.install_anchor }}">{{ common.install }}</a></li>
+<li><a href="{{ prefix }}guide/#{{ common.trouble_anchor }}">{{ common.trouble }}</a></li>
+</ul>
+</div>
+<div>
+<h2>{{ common.others }}</h2>
+<ul>
+{%- for other in site.data.apps %}
+{%- unless other.id == app.id %}
+<li><a href="{{ prefix }}{{ other.id }}/">{{ other.name }}</a></li>
+{%- endunless %}
+{%- endfor %}
+</ul>
+</div>
+</section>
