@@ -75,7 +75,7 @@ for (const [address, { html, markup, tags }] of pages) {
   if (ref === "guide/") {
     // A placeholder such as <number>, not escaped in the guide, disappears from the page.
     for (const [, name] of markup.split("<article>")[1].split("</article>")[0].matchAll(/<([^\s/>]+)/g)) {
-      if (!/^(h[1-6]|p|a|ul|ol|li|em|strong|code|pre|blockquote|hr|br|div|table|thead|tbody|tr|th|td)$/.test(name)) fault(`text lost: <${name}>`);
+      if (!/^(h[1-6]|p|a|ul|ol|li|em|strong|code|pre|blockquote|hr|br|div|table|thead|tbody|tr|th|td|details|summary|img|section|input)$/.test(name)) fault(`text lost: <${name}>`);
     }
     const chapters = tags.filter((t) => t.element === "h2").map((t) => `#${t.id}`).join();
     for (const [, name, contents] of markup.matchAll(/<(nav|details) class="contents[^>]*>([\s\S]*?)<\/\1>/g)) {

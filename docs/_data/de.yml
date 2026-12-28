@@ -188,6 +188,15 @@ questions:
 guide:
   contents: Inhalt
   table: Tabelle
+  # The contents come in three groups: chapters 1 to 3, 4 to 8, then the rest.
+  groups: ["Erste Schritte", "In der Praxis", "Referenz"]
+  search: "Im Handbuch suchen"
+  no_result: "Kein Ergebnis. Versuchen Sie ein anderes Wort."
+  # The shortcuts under the search box, each to a passage of the guide.
+  quick:
+    - { title: "Dive Lens installieren", text: "Lightroom Classic vorbereiten und Ihr Logbuch verbinden.", anchor: "1-installieren" }
+    - { title: "Meine Fotos taggen", text: "Eine Reise, eine Auswahl oder nur ein Tauchplatz.", anchor: "anwendungsfälle" }
+    - { title: "Ein Problem lösen", text: "Kamerazeit, Profile, Verbindung zu Lightroom und Logbücher.", anchor: "11-problembehebung" }
 # The pages of the dive applications.
 application:
   eyebrow: "Für Lightroom Classic"
