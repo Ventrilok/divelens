@@ -185,27 +185,27 @@ application:
   install_anchor: "1-installer"
   trouble_anchor: "11-dépannage"
   writes_items:
-    - "Sur chaque photo : la profondeur, la température de l’eau et le temps écoulé au moment de la prise de vue, si le profil de plongée contient ces données."
-    - "La plongée : numéro, heures de début et de fin, durée, profondeur maximale, températures et note."
-    - "Le site : nom, ville, pays et position GPS, dans les champs de lieu de Lightroom."
+    - "Sur chaque photo : la profondeur, la température de l’eau et le temps écoulé au moment de la prise de vue, si le profil de plongée contient ces données."
+    - "La plongée : numéro, heures de début et de fin, durée, profondeur maximale, températures et note."
+    - "Le site : nom, ville, pays et position GPS, dans les champs de lieu de Lightroom."
     - "Une collection par plongée, identifiée par le numéro et le nom du site."
   bluedive:
     link: "Relier BlueDive à Lightroom Classic"
     lead: "Dive Lens lit directement votre carnet BlueDive sur votre Mac et retrouve la plongée de chaque photo sous-marine dans Lightroom Classic. Rien à exporter, et les données de BlueDive ne sont jamais modifiées."
-    reads: "Vos plongées telles que BlueDive les garde sur ce Mac : numéro, heures, profondeurs, températures, note, site avec sa position GPS et profil de plongée."
+    reads: "Vos plongées telles que BlueDive les garde sur ce Mac : numéro, heures, profondeurs, températures, note, site avec sa position GPS et profil de plongée."
     items:
       - title: "Les plongées importées sur l’iPhone"
         text: "Elles apparaissent dans Dive Lens une fois BlueDive à jour sur le Mac."
       - title: "Un accès à autoriser sur macOS 27"
         text: "macOS refuse d’abord l’accès à BlueDive, sans rien demander. Activez les deux lignes BlueDive sous Dive Lens dans Réglages Système, puis rouvrez Dive Lens. Le guide indique où."
       - title: "Les plongées sans fuseau horaire"
-        text: "Dive Lens utilise le fuseau horaire que BlueDive garde pour chaque plongée. Les plus anciennes peuvent ne pas en avoir : Dive Lens les écarte et vous dit combien. Vous pouvez leur en donner un dans BlueDive."
+        text: "Dive Lens utilise le fuseau horaire que BlueDive garde pour chaque plongée. Les plus anciennes peuvent ne pas en avoir : Dive Lens les écarte et vous dit combien. Vous pouvez leur en donner un dans BlueDive."
       - title: "Plusieurs plongeurs dans le carnet"
         text: "Choisissez celui dont vous voulez voir les plongées. Vous pouvez en changer dans les réglages."
   subsurface:
     link: "Relier Subsurface à Lightroom Classic"
     lead: "Dive Lens lit directement votre carnet Subsurface, sur macOS et Windows, et retrouve la plongée de chaque photo sous-marine dans Lightroom Classic. Rien à exporter, et votre carnet n’est jamais modifié."
-    reads: "Les plongées de votre carnet : numéro, heures, profondeurs, températures, note, site avec sa position GPS et profil de plongée."
+    reads: "Les plongées de votre carnet : numéro, heures, profondeurs, températures, note, site avec sa position GPS et profil de plongée."
     items:
       - title: "Un fichier ou le stockage en ligne"
         text: "Dive Lens lit un fichier Subsurface (.xml ou .ssrf), ou la copie du stockage en ligne que Subsurface garde sur votre ordinateur."
@@ -218,7 +218,7 @@ application:
   macdive:
     link: "Relier MacDive à Lightroom Classic"
     lead: "Dive Lens lit directement votre carnet MacDive sur votre Mac et retrouve la plongée de chaque photo sous-marine dans Lightroom Classic. Rien à exporter, et votre carnet n’est jamais modifié."
-    reads: "Les plongées de votre carnet : numéro, heures, profondeurs, températures, note, site avec sa position GPS et profil téléchargé depuis votre ordinateur de plongée."
+    reads: "Les plongées de votre carnet : numéro, heures, profondeurs, températures, note, site avec sa position GPS et profil téléchargé depuis votre ordinateur de plongée."
     items:
       - title: "N’est plus maintenu par son éditeur"
         text: "Dive Lens lit le carnet déjà présent sur votre Mac. Si vous passez à BlueDive ou à Subsurface, Dive Lens les lit aussi."
