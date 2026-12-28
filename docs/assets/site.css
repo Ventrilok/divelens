@@ -234,3 +234,16 @@ article pre { overflow-x: auto; }
 .scroll table { border-collapse: collapse; background: var(--card); font-size: 14px; line-height: 1.45; }
 .scroll th, .scroll td { min-width: 110px; padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .scroll tr:last-child td { border-bottom: 0; }
+
+.app .more { color: var(--lk); font-weight: 600; }
+.application { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px 36px; padding: 56px 0 64px; }
+.application img { flex: none; }
+.application > div { flex: 1 1 480px; min-width: 0; }
+.application h1 { font-size: clamp(34px, 4.6vw, 56px); line-height: 1.08; }
+.compatibility .card > p { padding-bottom: 14px; }
+.features.two { grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); }
+.features.two h3 { margin-top: 0; }
+.next { display: flex; flex-wrap: wrap; gap: 32px 96px; padding-bottom: 64px; }
+.next h2 { font-size: 22px; }
+.next ul { margin-top: 8px; }
+.next a { display: inline-block; padding: 9px 0; }
