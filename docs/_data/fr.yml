@@ -187,6 +187,15 @@ questions:
 guide:
   contents: Sommaire
   table: Tableau
+  # The contents come in three groups: chapters 1 to 3, 4 to 8, then the rest.
+  groups: ["Premiers pas", "Cas pratiques", "Référence"]
+  search: "Rechercher dans le guide"
+  no_result: "Aucun résultat. Essayez un autre mot."
+  # The shortcuts under the search box, each to a passage of the guide.
+  quick:
+    - { title: "Installer Dive Lens", text: "Préparer Lightroom Classic et connecter votre carnet.", anchor: "1-installer" }
+    - { title: "Enrichir mes photos", text: "Un voyage, une sélection ou seulement un site.", anchor: "cas-dusage" }
+    - { title: "Résoudre un problème", text: "Horloges, courbes de plongée, connexion à Lightroom et carnets.", anchor: "11-dépannage" }
 # The pages of the dive applications.
 application:
   eyebrow: "Pour Lightroom Classic"

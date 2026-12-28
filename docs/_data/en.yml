@@ -187,6 +187,15 @@ questions:
 guide:
   contents: Contents
   table: Table
+  # The contents come in three groups: chapters 1 to 3, 4 to 8, then the rest.
+  groups: ["Getting started", "In practice", "Reference"]
+  search: "Search the guide"
+  no_result: "No result. Try another word."
+  # The shortcuts under the search box, each to a passage of the guide.
+  quick:
+    - { title: "Install Dive Lens", text: "Get Lightroom Classic ready and connect your dive log.", anchor: "1-install" }
+    - { title: "Tag my photos", text: "A trip, a selection or only a site.", anchor: "use-cases" }
+    - { title: "Solve a problem", text: "Clocks, profiles, the link with Lightroom and dive logs.", anchor: "11-troubleshooting" }
 # The pages of the dive applications.
 application:
   eyebrow: "For Lightroom Classic"

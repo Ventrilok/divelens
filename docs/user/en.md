@@ -10,9 +10,24 @@ Dive Lens is free and open source (GPL v3).
 
 ## 1. Install
 
-You need Lightroom Classic and MacDive, Subsurface or BlueDive on the same computer. On Windows, only Subsurface is available.
+> **Before you start.** You need Lightroom Classic and MacDive, Subsurface or BlueDive on the same computer. On Windows, only Subsurface is available.
 
-**Coming from the previous Dive Lens plug-in (0.9 and earlier)?** Before using the installer, remove it: in Lightroom, **File › Plug-in Manager…**, choose Dive Lens, **Remove**, then **Done**. If **Remove** is greyed out, the old plug-in is already where the installer will replace it: there is nothing to do. Your photos keep their dive data, and the app takes over your previous settings (the log location) on its first launch. Dive Lens is now free: there is no licence key any more.
+<details markdown="1">
+<summary>Coming from the previous Dive Lens plug-in (0.9 and earlier)?</summary>
+
+Before using the installer, remove the old plug-in:
+
+1. In Lightroom, open **File › Plug-in Manager…**.
+2. Choose Dive Lens, click **Remove**, then **Done**.
+
+Good to know:
+
+- If **Remove** is greyed out, the old plug-in is already where the installer will replace it: there is nothing to do.
+- Your photos keep their dive data.
+- The app takes over your previous settings (the log location) on its first launch.
+- Dive Lens is now free: there is no licence key any more.
+
+</details>
 
 ### With the installer
 
@@ -21,22 +36,29 @@ You need Lightroom Classic and MacDive, Subsurface or BlueDive on the same compu
 3. Open it and follow the steps. It installs Dive Lens for your account only, without an administrator password.
 4. Start Lightroom: Dive Lens is in **Library › Plug-in Extras**. There is nothing to add in the Plug-in Manager.
 
-On Windows, the installer is not signed yet: Windows may show **"Windows protected your PC"**. Click **More info**, then **Run anyway**.
+> On Windows, the installer is not signed yet: Windows may show **"Windows protected your PC"**. Click **More info**, then **Run anyway**.
 
-### With the zip, by hand
+<details id="with-the-zip-by-hand" markdown="1">
+<summary>With the zip, by hand</summary>
 
 1. Download the zip for your system: `DiveLens-<version>-macOS.zip` or `DiveLens-<version>-Windows.zip`.
 2. Unzip it. You get a folder named **DiveLens.lrplugin** (on a Mac it looks like a single file). The Dive Lens app is inside it.
 3. Move this folder to a place where it will stay, for example your Documents folder. Lightroom loads it from there each time it starts. If you used the previous plug-in, quit Lightroom and replace the old DiveLens.lrplugin folder with the new one at the same place instead: you can then skip step 4.
 4. In Lightroom: **File › Plug-in Manager… › Add**, choose the **DiveLens.lrplugin** folder, then **Done**.
 
-On a Mac, the first time Lightroom opens the app, macOS may ask you to confirm opening an app downloaded from the internet: click **Open**. On Windows, the app is not signed yet: if Windows shows **"Windows protected your PC"**, click **More info**, then **Run anyway**. You only do this once.
+> On a Mac, the first time Lightroom opens the app, macOS may ask you to confirm opening an app downloaded from the internet: click **Open**. On Windows, the app is not signed yet: if Windows shows **"Windows protected your PC"**, click **More info**, then **Run anyway**. You only do this once.
 
-### WebView2 on Windows
+</details>
+
+<details id="webview2-on-windows" markdown="1">
+<summary>WebView2 on Windows</summary>
 
 The app needs Microsoft's **WebView2**, which is already present on Windows 11 and on most Windows 10 computers. If the app does not open, install the "Microsoft Edge WebView2 Runtime" from Microsoft's website.
 
-### Uninstall
+</details>
+
+<details id="uninstall" markdown="1">
+<summary>Uninstall</summary>
 
 Your photos keep their dive data and their collections in the catalog: they come back if you install Dive Lens again.
 
@@ -52,59 +74,187 @@ Your photos keep their dive data and their collections in the catalog: they come
 2. **Settings › Apps › Installed apps › Dive Lens › Uninstall**. If you installed Dive Lens from the zip, remove it in **File › Plug-in Manager…** (**Remove**), then delete the DiveLens.lrplugin folder from where you had put it. Once Dive Lens has updated it, a copy installed from the zip is listed in **Installed apps** too: uninstall it from there.
 3. Optional, to erase Dive Lens's settings as well: delete the folder `%APPDATA%\com.querton.divelens.desktop`.
 
+</details>
+
 ---
 
 ## 2. Open Dive Lens
 
-Dive Lens has no window inside Lightroom. Everything happens in the Dive Lens app, which Lightroom opens for you:
+**Dive Lens has no window inside Lightroom: everything happens in the Dive Lens app, which Lightroom opens for you.**
+
+> **Keep Lightroom open.** Lightroom must stay open while you use the app.
+
+### From Lightroom
 
 - **Library › Plug-in Extras › Open Dive Lens…** opens the app at step 1 of the journey (section 3), whether photos are selected or not.
 - **Help › Plug-in Extras › Dive Lens Settings…** opens it on **Settings** (section 9).
+- **File › Plug-in Manager…**: the Dive Lens entry also has **Open Dive Lens** and **Open Settings** buttons, and links to the Dive Lens website and to its source code on GitHub.
 
-The Dive Lens entry in **File › Plug-in Manager…** also has **Open Dive Lens** and **Open Settings** buttons, and links to the Dive Lens website and to its source code on GitHub.
+<details markdown="1">
+<summary>If the app is already open</summary>
 
-If the app is already open, the menu brings its window to the front. Chosen during the journey, **Open Dive Lens…** takes you back to step 1 and keeps your choices; chosen on the summary, it starts a new run.
+- The menu brings its window to the front.
+- During the journey, **Open Dive Lens…** takes you back to step 1 and keeps your choices.
+- On the summary, it starts a new run.
 
-Lightroom must stay open while you use the app. The first time, check **Settings** (section 9): the dive application and the location of your log. With BlueDive on macOS 27, you also have to allow Dive Lens to read it, in System Settings (section 11).
+</details>
 
-If your MacDive or BlueDive log holds the dives of several divers, Dive Lens asks which one first (see "Which diver?" below).
+### The first time
+
+1. Open **Settings** and choose your dive application and the location of your log (section 9).
+2. With BlueDive on macOS 27: allow Dive Lens to read it, in System Settings (section 11).
+3. If your MacDive or BlueDive log holds the dives of several divers: choose which one (see "Which diver?" below).
 
 ### The window
 
-- **At the top**: Dive Lens on the left; on the right, the compass plays the guided tour of the screen, the **?** opens this guide in your browser, at the section about the screen, and the gear opens **Settings** (section 9). The compass and the gear are greyed while Dive Lens writes to Lightroom.
-- **At the bottom**, the status bar. On the left, Lightroom:
-  - **Lightroom connected**, **Lightroom not connected**, or **Restart Lightroom**;
-  - **Catalog:** the name of the catalog open in Lightroom;
-  - **Catalog size:** how many photos it holds, counted again each time you come back to step 1;
-  - **Selected photos:** how many are selected in Lightroom, live (**none** when none is).
-- On the right of the status bar, your dive log: **Dive log app:** MacDive, Subsurface or BlueDive; **Diver:** the diver whose dives are shown (MacDive and BlueDive only; absent when the log has no diver); and **Dives logged:** how many dives are shown. While Dive Lens asks which diver, the diver and the number of dives are both absent.
+<div class="zone" markdown="1">
 
-If the status bar says **Lightroom not connected**, nothing can be written: check that Lightroom is open and the plug-in is enabled in the Plug-in Manager. If it says **Restart Lightroom**, Dive Lens was updated while Lightroom was open: quit Lightroom and start it again.
+**At the top right: three buttons**
+
+![The compass, the question mark and the gear](../images/site/en/window-buttons-light.png)
+
+- **The compass** plays the guided tour of the screen.
+- **The ?** opens this guide in your browser, at the section about the screen.
+- **The gear** opens **Settings** (section 9).
+- The compass and the gear are greyed while Dive Lens writes to Lightroom.
+
+</div>
+
+<div class="zone" markdown="1">
+
+**At the bottom left: Lightroom**
+
+![The status bar, on the Lightroom side](../images/site/en/status-lightroom-light.png)
+
+- The state of the link: **Lightroom connected**, **Lightroom not connected**, or **Restart Lightroom**.
+- **Catalog:** the name of the catalog open in Lightroom.
+- **Catalog size:** how many photos it holds, counted again each time you come back to step 1.
+- **Selected photos:** how many are selected in Lightroom, live (**none** when none is).
+
+</div>
+
+<div class="zone" markdown="1">
+
+**At the bottom right: your dive log**
+
+![The status bar, on the dive log side](../images/site/en/status-log-light.png)
+
+- **Dive log app:** MacDive, Subsurface or BlueDive.
+- **Diver:** the diver whose dives are shown (MacDive and BlueDive only; absent when the log has no diver).
+- **Dives logged:** how many dives are shown.
+- While Dive Lens asks which diver, the diver and the number of dives are both absent.
+
+</div>
+
+<blockquote class="warning" markdown="1">
+
+**When the status bar reports a problem**
+
+- **Lightroom not connected**: nothing can be written. Check that Lightroom is open and the plug-in is enabled in the Plug-in Manager.
+- **Restart Lightroom**: Dive Lens was updated while Lightroom was open. Quit Lightroom and start it again.
+
+</blockquote>
 
 ### The guided tours
 
-The first time you reach each step of the journey, a short tour shows you around: the screen darkens, one part of it stays lit, and a bubble next to it says what to do there. **Next** and **Back** move between the bubbles; **Done**, on the last one, closes the tour, and that step does not show it again by itself. **Skip**, or the **Escape** key, stops the automatic tours of every step.
+<div class="step-row" markdown="1">
 
-To see a tour again, click the compass at the top, on any step or in Settings, where no tour starts by itself. The tours work without Internet; the guide needs it. Your choices do not change during a tour. The compass is greyed when there is nothing to show: while the dive log is being read or the photos are being looked for, when the dive log cannot be read, and on "Which diver?". On these last two screens, the **?** opens this guide at the section that helps.
+The first time you reach each step of the journey, a short tour shows you around: the screen darkens, one part of it stays lit, and a bubble next to it says what to do there.
+
+- **Next** and **Back** move between the bubbles.
+- **Done**, on the last one, closes the tour: that step does not show it again by itself.
+- **Skip**, or the **Escape** key, stops the automatic tours of every step.
+- **The compass**, at the top, plays a tour again: on any step, or in Settings, where no tour starts by itself.
+
+![A bubble of the guided tour at step 1](../images/site/en/tour-light.jpg)
+
+</div>
+
+<details markdown="1">
+<summary>Good to know about the tours</summary>
+
+- The tours work without Internet; the guide needs it.
+- Your choices do not change during a tour.
+- The compass is greyed when there is nothing to show: while the dive log is being read or the photos are being looked for, when the dive log cannot be read, and on "Which diver?".
+- On these last two screens, the **?** opens this guide at the section that helps.
+
+</details>
 
 ### Which diver?
 
-Dive Lens shows one diver's dives at a time. When your MacDive or BlueDive log holds the dives of several divers and none is chosen yet, a screen replaces the journey, the first time you open Dive Lens or when you choose a dive log:
+<div class="step-row" markdown="1">
 
-- the title "Which diver?" and the text "This dive log holds the dives of several divers. Dive Lens shows one at a time. You can change it in Settings.";
-- one line per diver, with their number of dives. Nobody is selected in advance, and **Continue** stays greyed until you choose.
+Dive Lens shows one diver's dives at a time. When your MacDive or BlueDive log holds the dives of several divers and none is chosen yet, this screen replaces the journey.
 
-You can change the diver later in **Settings** (section 9), which stays reachable from this screen. The same screen comes back when the diver you had chosen is no longer in the log and several others remain. With a single diver, there is no question. Subsurface has no divers and nothing changes.
+1. Click your line: each diver is listed with their number of dives, and nobody is selected in advance.
+2. Click **Continue**, greyed until you choose.
+
+![The "Which diver?" screen](../images/site/en/diver-light.jpg)
+
+</div>
+
+<details markdown="1">
+<summary>When this screen shows, and how to change the diver</summary>
+
+- It shows the first time you open Dive Lens, or when you choose a dive log.
+- It comes back when the diver you had chosen is no longer in the log and several others remain.
+- You can change the diver later in **Settings** (section 9), which stays reachable from this screen.
+- With a single diver, there is no question. Subsurface has no divers and nothing changes.
+
+</details>
 
 ---
 
 ## 3. The journey
 
-Five steps, shown at the top: **Scope › Dives › Clocks › Review & Apply › Summary**. **Next** moves on and **Back** goes back; a click on a step already done goes back to it too, except from the summary. Under the steps, a line starting with **Photos:** recalls what you chose. Nothing is written in Lightroom before you click **Apply to N photos** at step 4.
+Five steps, shown at the top:
+
+<div class="steps-index" markdown="1">
+
+1. [Scope](#step-1--scope)
+2. [Dives](#step-2--dives)
+3. [Clocks](#step-3--clocks)
+4. [Review & Apply](#step-4--review--apply)
+5. [Summary](#step-5--summary)
+
+</div>
+
+> **You stay in control.** Nothing is written in Lightroom before you click **Apply to N photos** at step 4.
+
+<details markdown="1">
+<summary>Moving through the journey</summary>
+
+**Next** moves on and **Back** goes back; a click on a step already done goes back to it too, except from the summary. Under the steps, a line starting with **Photos:** recalls what you chose.
 
 The bar with **Back** and **Next** (or **Apply to N photos**) stays at the bottom of the window, just above the status bar, and the steps stay at the top: when the window is small, only the content in between scrolls. Nothing is ever hidden under the bar.
 
+</details>
+
 ### Two paths
+
+<div class="cards" markdown="1">
+<div class="card" markdown="1">
+
+**Entire catalog**
+
+Dive Lens finds the photos of one or more dives by their capture time.
+
+**Best for:** a whole trip.
+
+</div>
+<div class="card" markdown="1">
+
+**Lightroom selection**
+
+You attach the photos you selected in Lightroom to a dive you choose.
+
+**Best for:** a precise selection, or photos without a reliable time.
+
+</div>
+</div>
+
+<details markdown="1">
+<summary>The two paths in detail</summary>
 
 Step 1 asks the one real question: which photos?
 
@@ -113,11 +263,43 @@ Step 1 asks the one real question: which photos?
 
 Choosing the other path at step 1 starts the next steps again: dives, clocks and options.
 
+</details>
+
 ### Step 1 — Scope
+
+<div class="step-row" markdown="1">
+
+**Choose how to find the photos.**
+
+- **Entire catalog**: Dive Lens finds the photos by their capture time.
+- **Lightroom selection**: you select the photos in Lightroom and attach them to one dive.
+
+![Step 1 — Scope](../images/site/en/scope-light.jpg)
+
+</div>
+
+<details markdown="1">
+<summary>Details, options and special cases</summary>
 
 "Which photos to work on?" Two cards: **Entire catalog**, or **Lightroom selection**. The selection card follows Lightroom live: the cameras and the day of the selected photos, and up to six thumbnails. With no photo selected, it is greyed and says **No photos selected**: select photos in Lightroom and it lights up. Choose a card, then **Next**.
 
+</details>
+
 ### Step 2 — Dives
+
+<div class="step-row" markdown="1">
+
+**Choose the dives to match with your photos.**
+
+- Find the dives with the search and the filters.
+- Look at the profile and the site before going on.
+
+![Step 2 — Dives](../images/site/en/dives-light.jpg)
+
+</div>
+
+<details markdown="1">
+<summary>Details, options and special cases</summary>
 
 The list shows every dive of your log (the chosen diver's and those without a diver, if your log has several divers), newest first and grouped by month. Search by number, site, location or country, and narrow down with the filters (**Period**, **Country**, **Depth**, **Rating**, **With profile**, **With GPS**, **With notes**). Click a column title to sort the list by it: **No.**, **Date**, **Site**, **Country**, **Duration**, **Max depth**, **Temp.** or **Rating**. Sites and countries go from A to Z, everything else from the largest to the smallest; click the same title again to reverse the order. An arrow marks the sorted column. A dive without the value comes last when the largest come first, and first otherwise. The list is grouped by month only when sorted by date, and opens newest first each time you come to this step. Click a dive to see its details on the right: profile, duration, max depth, temperatures, rating, site GPS with a map, and your notes.
 
@@ -130,7 +312,23 @@ Each row has three marks at its end, shown only when the dive has it: **Profile*
 
 A dive **without a profile** (entered by hand, or from an older dive computer whose download MacDive did not keep) still works: its photos get the dive data and the site, but no depth, temperature or time.
 
+</details>
+
 ### Step 3 — Clocks
+
+<div class="step-row" markdown="1">
+
+**Match the time of your cameras with the time of the dive log.**
+
+- Use **Suggest** or **Suggest for all**.
+- Check how many photos each dive gets.
+
+![Step 3 — Clocks](../images/site/en/clocks-light.jpg)
+
+</div>
+
+<details markdown="1">
+<summary>Details, options and special cases</summary>
 
 **Camera clocks.** A camera's clock is rarely exactly on time with the dive computer, and is often still on the time of home. Each camera has a card (two bodies of the same model are told apart by serial number). Set the difference between its clock and the dive log's:
 
@@ -156,7 +354,23 @@ On the **Lightroom selection** path:
 - A dive without a profile shows "No profile: no per-photo data" instead of the camera clocks, and a dive whose profile cannot be read "Profile could not be read: no per-photo data": the dive data are then written without per-photo data.
 - With **No dive — location only**, this step is skipped: **Clocks** is greyed in the steps.
 
+</details>
+
 ### Step 4 — Review & Apply
+
+<div class="step-row" markdown="1">
+
+**Check exactly what will be written in Lightroom.**
+
+- Choose the dive data, the location and the collections.
+- Check the summary, then click **Apply to N photos**.
+
+![Step 4 — Review & Apply](../images/site/en/review-light.jpg)
+
+</div>
+
+<details markdown="1">
+<summary>Details, options and special cases</summary>
 
 "What Dive Lens writes in Lightroom." The same options on both paths. They are all ticked on every run, except **Copy depth to GPS altitude**, which is unticked on every run: nothing is remembered from one run to the next. On the right of each option, its effect on this run, for example "12 photos · 9 with depth". [Section 4](#4-which-options-for-which-need) shows what each combination of options writes on the photos, and which options to choose for which need.
 
@@ -187,16 +401,78 @@ The bar at the bottom sums up what will be written ("N photos · N collections")
 - the collection set chosen in Settings is no longer in the catalog (only with **Create collections** ticked): **Open Settings** lets you choose another place;
 - Lightroom is not connected.
 
+</details>
+
 ### Step 5 — Summary
+
+<div class="step-row" markdown="1">
+
+**Read what was done.**
+
+- Check the photos written and the collections created.
+- If needed, handle the dives left without photos separately.
+
+![Step 5 — Summary](../images/site/en/summary-light.jpg)
+
+</div>
+
+<details markdown="1">
+<summary>Details, options and special cases</summary>
 
 **Written in Lightroom**: **Photos tagged** (the photos written, those only put in a collection included), **With depth**, and **Collections**, then each collection with its number of photos, **created** or **added to**. Then the warnings (dives without photo, photos outside the dives, photos without depth) and the reminder of how to undo (section 8).
 
 - **Entire catalog**: **Back to scope selection** returns to step 1 and starts a new run: **Entire catalog** is still chosen, no dive is ticked and the options are back to their defaults. When a dive got no photo, **Handle dive N separately** (or **Handle these dives separately**) goes straight to step 3 with only those dives ticked, and looks for their photos again: give their camera its own offset (section 11).
 - **Lightroom selection**: **Done** returns to step 1 and starts a new run in the same way, the **Lightroom selection** card still chosen.
 
+</details>
+
 ---
 
 ## 4. Which options for which need
+
+Start from the result you want. The full tables are further down, to check exactly what each option does.
+
+<div class="cards" markdown="1">
+<div class="card" markdown="1">
+
+**Tag a whole trip**
+
+**Entire catalog**, the trip's dives, then the options as they are.
+
+[See the case](#case-1)
+
+</div>
+<div class="card" markdown="1">
+
+**Create the collections only**
+
+The same dives, offsets and margin; keep only **Create collections**.
+
+[See the case](#case-2)
+
+</div>
+<div class="card" markdown="1">
+
+**Give the boat photos a location**
+
+**Lightroom selection**, then **No dive — location only**.
+
+[See the case](#case-3)
+
+</div>
+<div class="card" markdown="1">
+
+**Keep the GPS already on the photo**
+
+Untick **GPS** under **Site details**.
+
+[See the case](#case-6)
+
+</div>
+</div>
+
+<details markdown="1">
+<summary>Reference: what each combination of options writes</summary>
 
 The options of step 4 decide what Dive Lens writes on each photo. This section shows what each combination writes, path by path, then which options to choose in situations divers often meet. The detailed rules are in [section 5](#5-what-is-written).
 
@@ -273,70 +549,231 @@ In the tables, "Kept" means that Dive Lens does not touch the field: the photo k
 
 On the **Entire catalog** path, **GPS** alone (or **Location** alone) is not refused when only some of the dives' sites give it: only the photos of those dives get it. The effect on the right of **Site details** counts the photos that really get something, while **Apply to N photos** still counts every photo found.
 
+</details>
+
 ### Use cases
 
-**Tagging a whole trip, the first time.** **Entire catalog**; tick the trip's dives; at step 3, **Suggest for all**, then check each camera's card and the preview by dive; leave the options as they are; **Apply**. Each photo taken during a dive gets the dive data, its site's location and GPS, the clock offset and, when the dive has a profile, its depth, temperature and time into the dive. Each dive with photos gets its collection, usually named "\<number> - \<site>" (section 5). The photos outside the dives get nothing: see the boat and the beach, below.
+<details id="case-1" markdown="1">
+<summary>Tagging a whole trip, the first time</summary>
 
-**Adding the collections later, without touching the photos' data.** **Entire catalog**, the same dives; at step 3, each card starts from the last offset applied to that camera, which a later trip may have changed: set this trip's offsets again (a photo's Clock Offset field shows the one it got), and the same **Include photos taken at the surface** margin as the first time; at step 4, untick **Dive details** and **Site details** and keep **Create collections**. The bar reads "N collections · nothing is written on the photos". Each dive's photos go into its collection; a photo already in it is not added twice. The other way round works too: untick only **Create collections** to write the data without any collection.
+1. Choose **Entire catalog**.
+2. Tick the trip's dives.
+3. At step 3, **Suggest for all**, then check each camera's card and the preview by dive.
+4. Leave the options as they are.
+5. Click **Apply**.
 
-**Photos taken on the boat or the beach between dives.** On the **Entire catalog** path they fall outside the dives and get nothing. Select them in Lightroom, then choose **Lightroom selection** and **No dive — location only**; at step 4, pick the site by country › location › site and, if the beach is not where the site is, type its position under it; **Apply**. They get only the country, city, location and GPS: no dive field and no collection, and the dive data some of them may already carry stay as they are. To give them a dive's data instead, choose that dive: they get its data, its site and its collection, without depth ([section 7](#7-location-only-and-photos-outside-the-dives)).
+Each photo taken during a dive gets the dive data, its site's location and GPS, the clock offset and, when the dive has a profile, its depth, temperature and time into the dive. Each dive with photos gets its collection, usually named "\<number> - \<site>" (section 5). The photos outside the dives get nothing: see the boat and the beach, below.
 
-**A dive without a profile.** A dive entered by hand, or whose computer download the dive application did not keep, needs nothing special. Its photos get the dive data, the site and the collection, without depth, temperature or time, so **Copy depth to GPS altitude** has nothing to copy for them. On the **Entire catalog** path the clock offset still decides which photos belong to the dive, and is written on them; the preview by dive reads "No profile: dive data only". On the **Lightroom selection** path, step 3 reads "No profile: no per-photo data" and no clock offset is written.
+</details>
 
-**Correcting the site of photos already tagged.** Select the photos in Lightroom, choose **Lightroom selection** and their dive; at step 4, untick **Dive details** and **Create collections**, choose **Other site…** and the right site; **Apply**. Only the country, city, location and GPS change: the dive data and the collections stay. A value the new site does not have is not cleared: if the old site had a city and the new one has none, the old city stays; clear it in Lightroom. For the photos of several dives at the same site, do the same on the **Entire catalog** path with **Other site, the same for all photos…**, using the first run's clock offsets and surface margin: only the photos found in the dives get the new site. If the site is wrong in your dive log, correct it there instead and run the dive again: the photos get the new site, and with **Create collections** ticked, a collection with the new site's name is created next to the old one.
+<details id="case-2" markdown="1">
+<summary>Adding the collections later, without touching the photos' data</summary>
 
-**Keeping a GPS position from the camera or set by hand.** Untick **GPS** under **Site details**: the country, city and location are written, the position stays. Even with **GPS** ticked, a site without a position leaves the photo's own. If a position was replaced by mistake, **Edit › Undo Dive Lens** in Lightroom brings it back.
+1. Choose **Entire catalog** and the same dives.
+2. At step 3, each card starts from the last offset applied to that camera, which a later trip may have changed: set this trip's offsets again (a photo's Clock Offset field shows the one it got), and the same **Include photos taken at the surface** margin as the first time.
+3. At step 4, untick **Dive details** and **Site details** and keep **Create collections**.
 
-**The depth as GPS altitude, for maps and other software.** Tick **Copy depth to GPS altitude**, under **Dive details**: each photo that gets a depth also gets it as a negative GPS altitude. The option is unticked on every run, so that you decide each time, knowing four things: the Dive Lens **Depth** field stays in Lightroom and is lost on export; the GPS altitude travels with exported photos and shows in other software; it is always in metres, whatever your units; and it replaces an altitude already on the photo (**Edit › Undo** brings it back). Details in [section 6](#6-depth-in-the-gps-altitude).
+The bar reads "N collections · nothing is written on the photos". Each dive's photos go into its collection; a photo already in it is not added twice. The other way round works too: untick only **Create collections** to write the data without any collection.
 
-**Running Dive Lens again on photos already tagged.** **Entire catalog**: running dives again only adds. Nothing is duplicated, the photos found again get their values written again with the offsets shown, and a photo that now falls in another dive gets that dive's data and collection but also stays in its old collection: remove it from there by hand. **Lightroom selection**: with the dive the photos already carry, the dive data are written again, and so are the depth, temperature, time and clock offset of the photos taken during the dive; the other photos keep theirs. With another dive, its data replace the old dive's, and the photos stay in the old dive's collection.
+</details>
 
-**Photos from two cameras with different clocks.** **Entire catalog** handles them in one run: each camera has its own card at step 3 and its own offset; **Suggest for all** sets them all at once, without touching a card you set by hand; two bodies of the same model are told apart by their serial number. **Ignore** a camera whose photos have nothing to do with the dives, such as a phone that stayed on the boat. After **Apply**, each camera's offset is remembered for next time (**Settings › Remembered clock offsets**). A clock changed in the middle of the trip is another matter: run the days before and after the change separately, each with its own offset ([section 11](#11-troubleshooting)).
+<details id="case-3" markdown="1">
+<summary>Photos taken on the boat or the beach between dives</summary>
 
-**Photos outside the dive's times, on the Lightroom selection path.** They are attached to the chosen dive anyway: they get its data, its site and its collection, but no depth, temperature, time or clock offset. Step 3 lists them under **Outside the dive's times**, step 4 under **Good to know before applying**, and the summary counts them as photos without depth. Not meant for that dive? Remove them from the selection in Lightroom before **Apply**. On the **Entire catalog** path, **Include photos taken at the surface** does the same for photos taken just before or just after a dive: they get the dive data, the site, the clock offset and the collection, without depth.
+On the **Entire catalog** path they fall outside the dives and get nothing.
 
-**Undo.** Whatever the options, **Edit › Undo Dive Lens** in Lightroom takes back everything one **Apply** wrote, GPS and altitude included: once on Mac; on Windows, twice when GPS or altitude were written, once otherwise ([section 8](#8-undo)).
+1. Select them in Lightroom, then choose **Lightroom selection** and **No dive — location only**.
+2. At step 4, pick the site by country › location › site and, if the beach is not where the site is, type its position under it.
+3. Click **Apply**.
+
+They get only the country, city, location and GPS: no dive field and no collection, and the dive data some of them may already carry stay as they are. To give them a dive's data instead, choose that dive: they get its data, its site and its collection, without depth ([section 7](#7-location-only-and-photos-outside-the-dives)).
+
+</details>
+
+<details id="case-4" markdown="1">
+<summary>A dive without a profile</summary>
+
+A dive entered by hand, or whose computer download the dive application did not keep, needs nothing special. Its photos get the dive data, the site and the collection, without depth, temperature or time, so **Copy depth to GPS altitude** has nothing to copy for them. On the **Entire catalog** path the clock offset still decides which photos belong to the dive, and is written on them; the preview by dive reads "No profile: dive data only". On the **Lightroom selection** path, step 3 reads "No profile: no per-photo data" and no clock offset is written.
+
+</details>
+
+<details id="case-5" markdown="1">
+<summary>Correcting the site of photos already tagged</summary>
+
+1. Select the photos in Lightroom, choose **Lightroom selection** and their dive.
+2. At step 4, untick **Dive details** and **Create collections**, choose **Other site…** and the right site.
+3. Click **Apply**.
+
+Only the country, city, location and GPS change: the dive data and the collections stay. A value the new site does not have is not cleared: if the old site had a city and the new one has none, the old city stays; clear it in Lightroom. For the photos of several dives at the same site, do the same on the **Entire catalog** path with **Other site, the same for all photos…**, using the first run's clock offsets and surface margin: only the photos found in the dives get the new site. If the site is wrong in your dive log, correct it there instead and run the dive again: the photos get the new site, and with **Create collections** ticked, a collection with the new site's name is created next to the old one.
+
+</details>
+
+<details id="case-6" markdown="1">
+<summary>Keeping a GPS position from the camera or set by hand</summary>
+
+Untick **GPS** under **Site details**: the country, city and location are written, the position stays. Even with **GPS** ticked, a site without a position leaves the photo's own. If a position was replaced by mistake, **Edit › Undo Dive Lens** in Lightroom brings it back.
+
+</details>
+
+<details id="case-7" markdown="1">
+<summary>The depth as GPS altitude, for maps and other software</summary>
+
+Tick **Copy depth to GPS altitude**, under **Dive details**: each photo that gets a depth also gets it as a negative GPS altitude. The option is unticked on every run, so that you decide each time, knowing four things: the Dive Lens **Depth** field stays in Lightroom and is lost on export; the GPS altitude travels with exported photos and shows in other software; it is always in metres, whatever your units; and it replaces an altitude already on the photo (**Edit › Undo** brings it back). Details in [section 6](#6-depth-in-the-gps-altitude).
+
+</details>
+
+<details id="case-8" markdown="1">
+<summary>Running Dive Lens again on photos already tagged</summary>
+
+**Entire catalog**: running dives again only adds. Nothing is duplicated, the photos found again get their values written again with the offsets shown, and a photo that now falls in another dive gets that dive's data and collection but also stays in its old collection: remove it from there by hand. **Lightroom selection**: with the dive the photos already carry, the dive data are written again, and so are the depth, temperature, time and clock offset of the photos taken during the dive; the other photos keep theirs. With another dive, its data replace the old dive's, and the photos stay in the old dive's collection.
+
+</details>
+
+<details id="case-9" markdown="1">
+<summary>Photos from two cameras with different clocks</summary>
+
+**Entire catalog** handles them in one run: each camera has its own card at step 3 and its own offset; **Suggest for all** sets them all at once, without touching a card you set by hand; two bodies of the same model are told apart by their serial number. **Ignore** a camera whose photos have nothing to do with the dives, such as a phone that stayed on the boat. After **Apply**, each camera's offset is remembered for next time (**Settings › Remembered clock offsets**). A clock changed in the middle of the trip is another matter: run the days before and after the change separately, each with its own offset ([section 11](#11-troubleshooting)).
+
+</details>
+
+<details id="case-10" markdown="1">
+<summary>Photos outside the dive's times, on the Lightroom selection path</summary>
+
+They are attached to the chosen dive anyway: they get its data, its site and its collection, but no depth, temperature, time or clock offset. Step 3 lists them under **Outside the dive's times**, step 4 under **Good to know before applying**, and the summary counts them as photos without depth. Not meant for that dive? Remove them from the selection in Lightroom before **Apply**. On the **Entire catalog** path, **Include photos taken at the surface** does the same for photos taken just before or just after a dive: they get the dive data, the site, the clock offset and the collection, without depth.
+
+</details>
+
+<details id="case-11" markdown="1">
+<summary>Undo</summary>
+
+Whatever the options, **Edit › Undo Dive Lens** in Lightroom takes back everything one **Apply** wrote, GPS and altitude included: once on Mac; on Windows, twice when GPS or altitude were written, once otherwise ([section 8](#8-undo)).
+
+</details>
 
 ---
 
 ## 5. What is written
 
-- **Create collections**: one collection per dive, named **"\<dive number> - \<site>"**, in the **Dive Lens** collection set (the place can be changed in Settings). A dive without a site is named "\<dive number> - \<Unknown site>", in Dive Lens's language. A collection already created under another name stays as it is: a new one is created beside it. A dive without a number gets its start date and time in place of the number, also when it has no site.
-- **Dive details**: on each photo, dive number, start and end, duration, max depth, min and max temperatures, rating and the dive application the data come from. On the photos taken during a dive that has a profile, also the photo's **depth, temperature and time into the dive**, estimated between the two profile points around the moment of the photo. And the clock offset applied: on every photo placed in a dive (**Entire catalog**), on the photos taken during the dive, when it has a profile (**Lightroom selection**).
-- **Site details**: country, city, location and GPS, in Lightroom's standard fields.
+**Each option ticked at step 4 writes its own part on the photos, and nothing else.**
 
-Good to know, on both paths:
+![Lightroom Classic after Dive Lens: the collections by dive on the left, the dive fields and the location on the right](../images/site/en/lightroom.jpg)
 
-- The photo's time is its **original capture time**, so a TIFF that came back from Photoshop is matched like its original.
-- A site without country, city or GPS leaves the values already on the photo untouched (a GPS position from a phone stays).
-- With **Dive details** unticked, Dive Lens does not touch the dive fields at all; the photos are still attached to the dives for the site and the collections.
-- A value the dive does not have (temperature, rating…) clears the old Dive Lens value on the photo, so the fields always describe a single dive.
-- The units chosen in Settings apply to the values written. Photos already tagged keep the units in use when they were written.
+### What each option writes
 
-On the **Entire catalog** path:
+<div class="cards" markdown="1">
+<div class="card" markdown="1">
 
-- Only the photos placed in a dive are written, in the dive or in the surface margin. Ignored cameras and photos outside the dives are not touched.
-- A photo in the surface margin gets the dive data, the location and the clock offset, without per-photo data.
-- A photo that would fall in two dives goes to the closer one.
-- Running a group of dives again only adds: photos already filed stay where they are (correct them by hand if needed), and photos found again get their values rewritten.
-- A dive whose profile cannot be read stops **Apply** when photos were taken during it: nothing is written.
+**Dive details**
 
-On the **Lightroom selection** path:
+On each photo:
 
-- Every photo selected at the moment of the click is written.
-- A photo taken outside the dive's times gets the dive data and the location, without per-photo data or clock offset.
-- With **Dive details**, a photo that already carries a **different** dive loses that dive's own values: depth, temperature, time into the dive and clock offset, replaced by the new ones when the photo was taken during the new dive. Its GPS altitude follows section 6. The photo stays in the collection of its old dive: move it yourself if needed.
-- Tagging a photo with the dive it already carries rewrites its per-photo data when it was taken during the dive, with the offset shown; the other photos keep theirs.
-- If the selection changes in Lightroom just as you click **Apply** while per-photo data are written, nothing is written: "The selection changed in Lightroom. Nothing was written: check the per-photo data, then apply again."
-- A profile that cannot be read never blocks: the dive data are written without per-photo data.
+- dive number, start, end and duration;
+- max depth, min and max temperatures, rating;
+- the dive application the data come from.
 
-After **Apply**, Dive Lens remembers the offset of each camera for next time, on both paths: on the **Entire catalog** path, the cameras with a photo placed in a dive; on the **Lightroom selection** path, the cameras with a photo taken during the dive, when per-photo data are written.
+On the photos taken during a dive that has a profile:
+
+- the photo's depth, temperature and time into the dive.
+
+</div>
+<div class="card" markdown="1">
+
+**Site details**
+
+In Lightroom's standard fields:
+
+- country, city and location;
+- GPS position.
+
+</div>
+<div class="card" markdown="1">
+
+**Create collections**
+
+- One collection per dive.
+- Named **"\<dive number> - \<site>"**.
+- Filed in the **Dive Lens** collection set; the place can be changed in Settings.
+
+</div>
+</div>
+
+<details markdown="1">
+<summary>Depth, temperature, time and clock offset in detail</summary>
+
+- The depth, temperature and time into the dive are estimated between the two profile points around the moment of the photo.
+- The clock offset applied is written too:
+  - **Entire catalog**: on every photo placed in a dive;
+  - **Lightroom selection**: on the photos taken during the dive, when it has a profile.
+
+</details>
+
+<details markdown="1">
+<summary>The names of the collections: special cases</summary>
+
+- A dive without a site is named "\<dive number> - \<Unknown site>", in Dive Lens's language.
+- A dive without a number gets its start date and time in place of the number, also when it has no site.
+- A collection already created under another name stays as it is: a new one is created beside it.
+
+</details>
+
+### On both paths
+
+- **The photo's time.** It is its original capture time, so a TIFF that came back from Photoshop is matched like its original.
+- **What the site does not have.** A site without country, city or GPS leaves the values already on the photo untouched: a GPS position from a phone stays.
+- **What the dive does not have.** A value the dive does not have (temperature, rating…) clears the old Dive Lens value on the photo, so the fields always describe a single dive.
+- **Dive details unticked.** Dive Lens does not touch the dive fields at all; the photos are still attached to the dives for the site and the collections.
+- **Units.** The units chosen in Settings apply to the values written. Photos already tagged keep the units in use when they were written.
+
+### Depending on the path
+
+<details markdown="1">
+<summary>Entire catalog</summary>
+
+- **Photos written.** Only the photos placed in a dive, in the dive or in the surface margin. Ignored cameras and photos outside the dives are not touched.
+- **In the surface margin.** The photo gets the dive data, the location and the clock offset, without per-photo data.
+- **Between two dives.** A photo that would fall in two dives goes to the closer one.
+- **Running a group of dives again.** It only adds: photos already filed stay where they are (correct them by hand if needed), and photos found again get their values rewritten.
+- **A profile that cannot be read.** It stops **Apply** when photos were taken during that dive: nothing is written.
+
+</details>
+
+<details markdown="1">
+<summary>Lightroom selection</summary>
+
+- **Photos written.** Every photo selected at the moment of the click.
+- **Outside the dive's times.** The photo gets the dive data and the location, without per-photo data or clock offset.
+- **A photo that already carries a different dive** (with **Dive details**):
+  - it loses that dive's own values: depth, temperature, time into the dive and clock offset;
+  - they are replaced by the new ones when the photo was taken during the new dive;
+  - its GPS altitude follows [section 6](#6-depth-in-the-gps-altitude);
+  - it stays in the collection of its old dive: move it yourself if needed.
+- **A photo that already carries the same dive.** Its per-photo data are rewritten when it was taken during the dive, with the offset shown; the other photos keep theirs.
+- **The selection changes just as you click**, while per-photo data are written: nothing is written. "The selection changed in Lightroom. Nothing was written: check the per-photo data, then apply again."
+- **A profile that cannot be read.** It never blocks: the dive data are written without per-photo data.
+
+</details>
+
+<details markdown="1">
+<summary>The clock offsets remembered after "Apply"</summary>
+
+Dive Lens remembers the offset of each camera for next time, on both paths:
+
+- **Entire catalog**: the cameras with a photo placed in a dive;
+- **Lightroom selection**: the cameras with a photo taken during the dive, when per-photo data are written.
+
+</details>
 
 ---
 
 ## 6. Depth in the GPS altitude
 
 The option **Copy depth to GPS altitude** sits at step 4, under **Dive details**. It is unticked on every run: tick it each time you want it. Four things to know:
+
+<blockquote class="warning" markdown="1">
+
+**Mind the altitude already there.** The option is unticked by default. Ticked, it replaces the GPS altitude already on the photos that get a depth.
+
+</blockquote>
 
 - The Dive Lens **Depth** field only exists in Lightroom: it is not written into the photo file, and is lost on export. Dive Lens always fills it.
 - The GPS altitude travels with exported photos and shows in other software. With the option ticked, Dive Lens also writes each photo's depth there, as a negative altitude.
@@ -371,7 +808,12 @@ With **No dive — location only**, step 3 is skipped. At step 4, only **Site de
 
 ## 8. Undo
 
-**Edit › Undo** in Lightroom reverts everything one **Apply** wrote, GPS and altitude included, on both paths. Lightroom's Edit menu names it **Undo Dive Lens**. On Mac, choose it once. On Windows, choose it twice when GPS or altitude were written (the first takes back the GPS and altitude, the second the rest), once otherwise: the Summary says which.
+**Edit › Undo** in Lightroom reverts everything one **Apply** wrote, GPS and altitude included, on both paths. Lightroom's Edit menu names it **Undo Dive Lens**.
+
+**How many times?**
+
+- On Mac, choose it once.
+- On Windows, choose it twice when GPS or altitude were written (the first takes back the GPS and altitude, the second the rest), once otherwise: the Summary says which.
 
 - A collection created by **Apply** goes away with it; photos added to an existing collection leave it.
 - **The first time**, when the collection set (**Dive Lens** by default) does not exist yet, Dive Lens creates it just before writing. If it is still there, empty, after the Undo, a second **Undo Dive Lens** removes it, or delete it in Lightroom. If the write is refused after the set was created, the empty set stays: undo it, or delete it in Lightroom.
@@ -385,7 +827,9 @@ The gear at the top opens Settings, as does **Help › Plug-in Extras › Dive L
 
 Every change is saved at once.
 
-**Dive log**
+<details markdown="1">
+<summary>Dive log</summary>
+
 - **Application**: MacDive, Subsurface or BlueDive. Only the applications available on your system are offered: on Windows, Subsurface. The application is changed only here, never from the journey.
 - **MacDive database** / **Subsurface log** / **BlueDive database**: the standard location is used unless you choose another. A Subsurface log is either a file (.xml or .ssrf) or the folder of its git storage (cloud storage keeps one on your computer). A dive imported on the iPhone only appears in Dive Lens once BlueDive is up to date on the Mac. Under the location, Dive Lens shows whether the log is valid and how many dives and sites it holds. The dive count is that of the dives shown (the chosen diver's, and those without a diver; every dive of the log until a diver is chosen); the sites are those of the whole log.
 - Each application keeps its own location: switching from one to the other and back finds yours again.
@@ -393,24 +837,40 @@ Every change is saved at once.
 - **One dive log at a time.** Changing the application, the log or the diver starts the journey again at step 1, with nothing chosen: no dive ticked or chosen, clocks and options forgotten. This holds however the log changes: here, by importing settings, from the screen shown when the dive log cannot be read, or when Dive Lens takes over the previous plug-in's settings on connecting to Lightroom (section 1).
 - While Dive Lens is writing to Lightroom, the dive log cannot change: **Application**, **Diver**, **Choose…** (or **Choose a file…** / **Choose a folder…**), **Standard location**, **Import…** and **Replace** are greyed, with the note "Writing to Lightroom: the dive log can be changed once the write is done."
 
-**Display**
+</details>
+
+<details markdown="1">
+<summary>Display</summary>
+
 - **Language**: the system's by default. The menus and fields inside Lightroom follow Lightroom's language.
 - **Appearance**: Automatic follows the system's light or dark mode; Light and Dark override it.
 - **Guided tours**: **Show them again** makes the tours of the five steps start by themselves again, the next time you reach each step. The button is greyed while no tour has been seen.
 - **Depth** and **Temperature**: **As MacDive** / **As Subsurface** / **As BlueDive** (the units chosen in that application), or forced to metres / feet and °C / °F. They apply in the app and to the values written on photos. The GPS altitude is always in metres (section 6).
 
-**Collections**
+</details>
+
+<details markdown="1">
+<summary>Collections</summary>
+
 - **Place in**: the catalog root or an existing collection set (Lightroom must be connected to browse them). This is where the **Create collections** option of step 4 puts the collections.
 - **Group in the set**: "Dive Lens" by default, created when needed; leave it empty to put the collections straight in the place above. A preview shows the resulting path. Collections already created stay where they are.
 - If the set chosen in **Place in** is no longer in the catalog, step 4 says so while **Create collections** is ticked, and **Apply** stays greyed until you choose another place here.
 
-**Remembered clock offsets**
+</details>
+
+<details markdown="1">
+<summary>Remembered clock offsets</summary>
+
 - Under the title, "Kept for each camera after Apply and offered again at the Clocks step, for \<application>." The list shows the cameras whose offset is remembered for the dive application chosen above, sorted by name as at step 3. Each line gives the camera's name as on its card at step 3 (its model, or "Unknown camera"), with "no. \<serial number>" under it when the photos give one; on the right, its offset as on the card (for example "+04:00", "+00:00" or "−00:30"), and **Forget**. With none: "No clock offset remembered."
 - **Forget** removes that camera's offset at once, without asking, and its line goes. The next time, step 3 starts its card at +00:00, without **remembered offset**; **Suggest** finds the offset again. The other cameras, and the offsets kept for the other dive applications, stay.
 - Nothing changes in Lightroom: the clock offset already written on photos stays.
 - Forgotten during a journey, on either path: back from Settings, the camera is no longer shown as remembered. If its card at step 3 still carried the **remembered offset** label, it goes back to +00:00, as a new search would show it; an offset you set by hand stays as it is, and so does one found with **Suggest**, unless it equals the remembered offset (the card then still shows the label). The label goes, and so does "with the remembered offset of…" under **Covers the selection** at step 2. The counts and **Covers the selection** follow the offset the card now shows, and **Apply** writes and remembers only what the cards show.
 
-**Settings backup**
+</details>
+
+<details markdown="1">
+<summary>Settings backup</summary>
+
 - **Export or import**: to get your settings back on another computer, or after reinstalling.
 - **Export…** saves them in a file, named "Dive Lens settings.json" unless you choose another name. The file holds: the dive application, the log location and the chosen diver's name for each one, language, appearance, units, where the collections go, the automatic check for updates and the log level. The clock offsets remembered for each camera and the guided tours already seen are not in it: they stay on this computer.
 - **Import…** asks before changing anything: **Replace** puts the file's settings in place of every setting on this screen, **Cancel** leaves them as they are.
@@ -419,7 +879,11 @@ Every change is saved at once.
 - A file that does not look like a Dive Lens settings file is refused, and nothing changes. A file exported by an earlier version of Dive Lens can still be imported; its "Copy depth to GPS altitude" setting is ignored, since the option is now at step 4.
 - After an import, Dive Lens no longer takes over the previous plug-in's settings (section 1): the imported settings are the ones kept.
 
-**Updates**
+</details>
+
+<details markdown="1">
+<summary>Updates</summary>
+
 - **Check automatically** (on by default): when Dive Lens starts, at most once a day, it looks on GitHub for a new version. Nothing is installed without your consent.
 - **Check now** looks at once. Under **Dive Lens \<version>**, the line says whether your version is up to date and when it was last checked.
 - When a new version exists, a banner at the top of the screen says so: **See** opens this section, **×** closes the banner until the next version. Here, **What's new** opens the version's page on GitHub, and **Install** installs it.
@@ -437,13 +901,21 @@ Every change is saved at once.
   - Not undone: what the beta wrote in the Lightroom catalog (fields, positions, collections). Only Lightroom's **Undo** removes it, right after the write.
 - If a beta no longer starts, install the stable version over it, with the installer downloaded from GitHub (section 1).
 
-**Diagnostics**
+</details>
+
+<details markdown="1">
+<summary>Diagnostics</summary>
+
 - **Log level**: Normal or Detailed. Raise it only to report a problem.
 - **Show log**: opens the folder with the two log files, the app's (`DiveLens App.log`) and the Lightroom plug-in's (`DiveLens.log`).
+
+</details>
 
 ---
 
 ## 10. The Dive Lens fields in Lightroom
+
+<div class="step-row" markdown="1">
 
 In the **Library** module, open the **Metadata** panel and choose **Dive Lens** in its menu. The fields are in four groups:
 
@@ -454,29 +926,59 @@ In the **Library** module, open the **Metadata** panel and choose **Dive Lens** 
 
 The Dive Lens fields stay in the Lightroom catalog: they are not written into the photo files and do not travel with exports. Only the GPS position, the location fields and, if you choose it, the altitude do.
 
+![Lightroom Classic's Metadata panel with the Dive Lens fields](../images/site/en/metadata.jpg)
+
+</div>
+
 ---
 
 ## 11. Troubleshooting
 
-**A dive has no photo.** Check the camera clock at step 3: use **Suggest**, or set the difference by hand. If a camera clock or the dive computer's clock was changed during the trip, run the days before and after the change as two separate groups, each with its own offset: **Handle dive N separately** on the summary does this for the dives left without photos.
+### A dive has no photo
 
-**"MacDive database not found".** The database may have moved, for example to iCloud: use **Locate the database…** or **Settings › Choose…**. If it is in iCloud, check that it is downloaded on this Mac.
+Check the camera clock at step 3: use **Suggest**, or set the difference by hand. If a camera clock or the dive computer's clock was changed during the trip, run the days before and after the change as two separate groups, each with its own offset: **Handle dive N separately** on the summary does this for the dives left without photos.
 
-**"macOS does not allow access to BlueDive".** On macOS 27, when Dive Lens first tries to read BlueDive, macOS refuses without asking you anything, and adds two BlueDive lines under Dive Lens in **System Settings › Privacy & Security › Files & Folders**: one for the database, one for BlueDive's settings, which give the **As BlueDive** units. The **Open System Settings** button opens that page. Turn on both, then reopen Dive Lens. With only the database's line on, units are metres and °C; you can force them in Settings. The permission is kept after Dive Lens is closed.
+### "MacDive database not found"
 
-**Some BlueDive dives are missing.** Dive Lens takes the time BlueDive shows, with the time zone BlueDive keeps for each dive. Dives imported before BlueDive kept it have none: their time would change with the Mac's, and Dive Lens does not show them. **Settings** tells how many there are, under the database location. Give them a time zone in BlueDive, **Settings › Data Management › Review Older Dive Times**, then reopen Dive Lens.
+The database may have moved, for example to iCloud: use **Locate the database…** or **Settings › Choose…**. If it is in iCloud, check that it is downloaded on this Mac.
 
-**"The dive log has changed…".** The dive log in use changed (in Settings, for example) while Dive Lens was working with the previous one, so the action was refused. After **Apply**, the orange notice reads "The dive log has changed. Nothing was written: start again." After an action that writes nothing (finding the photos, showing a profile), it reads "The dive log has changed: start again." It shows at step 1, under the steps, until you click **Close** or **Next**. Choose the dives again: they now come from the new log.
+### "macOS does not allow access to BlueDive"
 
-**Dive Lens is disabled after installing.** Lightroom may show Dive Lens as disabled, in particular when a previous Dive Lens plug-in had been disabled before it was removed. In **File › Plug-in Manager…**, choose Dive Lens, click **Enable**, then **Done**. You only do this once.
+On macOS 27, when Dive Lens first tries to read BlueDive, macOS refuses without asking you anything, and adds two BlueDive lines under Dive Lens in **System Settings › Privacy & Security › Files & Folders**: one for the database, one for BlueDive's settings, which give the **As BlueDive** units. The **Open System Settings** button opens that page. Turn on both, then reopen Dive Lens. With only the database's line on, units are metres and °C; you can force them in Settings. The permission is kept after Dive Lens is closed.
 
-**"Lightroom not connected".** Open Lightroom Classic, check in **File › Plug-in Manager** that Dive Lens is enabled, then choose **Library › Plug-in Extras › Open Dive Lens…** again.
+### Some BlueDive dives are missing
 
-**The app does not open (Mac).** If macOS says it cannot check the app, download Dive Lens again from its release page: published versions are signed and checked by Apple, and open without this message.
+Dive Lens takes the time BlueDive shows, with the time zone BlueDive keeps for each dive. Dives imported before BlueDive kept it have none: their time would change with the Mac's, and Dive Lens does not show them. **Settings** tells how many there are, under the database location. Give them a time zone in BlueDive, **Settings › Data Management › Review Older Dive Times**, then reopen Dive Lens.
 
-**Switching to another dive application.** Nothing to migrate. Running a dive again finds its collection when the name "\<number> - \<site>" is the same; otherwise a new collection is created next to it. Clock offsets are remembered separately for each application.
+### "The dive log has changed…"
 
-**Reporting a problem.** Set **Settings › Diagnostics › Log level** to **Detailed**, reproduce the problem, then **Show log**: the folder holds the two log files. Then [open an issue](https://github.com/Ventrilok/divelens/issues/new/choose) describing the problem, without attaching the log files: the GitHub repository is public, and the logs contain your dive sites and file paths. If they are needed, you will be asked for them: send them only by e-mail to [divelens@querton.com](mailto:divelens@querton.com), with the issue number.
+The dive log in use changed (in Settings, for example) while Dive Lens was working with the previous one, so the action was refused. After **Apply**, the orange notice reads "The dive log has changed. Nothing was written: start again." After an action that writes nothing (finding the photos, showing a profile), it reads "The dive log has changed: start again." It shows at step 1, under the steps, until you click **Close** or **Next**. Choose the dives again: they now come from the new log.
+
+### Dive Lens is disabled after installing
+
+Lightroom may show Dive Lens as disabled, in particular when a previous Dive Lens plug-in had been disabled before it was removed. In **File › Plug-in Manager…**, choose Dive Lens, click **Enable**, then **Done**. You only do this once.
+
+### "Lightroom not connected"
+
+Open Lightroom Classic, check in **File › Plug-in Manager** that Dive Lens is enabled, then choose **Library › Plug-in Extras › Open Dive Lens…** again.
+
+### The app does not open (Mac)
+
+If macOS says it cannot check the app, download Dive Lens again from its release page: published versions are signed and checked by Apple, and open without this message.
+
+### Switching to another dive application
+
+Nothing to migrate. Running a dive again finds its collection when the name "\<number> - \<site>" is the same; otherwise a new collection is created next to it. Clock offsets are remembered separately for each application.
+
+### Reporting a problem
+
+1. Set **Settings › Diagnostics › Log level** to **Detailed**.
+2. Reproduce the problem.
+3. Click **Show log**: the folder holds the two log files.
+4. [Open an issue](https://github.com/Ventrilok/divelens/issues/new/choose) describing the problem.
+
+- Do not attach the log files to the issue: the GitHub repository is public, and the logs contain your dive sites and file paths.
+- If they are needed, you will be asked for them: send them only by e-mail to [divelens@querton.com](mailto:divelens@querton.com), with the issue number.
 
 ---
 

@@ -16,6 +16,9 @@
   --ac: light-dark(#62acb6, #69b7bf);
   --ink: light-dark(#1e2a3b, #071a1c);
   --lk: light-dark(#1d7480, #87c5cc);
+  --tint: light-dark(#e1f0f2, #1f3538);
+  --warn: light-dark(#8a4f08, #f5bc7e);
+  --warnbg: light-dark(#fff5df, #3a2a18);
   --prof: light-dark(rgb(98 172 182 / .3), rgb(105 183 191 / .2));
   --sh: 0 18px 48px light-dark(rgb(30 42 59 / .18), rgb(0 0 0 / .55));
   --display: "Bricolage Grotesque", Inter, sans-serif;
@@ -216,7 +219,7 @@ figcaption { margin-top: 14px; text-align: center; }
   .contents { display: none; }
   .contents-small { display: block; }
 }
-article { max-width: 760px; line-height: 1.65; overflow-wrap: break-word; }
+article { max-width: 940px; line-height: 1.65; overflow-wrap: break-word; }
 article h1 { margin-top: 0; font-size: clamp(32px, 4.5vw, 46px); line-height: 1.1; }
 article h2 { margin-top: 56px; font-size: 28px; }
 article h3 { margin-top: 36px; font-size: 21px; }
@@ -226,7 +229,9 @@ article ul, article ol { padding-left: 24px; }
 article li { margin-top: 8px; }
 article li > ul, article li > ol { margin-top: 0; }
 article hr { display: none; }
-article blockquote { padding: 2px 0 2px 18px; border-left: 3px solid var(--ac); color: var(--mu); }
+article blockquote { padding: 12px 16px; border-left: 3px solid var(--ac); border-radius: 0 10px 10px 0; background: var(--tint); }
+article blockquote.warning { border-left-color: var(--warn); background: var(--warnbg); }
+article blockquote :first-child { margin-top: 0; }
 article blockquote p { margin: 0; }
 article code { padding: 2px 5px; border-radius: 5px; background: var(--alt); font-size: .88em; }
 article pre { overflow-x: auto; }
@@ -234,6 +239,55 @@ article pre { overflow-x: auto; }
 .scroll table { border-collapse: collapse; background: var(--card); font-size: 14px; line-height: 1.45; }
 .scroll th, .scroll td { min-width: 110px; padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .scroll tr:last-child td { border-bottom: 0; }
+
+/* The guide's own pieces: the search box and the shortcuts, then each chapter on its card. */
+.contents .group, .contents-small .group { margin-top: 18px; color: var(--mu); font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.search { position: relative; margin-top: 24px; }
+.search input { width: 100%; height: 48px; padding: 0 14px; border: 1px solid var(--line2); border-radius: 10px; background: var(--card); color: var(--tx); font: inherit; }
+.results { position: absolute; z-index: 5; top: calc(100% + 6px); right: 0; left: 0; max-height: 380px; overflow: auto; padding: 8px; border: 1px solid var(--line2); border-radius: 10px; background: var(--card); box-shadow: var(--sh); }
+.results button { display: block; width: 100%; padding: 10px 12px; border: 0; border-radius: 6px; background: none; color: var(--tx); font-weight: 600; text-align: left; }
+.results button:hover { background: var(--tint); }
+.results small { display: block; color: var(--mu); font-weight: 400; }
+.results p { margin: 0; padding: 12px; color: var(--mu); }
+.quick, .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 16px; }
+.quick a { padding: 18px; color: var(--mu); font-size: 14px; text-decoration: none; }
+.quick a:hover { border-color: var(--lk); }
+.quick strong { display: block; margin-bottom: 6px; color: var(--tx); font: 700 19px/1.2 var(--display); }
+.chapter { margin-top: 20px; padding: 0 30px 30px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.chapter > h2 { margin-top: 26px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+/* The five steps of the journey, each set apart. */
+.chapter h3:is([id^="step-"], [id^="étape-"], [id^="schritt-"]) { padding-top: 24px; border-top: 1px solid var(--line); }
+.cards .card, .zone, article details { border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+.cards .card, .zone { padding: 0 16px 16px; }
+article details { margin-top: 14px; padding: 0 16px; }
+article details[open] { padding-bottom: 16px; }
+article summary { padding: 12px 0; font-weight: 650; }
+article details[open] > summary { border-bottom: 1px solid var(--line); }
+.zone { margin-top: 14px; }
+.strip { margin-top: 12px; border: 1px solid var(--line); border-radius: 6px; }
+.zoom { display: block; cursor: zoom-in; }
+.zoom img { width: 100%; border: 1px solid var(--line); border-radius: 10px; }
+.zoom .tall { max-width: 280px; }
+/* The names of the five steps in a row, numbered; one under the other on a phone. */
+.steps-index ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 14px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); list-style: none; counter-reset: step; }
+.steps-index li { margin: 0; font-size: 13px; font-weight: 650; line-height: 1.2; text-align: center; counter-increment: step; }
+.steps-index li::before { content: counter(step); display: grid; place-items: center; width: 31px; height: 31px; margin: 0 auto 8px; border: 1px solid var(--lk); border-radius: 50%; color: var(--lk); }
+.guide .steps-index a { color: var(--tx); text-decoration: none; }
+/* A text with its picture beside it, on a wide window. */
+@media (min-width: 760px) {
+  .step-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: 24px; align-items: start; }
+  .step-row > * { grid-column: 1; }
+  .step-row > p:last-child { grid-column: 2; grid-row: 1 / span 12; }
+}
+@media (max-width: 600px) {
+  .chapter { padding: 0 16px 20px; }
+  .steps-index ol { grid-template-columns: 1fr; gap: 10px; padding: 14px; }
+  .steps-index li { display: flex; align-items: center; gap: 10px; text-align: left; }
+  .steps-index li::before { flex: none; margin: 0; }
+}
+dialog.large { max-width: 96vw; max-height: 96vh; padding: 0; border: 0; border-radius: 8px; background: none; cursor: zoom-out; }
+dialog.large::backdrop { background: rgb(7 21 26 / .88); }
+dialog.large img { max-width: 96vw; max-height: 96vh; }
 
 .questions .all { display: inline-block; margin-top: 12px; padding: 12px 0; font-weight: 600; }
 .answers { max-width: 760px; padding: 48px 0 64px; }

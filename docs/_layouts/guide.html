@@ -2,23 +2,74 @@
 layout: default
 ---
 {%- comment -%}
-The guide as GitHub shows it, plus a table of contents made from its chapters: beside the text on a wide
-window, folded above it on a small one.
+The guide as GitHub shows it, plus: a table of contents made from its chapters (beside the text on a wide
+window, folded above it on a small one), a search box and three shortcuts, each chapter on its own card,
+and the app's screenshots in the page's theme.
 {%- endcomment -%}
 {%- assign t = site.data[page.lang].guide -%}
-{%- assign chapters = content | split: '<h2 id="' -%}
+{%- capture scroll %}<div class="scroll" role="region" aria-label="{{ t.table }}" tabindex="0"><table>{% endcapture -%}
+{%- comment -%}
+GitHub Pages turns a picture's path, relative to the guide's file, into its address on the site, behind
+the site's base address: empty on divelens.querton.com, not in a local preview, where it is taken out.
+{%- endcomment -%}
+{%- assign based = 'src="' | append: site.baseurl | append: "/images/" -%}
+{%- assign pieces = content | replace: "<table>", scroll | replace: "</table>", "</table></div>" | replace: based, 'src="/images/' | split: '<img src="' -%}
+{%- comment -%}
+A picture named "-light" has a "-dark" twin. A .png is a narrow strip cut out of a screenshot; the others
+are whole windows, which a click opens large.
+{%- endcomment -%}
+{%- capture body -%}
+{{ pieces[0] }}
+{%- for piece in pieces offset: 1 -%}
+{%- assign tag = piece | split: ">" | first -%}
+{%- assign src = tag | split: '"' | first -%}
+{%- assign attributes = tag | remove_first: src | remove_first: '"' | append: ">" -%}
+{%- assign dark = src | replace: "-light.", "-dark." -%}
+{%- if src contains ".png" -%}
+<img class="strip in-light" src="{{ src }}"{{ attributes }}<img class="strip in-dark" src="{{ dark }}"{{ attributes }}
+{%- else -%}
+{%- assign size = 'width="1600" height="1004"' -%}
+{%- if src contains "metadata" %}{% assign size = 'class="tall" width="533" height="1068"' %}{% endif -%}
+{%- if dark == src -%}
+<a class="zoom" href="{{ src }}"><img {{ size }} loading="lazy" src="{{ src }}"{{ attributes }}</a>
+{%- else -%}
+<a class="zoom in-light" href="{{ src }}"><img {{ size }} loading="lazy" src="{{ src }}"{{ attributes }}</a><a class="zoom in-dark" href="{{ dark }}"><img {{ size }} loading="lazy" src="{{ dark }}"{{ attributes }}</a>
+{%- endif -%}
+{%- endif -%}
+{{ piece | remove_first: tag | remove_first: ">" }}
+{%- endfor -%}
+{%- endcapture -%}
+{%- assign chapters = body | split: '<h2 id="' -%}
+{%- comment %}The groups of the contents: chapters 1 to 3, 4 to 8, then the rest.{% endcomment -%}
 {%- capture contents -%}
-<ul>
 {%- for chapter in chapters offset: 1 %}
+{%- assign group = nil -%}
+{%- case forloop.index %}{% when 1 %}{% assign group = t.groups[0] %}{% when 4 %}{% assign group = t.groups[1] %}{% when 9 %}{% assign group = t.groups[2] %}{% endcase -%}
+{%- if group %}{% unless forloop.first %}</ul>{% endunless %}
+<p class="group">{{ group }}</p>
+<ul>{% endif %}
 <li><a href="#{{ chapter | split: '"' | first }}">{{ chapter | split: "</h2>" | first | split: '">' | last }}</a></li>
 {%- endfor %}
 </ul>
 {%- endcapture -%}
-{%- capture scroll %}<div class="scroll" role="region" aria-label="{{ t.table }}" tabindex="0"><table>{% endcapture -%}
 <div class="guide">
 <nav class="contents" aria-label="{{ t.contents }}"><p>{{ t.contents }}</p>{{ contents }}</nav>
 <details class="contents-small"><summary>{{ t.contents }}</summary>{{ contents }}</details>
 <article>
-{{ content | replace: "<table>", scroll | replace: "</table>", "</table></div>" }}
+{{ chapters[0] }}
+<div class="search" hidden>
+<input type="search" id="guide-search" aria-label="{{ t.search }}" placeholder="{{ t.search }}" autocomplete="off" data-none="{{ t.no_result }}">
+<div class="results" hidden></div>
+</div>
+<div class="quick">
+{%- for card in t.quick %}
+<a class="card" href="#{{ card.anchor }}"><strong>{{ card.title }}</strong>{{ card.text }}</a>
+{%- endfor %}
+</div>
+{%- for chapter in chapters offset: 1 %}
+<section class="chapter">
+<h2 id="{{ chapter }}
+</section>
+{%- endfor %}
 </article>
 </div>
