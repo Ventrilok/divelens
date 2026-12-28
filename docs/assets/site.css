@@ -53,7 +53,9 @@ summary { cursor: pointer; }
 .button:hover { color: var(--ink); }
 .button.plain { padding: 0 24px; border: 1px solid var(--line2); background: var(--card); color: var(--tx); }
 
-.header { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+/* Stays at the top while the page scrolls, its background as wide as the window; the passages a link leads to stop below it. */
+.header { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; padding: 14px 0; border-bottom: 1px solid var(--line); background: var(--bg); box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); }
+html { scroll-padding-top: 80px; }
 .brand { display: flex; align-items: center; gap: 14px; color: var(--tx); font: 700 25px/1.5 var(--display); text-decoration: none; }
 .nav { display: flex; flex-wrap: wrap; gap: 4px 26px; margin: 0 auto; font-weight: 600; }
 /* German labels are longer: closer together, the header stays on one line. */
@@ -68,15 +70,17 @@ summary { cursor: pointer; }
 .square:hover { color: var(--tx); }
 .header-cta { min-height: 48px; padding: 0 22px; border-radius: 10px; font-size: 15px; font-weight: 650; }
 
-/* On a phone or a small tablet, everything after the logo is behind the menu button; without scripts, it all stays shown. */
+/* Until the header fits on one line, everything after the logo is behind the menu button; without scripts, it all stays shown. */
 #menu { display: none; }
-@media (max-width: 900px) and (scripting: enabled) {
+@media (max-width: 1250px) and (scripting: enabled) {
+  .header { max-height: 100dvh; overflow-y: auto; }
   #menu { display: inline-flex; margin-left: auto; }
   #menu svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
   #menu[aria-expanded="false"] .cross, #menu[aria-expanded="true"] .bars, #menu[aria-expanded="false"] ~ * { display: none; }
   .nav { flex: 1 0 100%; flex-direction: column; }
   .nav a { border-bottom: 1px solid var(--line); }
 }
+@media (max-width: 1250px) and (scripting: none) { .header { position: static; } }
 
 .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding: 48px 0 72px; }
 .hero-text { flex: 1 1 420px; min-width: 0; }
