@@ -1,0 +1,24 @@
+---
+layout: default
+---
+{%- comment -%}
+The guide as GitHub shows it, plus a table of contents made from its chapters: beside the text on a wide
+window, folded above it on a small one.
+{%- endcomment -%}
+{%- assign t = site.data[page.lang].guide -%}
+{%- assign chapters = content | split: '<h2 id="' -%}
+{%- capture contents -%}
+<ul>
+{%- for chapter in chapters offset: 1 %}
+<li><a href="#{{ chapter | split: '"' | first }}">{{ chapter | split: "</h2>" | first | split: '">' | last }}</a></li>
+{%- endfor %}
+</ul>
+{%- endcapture -%}
+{%- capture scroll %}<div class="scroll" role="region" aria-label="{{ t.table }}" tabindex="0"><table>{% endcapture -%}
+<div class="guide">
+<nav class="contents" aria-label="{{ t.contents }}"><p>{{ t.contents }}</p>{{ contents }}</nav>
+<details class="contents-small"><summary>{{ t.contents }}</summary>{{ contents }}</details>
+<article>
+{{ content | replace: "<table>", scroll | replace: "</table>", "</table></div>" }}
+</article>
+</div>

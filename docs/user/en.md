@@ -166,13 +166,13 @@ On the **Lightroom selection** path:
   - **Copy depth to GPS altitude**, under it, greyed when **Dive details** is unticked: also writes the depth in the GPS altitude, as a negative value, in metres, on the photos that have a depth (section 6).
 - **Site details**: the location and GPS of the dive's site, or of another site of your log.
   - **Entire catalog**: **Each dive's site**, or **Other site, the same for all photos…**.
-  - **Lightroom selection**: **Dive's site: <name>**, or **Other site…**.
+  - **Lightroom selection**: **Dive's site: \<name>**, or **Other site…**.
   - **Other site**: chosen by country › location › site among the sites of your log. Its GPS can be edited before applying, in decimal degrees (for example `12.5000` and `-45.2500`). The collections keep the name of their dive's own site. BlueDive has no list of sites: Dive Lens builds one from the dives.
   - **Location**: country, city and location. **GPS**: the position. Untick one to write only the other. A site without GPS leaves the GPS already on the photo in place.
 
 **Collections**
 
-- **Create collections** (an option of this step, no longer a Lightroom menu): on the **Entire catalog** path, one collection per dive that has photos, usually named "<number> - <site>" (section 5); on the **Lightroom selection** path, the chosen dive's collection, which gets all the selected photos. A photo already in the collection is not added twice. Where the collections go is set in Settings: the link **Place in Settings** opens them (section 9).
+- **Create collections** (an option of this step, no longer a Lightroom menu): on the **Entire catalog** path, one collection per dive that has photos, usually named "\<number> - \<site>" (section 5); on the **Lightroom selection** path, the chosen dive's collection, which gets all the selected photos. A photo already in the collection is not added twice. Where the collections go is set in Settings: the link **Place in Settings** opens them (section 9).
 
 **Good to know before applying** lists what gets nothing or less: the dives without photo and the photos outside the dives (**Entire catalog**), the photos that will get no depth (**Lightroom selection**), and the units used.
 
@@ -269,13 +269,13 @@ In the tables, "Kept" means that Dive Lens does not touch the field: the photo k
 | The options ticked leave nothing to write on any photo: for example **GPS** alone on a site without GPS, or **Location** alone on a site with no name, country or city | "Nothing to write with these options." |
 | **Entire catalog**: no photo falls in the dives ticked | "No photo falls in the dives: adjust the clock offsets." |
 | **Lightroom selection**: no photo selected | "Select photos in Lightroom" |
-| **Create collections** ticked, and the collection set chosen in Settings is no longer in the catalog | "The collection set chosen in Settings (<place>) is no longer in the catalog. Choose another place in Settings.", with **Open Settings** |
+| **Create collections** ticked, and the collection set chosen in Settings is no longer in the catalog | "The collection set chosen in Settings (\<place>) is no longer in the catalog. Choose another place in Settings.", with **Open Settings** |
 
 On the **Entire catalog** path, **GPS** alone (or **Location** alone) is not refused when only some of the dives' sites give it: only the photos of those dives get it. The effect on the right of **Site details** counts the photos that really get something, while **Apply to N photos** still counts every photo found.
 
 ### Use cases
 
-**Tagging a whole trip, the first time.** **Entire catalog**; tick the trip's dives; at step 3, **Suggest for all**, then check each camera's card and the preview by dive; leave the options as they are; **Apply**. Each photo taken during a dive gets the dive data, its site's location and GPS, the clock offset and, when the dive has a profile, its depth, temperature and time into the dive. Each dive with photos gets its collection, usually named "<number> - <site>" (section 5). The photos outside the dives get nothing: see the boat and the beach, below.
+**Tagging a whole trip, the first time.** **Entire catalog**; tick the trip's dives; at step 3, **Suggest for all**, then check each camera's card and the preview by dive; leave the options as they are; **Apply**. Each photo taken during a dive gets the dive data, its site's location and GPS, the clock offset and, when the dive has a profile, its depth, temperature and time into the dive. Each dive with photos gets its collection, usually named "\<number> - \<site>" (section 5). The photos outside the dives get nothing: see the boat and the beach, below.
 
 **Adding the collections later, without touching the photos' data.** **Entire catalog**, the same dives; at step 3, each card starts from the last offset applied to that camera, which a later trip may have changed: set this trip's offsets again (a photo's Clock Offset field shows the one it got), and the same **Include photos taken at the surface** margin as the first time; at step 4, untick **Dive details** and **Site details** and keep **Create collections**. The bar reads "N collections · nothing is written on the photos". Each dive's photos go into its collection; a photo already in it is not added twice. The other way round works too: untick only **Create collections** to write the data without any collection.
 
@@ -405,7 +405,7 @@ Every change is saved at once.
 - If the set chosen in **Place in** is no longer in the catalog, step 4 says so while **Create collections** is ticked, and **Apply** stays greyed until you choose another place here.
 
 **Remembered clock offsets**
-- Under the title, "Kept for each camera after Apply and offered again at the Clocks step, for <application>." The list shows the cameras whose offset is remembered for the dive application chosen above, sorted by name as at step 3. Each line gives the camera's name as on its card at step 3 (its model, or "Unknown camera"), with "no. <serial number>" under it when the photos give one; on the right, its offset as on the card (for example "+04:00", "+00:00" or "−00:30"), and **Forget**. With none: "No clock offset remembered."
+- Under the title, "Kept for each camera after Apply and offered again at the Clocks step, for \<application>." The list shows the cameras whose offset is remembered for the dive application chosen above, sorted by name as at step 3. Each line gives the camera's name as on its card at step 3 (its model, or "Unknown camera"), with "no. \<serial number>" under it when the photos give one; on the right, its offset as on the card (for example "+04:00", "+00:00" or "−00:30"), and **Forget**. With none: "No clock offset remembered."
 - **Forget** removes that camera's offset at once, without asking, and its line goes. The next time, step 3 starts its card at +00:00, without **remembered offset**; **Suggest** finds the offset again. The other cameras, and the offsets kept for the other dive applications, stay.
 - Nothing changes in Lightroom: the clock offset already written on photos stays.
 - Forgotten during a journey, on either path: back from Settings, the camera is no longer shown as remembered. If its card at step 3 still carried the **remembered offset** label, it goes back to +00:00, as a new search would show it; an offset you set by hand stays as it is, and so does one found with **Suggest**, unless it equals the remembered offset (the card then still shows the label). The label goes, and so does "with the remembered offset of…" under **Covers the selection** at step 2. The counts and **Covers the selection** follow the offset the card now shows, and **Apply** writes and remembers only what the cards show.
@@ -421,7 +421,7 @@ Every change is saved at once.
 
 **Updates**
 - **Check automatically** (on by default): when Dive Lens starts, at most once a day, it looks on GitHub for a new version. Nothing is installed without your consent.
-- **Check now** looks at once. Under **Dive Lens <version>**, the line says whether your version is up to date and when it was last checked.
+- **Check now** looks at once. Under **Dive Lens \<version>**, the line says whether your version is up to date and when it was last checked.
 - When a new version exists, a banner at the top of the screen says so: **See** opens this section, **×** closes the banner until the next version. Here, **What's new** opens the version's page on GitHub, and **Install** installs it.
 - **Install** downloads the new version, checks that it comes from Dive Lens (signature), replaces the app and the Lightroom part, then Dive Lens starts again. Not while Lightroom is being written to.
 - Then **restart Lightroom**: it loads the new Dive Lens part only when it starts. Until then, Dive Lens shows "Restart Lightroom to finish updating Dive Lens.", and the status bar **Restart Lightroom**.

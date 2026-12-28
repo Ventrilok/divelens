@@ -6,7 +6,6 @@ description. The address of a page in a language is that language's prefix, then
 {%- if page.lang == "en" %}{% assign prefix = "/" %}{% else %}{% assign prefix = "/" | append: page.lang | append: "/" %}{% endif -%}
 {%- assign address = site.url | append: prefix | append: page.ref -%}
 {%- assign code = "https://github.com/" | append: site.repository -%}
-{%- assign guide = code | append: "/blob/main/docs/user/" | append: page.lang | append: ".md" -%}
 <!doctype html>
 <html lang="{{ page.lang }}">
 <head>
@@ -43,7 +42,7 @@ try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? 
 <a href="{{ prefix }}#steps">{{ t.nav.steps }}</a>
 <a href="{{ prefix }}#compatibility">{{ t.nav.compatibility }}</a>
 <a href="{{ prefix }}#questions">{{ t.nav.questions }}</a>
-<a href="{{ guide }}">{{ t.nav.guide }}</a>
+<a href="{{ prefix }}guide/"{% if page.ref == "guide/" %} aria-current="page"{% endif %}>{{ t.nav.guide }}</a>
 </nav>
 <nav class="languages" aria-label="{{ t.header.languages }}">
 <a href="/fr/{{ page.ref }}" lang="fr" hreflang="fr" aria-label="Français"{% if page.lang == "fr" %} aria-current="true"{% endif %}>FR</a>
@@ -59,7 +58,7 @@ try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? 
 </main>
 <footer class="footer">
 <span class="by">{{ t.footer.by }}</span>
-<a href="{{ guide }}">{{ t.footer.guide }}</a>
+<a href="{{ prefix }}guide/">{{ t.footer.guide }}</a>
 <a href="{{ code }}">{{ t.footer.code }}</a>
 <a href="mailto:divelens@querton.com">{{ t.footer.contact }}</a>
 <a href="https://www.querton.com">www.querton.com</a>

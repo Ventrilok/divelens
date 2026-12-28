@@ -72,6 +72,18 @@ for (const [address, { html, markup, tags }] of pages) {
   // A text missing from a data file leaves its element empty.
   for (const [, name] of markup.matchAll(/<(h[1-6]|p|a|li|dt|dd|summary|figcaption|button)\b[^>]*>\s*<\/\1>/g)) fault(`empty <${name}>`);
 
+  if (ref === "guide/") {
+    // A placeholder such as <number>, not escaped in the guide, disappears from the page.
+    for (const [, name] of markup.split("<article>")[1].split("</article>")[0].matchAll(/<([^\s/>]+)/g)) {
+      if (!/^(h[1-6]|p|a|ul|ol|li|em|strong|code|pre|blockquote|hr|br|div|table|thead|tbody|tr|th|td)$/.test(name)) fault(`text lost: <${name}>`);
+    }
+    const chapters = tags.filter((t) => t.element === "h2").map((t) => `#${t.id}`).join();
+    for (const [, name, contents] of markup.matchAll(/<(nav|details) class="contents[^>]*>([\s\S]*?)<\/\1>/g)) {
+      const listed = [...contents.matchAll(/href="([^"]*)"/g)].map((m) => m[1]).join();
+      if (!chapters || listed !== chapters) fault(`the table of contents (${name}) does not list the chapters`);
+    }
+  }
+
   if (ref === "") {
     try {
       const app = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
